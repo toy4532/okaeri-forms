@@ -5,33 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ふたりの恋愛・相性診断｜お申し込み</title>
   <style>
-    :root {
-      --bg-top: #161b33;
-      --bg-bottom: #0d1021;
-      --card-bg: rgba(28, 33, 61, 0.88);
-      --card-border: rgba(214, 179, 198, 0.22);
-      --accent: #b86b8d;
-      --accent-strong: #8d3b61;
-      --accent-light: #f3dce6;
-      --text-main: #f7f4f8;
-      --text-sub: #b8bed4;
-      --input-bg: rgba(13, 16, 33, 0.75);
-      --input-border: rgba(184, 190, 212, 0.28);
-    }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      background-color: #13172e;
+      color: #f7f4f8;
+    }
+    body {
       padding: 28px 16px 56px;
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-main);
+      background-image: linear-gradient(180deg, #161b33 0%, #0d1021 100%);
       min-height: 100vh;
       line-height: 1.6;
     }
-    .container { max-width: 520px; margin: 0 auto; }
+    .container { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
     .hero { text-align: center; margin-bottom: 20px; }
     .hero-en { font-style: italic; font-size: 12px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 4px; }
-    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; color: #ffffff; }
     .is-hidden { display: none !important; }
 
     .tabs {
@@ -43,35 +34,35 @@
     }
     .tab-btn {
       padding: 12px 10px;
-      background: rgba(13, 16, 33, 0.55);
-      border: 1px solid var(--input-border);
+      background-color: #0d1021;
+      border: 1px solid rgba(184, 190, 212, 0.32);
       border-radius: 12px;
-      color: var(--text-sub);
+      color: #b8bed4;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: all 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .tab-btn.is-active {
-      background: rgba(184, 107, 141, 0.22);
+      background-color: #3b2238;
       border-color: #d79ab7;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(184, 107, 141, 0.25);
+      color: #ffffff;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background-color: #1c213d;
+      border: 1px solid rgba(214, 179, 198, 0.25);
       border-radius: 16px;
       padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .section-title {
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--accent-light);
+      color: #f3dce6;
       margin: 0 0 14px;
       letter-spacing: 0.04em;
     }
@@ -85,30 +76,30 @@
       font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #eef0f8;
     }
     .req, .opt { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .req { background: rgba(184, 107, 141, 0.35); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
-    .opt { background: rgba(184, 190, 212, 0.14); color: var(--text-sub); }
+    .req { background-color: rgba(184, 107, 141, 0.38); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
+    .opt { background-color: rgba(184, 190, 212, 0.16); color: #b8bed4; }
 
     input[type="text"], input[type="email"], input[type="date"], input[type="time"], select, textarea {
-      width: 100%; padding: 12px 13px; font-size: 16px; color: var(--text-main);
-      background: var(--input-bg); border: 1px solid var(--input-border);
+      width: 100%; padding: 12px 13px; font-size: 16px; color: #f7f4f8;
+      background-color: #0d1021; border: 1px solid rgba(184, 190, 212, 0.32);
       border-radius: 10px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
     input:disabled, select:disabled { opacity: 0.45; }
     textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-    .note { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
+    .note { font-size: 11.5px; color: #b8bed4; margin-top: 5px; }
     .time-row { display: flex; align-items: center; gap: 10px; }
     .time-row input[type="time"] { flex: 1; }
     .chk-inline {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12.5px; color: var(--text-sub); font-weight: 500; margin: 0; white-space: nowrap; cursor: pointer;
+      font-size: 12.5px; color: #b8bed4; font-weight: 500; margin: 0; white-space: nowrap; cursor: pointer;
     }
 
     .karte-row { display: flex; gap: 8px; }
     .karte-row input { flex: 1; }
     .sub-btn {
-      padding: 0 14px; font-size: 13px; font-weight: 600; color: var(--accent-light);
-      background: rgba(184, 107, 141, 0.2); border: 1px solid rgba(215, 154, 183, 0.45);
+      padding: 0 14px; font-size: 13px; font-weight: 600; color: #f3dce6;
+      background-color: #3b2238; border: 1px solid rgba(215, 154, 183, 0.45);
       border-radius: 10px; cursor: pointer; white-space: nowrap;
     }
     .sub-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -117,37 +108,39 @@
     .verify-badge.is-err { display: block; color: #ffb3ba; }
 
     .error-box {
-      display: none; background: rgba(180, 45, 70, 0.25);
+      display: none; background-color: #4a1c2a;
       border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
       padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     .submit-btn {
-      width: 100%; padding: 15px 20px; font-size: 16px; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      width: 100%; padding: 15px 20px; font-size: 16px; font-weight: 700; color: #ffffff;
+      background-color: #a35277;
+      background-image: linear-gradient(135deg, #b86b8d 0%, #8d3b61 100%);
       border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em;
-      box-shadow: 0 6px 20px rgba(141, 59, 97, 0.45);
+      -webkit-appearance: none;
+      appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
     #progress-panel { display: none; text-align: center; padding: 26px 20px; }
     .bar-track {
-      width: 100%; height: 8px; background: rgba(255, 255, 255, 0.12);
+      width: 100%; height: 8px; background-color: rgba(255, 255, 255, 0.14);
       border-radius: 999px; overflow: hidden; margin: 14px 0 8px;
     }
-    .bar-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #d79ab7, #b86b8d); transition: width 0.5s ease; }
-    .prog-pct { font-family: -apple-system, sans-serif; font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
-    .status-label { font-size: 15px; font-weight: 700; color: var(--accent-light); margin-bottom: 6px; }
-    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: var(--text-sub); }
+    .bar-fill { height: 100%; width: 10%; background-color: #c87fa0; transition: width 0.5s ease; }
+    .prog-pct { font-family: -apple-system, sans-serif; font-size: 12px; color: #b8bed4; margin-bottom: 10px; }
+    .status-label { font-size: 15px; font-weight: 700; color: #f3dce6; margin-bottom: 6px; }
+    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: #b8bed4; }
     .karte-box {
       display: none; margin-top: 18px; padding: 14px; border-radius: 12px;
-      background: rgba(13, 16, 33, 0.65); border: 1px solid var(--card-border);
+      background-color: #0d1021; border: 1px solid rgba(214, 179, 198, 0.25);
       font-family: -apple-system, sans-serif;
     }
-    .karte-id-val { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #fff; margin: 6px 0 10px; }
+    .karte-id-val { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; margin: 6px 0 10px; }
     .link-btn {
-      margin-top: 18px; background: transparent; border: none; color: var(--text-sub);
+      margin-top: 18px; background: transparent; border: none; color: #b8bed4;
       font-size: 12px; text-decoration: underline; cursor: pointer;
     }
   </style>
@@ -268,349 +261,343 @@
   </div>
 
   <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
-    const FOLLOWUP_STORES_URL = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
-    const STORAGE_KEY = 'okaeri_compat_active_submission_v1';
+    (function () {
+      var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
 
-    const RELATIONS_FIRST = [
-      ['crush', '片思い'],
-      ['dating', '交際中・パートナー'],
-      ['reunion', '復縁を望んでいる'],
-      ['ambiguous', '曖昧な関係・友達以上'],
-      ['marriage', '結婚・将来を考えている'],
-      ['other', 'その他']
-    ];
-    const RELATIONS_FOLLOWUP = [
-      ['unchanged', '前回から大きな変化なし'],
-      ['closer', '少し距離が縮まった'],
-      ['contacted', '連絡・会話・再会があった'],
-      ['stalled', 'すれ違い・停滞している'],
-      ['shifted', '関係性や状況が変わった']
-    ];
+      var RELATIONS_FIRST = [
+        ['crush', '片思い'],
+        ['dating', '交際中・パートナー'],
+        ['reunion', '復縁を望んでいる'],
+        ['ambiguous', '曖昧な関係・友達以上'],
+        ['marriage', '結婚・将来を考えている'],
+        ['other', 'その他']
+      ];
+      var RELATIONS_FOLLOWUP = [
+        ['unchanged', '前回から大きな変化なし'],
+        ['closer', '少し距離が縮まった'],
+        ['contacted', '連絡・会話・再会があった'],
+        ['stalled', 'すれ違い・停滞している'],
+        ['shifted', '関係性や状況が変わった']
+      ];
 
-    let currentMode = 'COMPAT_FIRST';
-    let pollTimer = null;
+      var currentMode = 'COMPAT_FIRST';
+      var pollTimer = null;
 
-    const elForm = document.getElementById('compat-form');
-    const elTabs = document.getElementById('mode-tabs');
-    const elTabFirst = document.getElementById('tab-first');
-    const elTabFollow = document.getElementById('tab-followup');
-    const elFollowBlock = document.getElementById('followup-only-block');
-    const elSelfBlock = document.getElementById('first-self-block');
-    const elPartnerBlock = document.getElementById('first-partner-block');
-    const elRelation = document.getElementById('relationStatus');
-    const elRelationLabel = document.getElementById('relation-label');
-    const elConcern = document.getElementById('concern');
-    const elConcernLabel = document.getElementById('concern-label');
-    const elCharCount = document.getElementById('char-count');
-    const elError = document.getElementById('error-banner');
-    const elSubmit = document.getElementById('submit-btn');
-    const elProgress = document.getElementById('progress-panel');
+      var elForm = document.getElementById('compat-form');
+      var elTabs = document.getElementById('mode-tabs');
+      var elTabFirst = document.getElementById('tab-first');
+      var elTabFollow = document.getElementById('tab-followup');
+      var elFollowBlock = document.getElementById('followup-only-block');
+      var elSelfBlock = document.getElementById('first-self-block');
+      var elPartnerBlock = document.getElementById('first-partner-block');
+      var elRelation = document.getElementById('relationStatus');
+      var elRelationLabel = document.getElementById('relation-label');
+      var elConcern = document.getElementById('concern');
+      var elConcernLabel = document.getElementById('concern-label');
+      var elError = document.getElementById('error-banner');
+      var elSubmit = document.getElementById('submit-btn');
+      var elProgress = document.getElementById('progress-panel');
 
-    function generateUuidV4() {
-      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-        return window.crypto.randomUUID();
-      }
-      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-        const r = Math.random() * 16 | 0;
-        const v = c === 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-      });
-    }
+      // 過去にスマホブラウザに残っていた古いセッションキャッシュをクリア
+      try { localStorage.removeItem('okaeri_compat_active_submission_v1'); } catch (e) {}
 
-    function randomHex32() {
-      let s = '';
-      for (let i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
-      return s;
-    }
-
-    function showError(msg) {
-      if (!msg) {
-        elError.style.display = 'none';
-        elError.textContent = '';
-        return;
-      }
-      elError.textContent = msg;
-      elError.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchMode(mode) {
-      currentMode = mode === 'COMPAT_FOLLOWUP' ? 'COMPAT_FOLLOWUP' : 'COMPAT_FIRST';
-      const isFollow = currentMode === 'COMPAT_FOLLOWUP';
-      elTabFirst.classList.toggle('is-active', !isFollow);
-      elTabFollow.classList.toggle('is-active', isFollow);
-      elFollowBlock.classList.toggle('is-hidden', !isFollow);
-      elSelfBlock.classList.toggle('is-hidden', isFollow);
-      elPartnerBlock.classList.toggle('is-hidden', isFollow);
-
-      const options = isFollow ? RELATIONS_FOLLOWUP : RELATIONS_FIRST;
-      elRelation.innerHTML = options.map(function (o) {
-        return '<option value="' + o[0] + '">' + o[1] + '</option>';
-      }).join('');
-
-      elRelationLabel.innerHTML = (isFollow ? '前回からの変化' : '現在の関係性') + ' <span class="req">必須</span>';
-      elConcernLabel.innerHTML = (isFollow ? '今回知りたいこと・最近の出来事' : 'ご相談内容・知りたいこと') + ' <span class="req">必須</span>';
-      elConcern.placeholder = isFollow
-        ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
-        : 'お相手との状況や、今いちばん知りたいことをご記入ください。';
-      elSubmit.textContent = '申し込む';
-      showError('');
-    }
-
-    elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
-    elTabFollow.addEventListener('click', function () { switchMode('COMPAT_FOLLOWUP'); });
-
-    function bindUnknownToggle(chkId, timeId, zoneId) {
-      const chk = document.getElementById(chkId);
-      const tm = document.getElementById(timeId);
-      const zn = document.getElementById(zoneId);
-      chk.addEventListener('change', function () {
-        tm.disabled = chk.checked;
-        zn.disabled = chk.checked;
-        if (chk.checked) tm.value = '';
-      });
-    }
-    bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
-    bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
-
-    elConcern.addEventListener('input', function () {
-      elCharCount.textContent = Array.from(elConcern.value).length;
-    });
-
-    document.getElementById('copy-karte-btn').addEventListener('click', async function () {
-      const btn = this;
-      const idText = (document.getElementById('issued-karte-id').textContent || '').trim();
-      if (!idText) return;
-      try {
-        await navigator.clipboard.writeText(idText);
-      } catch (e) {
-        const temp = document.createElement('input');
-        temp.value = idText;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-      btn.textContent = '✓ コピーしました';
-      setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
-    });
-
-    function callJsonp(params, callbackPrefix) {
-      return new Promise(function (resolve, reject) {
-        const cbName = callbackPrefix + '_' + randomHex32();
-        const script = document.createElement('script');
-        const timer = setTimeout(function () {
-          cleanup();
-          reject(new Error('通信がタイムアウトしました。'));
-        }, 20000);
-
-        function cleanup() {
-          clearTimeout(timer);
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
+      function generateUuidV4() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
         }
-
-        window[cbName] = function (data) {
-          cleanup();
-          resolve(data);
-        };
-        script.onerror = function () {
-          cleanup();
-          reject(new Error('サーバーへの接続に失敗しました。'));
-        };
-
-        const q = new URLSearchParams(Object.assign({}, params, { callback: cbName }));
-        script.src = GAS_WEB_APP_URL + '?' + q.toString();
-        document.body.appendChild(script);
-      });
-    }
-
-    document.getElementById('verify-karte-btn').addEventListener('click', async function () {
-      const btn = this;
-      const badge = document.getElementById('verify-badge');
-      const email = document.getElementById('deliveryEmail').value.trim();
-      const karteId = document.getElementById('karteId').value.trim();
-      badge.className = 'verify-badge';
-      if (!email || !karteId) {
-        badge.textContent = 'メールアドレスとカルテIDを入力してください。';
-        badge.classList.add('is-err');
-        return;
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0;
+          var v = c === 'x' ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
       }
-      btn.disabled = true;
-      try {
-        const res = await callJsonp({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify');
-        if (res && res.status === 'ok') {
-          document.getElementById('karteId').value = res.karteId;
-          badge.textContent = '✓ 照合完了：' + res.selfName + ' 様 × ' + res.partnerName + ' 様';
-          badge.classList.add('is-ok');
+
+      function randomHex32() {
+        var s = '';
+        for (var i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
+        return s;
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          elError.style.display = 'none';
+          elError.textContent = '';
+          return;
+        }
+        elError.textContent = msg;
+        elError.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function switchMode(mode) {
+        currentMode = mode === 'COMPAT_FOLLOWUP' ? 'COMPAT_FOLLOWUP' : 'COMPAT_FIRST';
+        var isFollow = currentMode === 'COMPAT_FOLLOWUP';
+        elTabFirst.classList.toggle('is-active', !isFollow);
+        elTabFollow.classList.toggle('is-active', isFollow);
+        elFollowBlock.classList.toggle('is-hidden', !isFollow);
+        elSelfBlock.classList.toggle('is-hidden', isFollow);
+        elPartnerBlock.classList.toggle('is-hidden', isFollow);
+
+        var options = isFollow ? RELATIONS_FOLLOWUP : RELATIONS_FIRST;
+        elRelation.innerHTML = options.map(function (o) {
+          return '<option value="' + o[0] + '">' + o[1] + '</option>';
+        }).join('');
+
+        elRelationLabel.innerHTML = (isFollow ? '前回からの変化' : '現在の関係性') + ' <span class="req">必須</span>';
+        elConcernLabel.innerHTML = (isFollow ? '今回知りたいこと・最近の出来事' : 'ご相談内容・知りたいこと') + ' <span class="req">必須</span>';
+        elConcern.placeholder = isFollow
+          ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
+          : 'お相手との状況や、今いちばん知りたいことをご記入ください。';
+        elSubmit.textContent = '申し込む';
+        showError('');
+      }
+
+      elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
+      elTabFollow.addEventListener('click', function () { switchMode('COMPAT_FOLLOWUP'); });
+
+      function bindUnknownToggle(chkId, timeId, zoneId) {
+        var chk = document.getElementById(chkId);
+        var tm = document.getElementById(timeId);
+        var zn = document.getElementById(zoneId);
+        chk.addEventListener('change', function () {
+          tm.disabled = chk.checked;
+          zn.disabled = chk.checked;
+          if (chk.checked) tm.value = '';
+        });
+      }
+      bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
+      bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
+
+      document.getElementById('copy-karte-btn').addEventListener('click', function () {
+        var btn = this;
+        var idText = (document.getElementById('issued-karte-id').textContent || '').trim();
+        if (!idText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(idText);
         } else {
-          badge.textContent = (res && res.message) || 'IDまたはメールアドレスが一致しません。';
-          badge.classList.add('is-err');
+          var temp = document.createElement('input');
+          temp.value = idText;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
         }
-      } catch (err) {
-        badge.textContent = err.message || '照合に失敗しました。';
-        badge.classList.add('is-err');
-      } finally {
-        btn.disabled = false;
+        btn.textContent = '✓ コピーしました';
+        setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
+      });
+
+      function callJsonp(params, callbackPrefix) {
+        return new Promise(function (resolve, reject) {
+          var cbName = callbackPrefix + '_' + randomHex32();
+          var script = document.createElement('script');
+          var timer = setTimeout(function () {
+            cleanup();
+            reject(new Error('通信がタイムアウトしました。'));
+          }, 20000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = function (data) {
+            cleanup();
+            resolve(data);
+          };
+          script.onerror = function () {
+            cleanup();
+            reject(new Error('サーバーへの接続に失敗しました。'));
+          };
+
+          var q = new URLSearchParams();
+          Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
+          q.set('callback', cbName);
+          script.src = GAS_WEB_APP_URL + '?' + q.toString();
+          document.body.appendChild(script);
+        });
       }
-    });
 
-    function showProgressScreen(submissionId, initialKarteId) {
-      elForm.classList.add('is-hidden');
-      elTabs.classList.add('is-hidden');
-      elProgress.style.display = 'block';
-      if (initialKarteId) {
-        document.getElementById('issued-karte-id').textContent = initialKarteId;
-        document.getElementById('issued-karte-box').style.display = 'block';
+      document.getElementById('verify-karte-btn').addEventListener('click', function () {
+        var btn = this;
+        var badge = document.getElementById('verify-badge');
+        var email = document.getElementById('deliveryEmail').value.trim();
+        var karteId = document.getElementById('karteId').value.trim();
+        badge.className = 'verify-badge';
+        if (!email || !karteId) {
+          badge.textContent = 'メールアドレスとカルテIDを入力してください。';
+          badge.classList.add('is-err');
+          return;
+        }
+        btn.disabled = true;
+        callJsonp({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify')
+          .then(function (res) {
+            if (res && res.status === 'ok') {
+              document.getElementById('karteId').value = res.karteId;
+              badge.textContent = '✓ 照合完了：' + res.selfName + ' 様 × ' + res.partnerName + ' 様';
+              badge.classList.add('is-ok');
+            } else {
+              badge.textContent = (res && res.message) || 'IDまたはメールアドレスが一致しません。';
+              badge.classList.add('is-err');
+            }
+          })
+          .catch(function (err) {
+            badge.textContent = err.message || '照合に失敗しました。';
+            badge.classList.add('is-err');
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
+      });
+
+      function showProgressScreen(submissionId) {
+        elForm.classList.add('is-hidden');
+        elTabs.classList.add('is-hidden');
+        elProgress.style.display = 'block';
+        startPollingReceipt(submissionId);
       }
-      startPollingReceipt(submissionId);
-    }
 
-    function startPollingReceipt(submissionId) {
-      if (pollTimer) clearInterval(pollTimer);
-      let attempts = 0;
+      function startPollingReceipt(submissionId) {
+        if (pollTimer) clearInterval(pollTimer);
+        var attempts = 0;
 
-      async function checkOnce() {
-        attempts++;
-        try {
-          const res = await callJsonp({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt');
-          if (!res) return;
-          if (res.status === 'invalid') {
-            clearInterval(pollTimer);
-            localStorage.removeItem(STORAGE_KEY);
-            elProgress.style.display = 'none';
-            elForm.classList.remove('is-hidden');
-            elTabs.classList.remove('is-hidden');
-            elSubmit.disabled = false;
-            showError(res.message || '入力内容をご確認のうえ再度送信してください。');
+        function checkOnce() {
+          attempts++;
+          callJsonp({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt')
+            .then(function (res) {
+              if (!res) return;
+              if (res.status === 'invalid') {
+                clearInterval(pollTimer);
+                elProgress.style.display = 'none';
+                elForm.classList.remove('is-hidden');
+                elTabs.classList.remove('is-hidden');
+                elSubmit.disabled = false;
+                elSubmit.textContent = '申し込む';
+                showError(res.message || '入力内容をご確認のうえ再度送信してください。');
+                return;
+              }
+              if (res.karteId) {
+                document.getElementById('issued-karte-id').textContent = res.karteId;
+                document.getElementById('issued-karte-box').style.display = 'block';
+              }
+              if (res.progress) {
+                var p = res.progress;
+                document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
+                document.getElementById('prog-percent').textContent = '進捗 ' + (p.percent || 10) + '%';
+                document.getElementById('prog-label').textContent = p.label || '作成を進めています…';
+                document.getElementById('prog-detail').textContent = p.detail || '';
+                if (p.phase === 'completed' || p.percent >= 100) {
+                  clearInterval(pollTimer);
+                }
+              }
+            })
+            .catch(function () {
+              if (attempts > 180) clearInterval(pollTimer);
+            });
+        }
+
+        checkOnce();
+        pollTimer = setInterval(checkOnce, 12000);
+      }
+
+      elForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        showError('');
+
+        var orderNumber = document.getElementById('orderNumber').value
+          .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+          .replace(/[\s-‐‑‒–—−ー]/g, '').trim();
+        var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
+        var concern = elConcern.value.trim();
+
+        if (!/^\d{10}$/.test(orderNumber)) {
+          showError('オーダー番号は10桁の数字で入力してください。');
+          return;
+        }
+        if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
+          showError('メールアドレスを正しく入力してください。');
+          return;
+        }
+        if (!concern) {
+          showError('ご相談内容を入力してください。');
+          return;
+        }
+
+        var submissionId = generateUuidV4();
+        var payload = {
+          submissionId: submissionId,
+          orderNumber: orderNumber,
+          deliveryFormat: 'pdf',
+          deliveryEmail: deliveryEmail,
+          productType: currentMode,
+          relationStatus: elRelation.value,
+          concern: concern,
+          website: document.getElementById('website').value
+        };
+
+        if (currentMode === 'COMPAT_FOLLOWUP') {
+          var karteId = document.getElementById('karteId').value.trim();
+          if (!karteId) {
+            showError('専用カルテIDを入力してください。');
             return;
           }
-          if (res.karteId) {
-            document.getElementById('issued-karte-id').textContent = res.karteId;
-            document.getElementById('issued-karte-box').style.display = 'block';
+          payload.karteId = karteId;
+        } else {
+          var selfName = document.getElementById('selfName').value.trim();
+          var selfBirth = document.getElementById('selfBirth').value;
+          var partnerName = document.getElementById('partnerName').value.trim();
+          var partnerBirth = document.getElementById('partnerBirth').value;
+          if (!selfName || !selfBirth) {
+            showError('あなたのお名前と生年月日を入力してください。');
+            return;
           }
-          if (res.progress) {
-            const p = res.progress;
-            document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
-            document.getElementById('prog-percent').textContent = '進捗 ' + (p.percent || 10) + '%';
-            document.getElementById('prog-label').textContent = p.label || '作成を進めています…';
-            document.getElementById('prog-detail').textContent = p.detail || '';
-            if (p.phase === 'completed' || p.percent >= 100) {
-              clearInterval(pollTimer);
-              localStorage.removeItem(STORAGE_KEY);
-            }
+          if (!partnerName || !partnerBirth) {
+            showError('お相手のお名前と生年月日を入力してください。');
+            return;
           }
-        } catch (e) {
-          if (attempts > 180) clearInterval(pollTimer);
+          var selfUnknown = document.getElementById('selfTimeUnknown').checked || !document.getElementById('selfTime').value;
+          var partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !document.getElementById('partnerTime').value;
+
+          payload.name = selfName;
+          payload.birthDate = selfBirth;
+          payload.birthTimeUnknown = selfUnknown;
+          payload.birthTime = selfUnknown ? '' : document.getElementById('selfTime').value;
+          payload.birthTimeZone = selfUnknown ? '' : document.getElementById('selfZone').value;
+          payload.partnerName = partnerName;
+          payload.partnerBirthDate = partnerBirth;
+          payload.partnerBirthTimeUnknown = partnerUnknown;
+          payload.partnerBirthTime = partnerUnknown ? '' : document.getElementById('partnerTime').value;
+          payload.partnerBirthTimeZone = partnerUnknown ? '' : document.getElementById('partnerZone').value;
         }
-      }
 
-      checkOnce();
-      pollTimer = setInterval(checkOnce, 12000);
-    }
-
-    elForm.addEventListener('submit', async function (event) {
-      event.preventDefault();
-      showError('');
-
-      const orderNumber = document.getElementById('orderNumber').value
-        .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
-        .replace(/[\s-‐‑‒–—−ー]/g, '').trim();
-      const deliveryEmail = document.getElementById('deliveryEmail').value.trim();
-      const concern = elConcern.value.trim();
-
-      if (!/^\d{10}$/.test(orderNumber)) {
-        showError('オーダー番号は10桁の数字で入力してください。');
-        return;
-      }
-      if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
-        showError('メールアドレスを正しく入力してください。');
-        return;
-      }
-      if (!concern) {
-        showError('ご相談内容を入力してください。');
-        return;
-      }
-
-      const submissionId = generateUuidV4();
-      const payload = {
-        submissionId: submissionId,
-        orderNumber: orderNumber,
-        deliveryFormat: 'pdf',
-        deliveryEmail: deliveryEmail,
-        productType: currentMode,
-        relationStatus: elRelation.value,
-        concern: concern,
-        website: document.getElementById('website').value
-      };
-
-      if (currentMode === 'COMPAT_FOLLOWUP') {
-        const karteId = document.getElementById('karteId').value.trim();
-        if (!karteId) {
-          showError('専用カルテIDを入力してください。');
-          return;
-        }
-        payload.karteId = karteId;
-      } else {
-        const selfName = document.getElementById('selfName').value.trim();
-        const selfBirth = document.getElementById('selfBirth').value;
-        const partnerName = document.getElementById('partnerName').value.trim();
-        const partnerBirth = document.getElementById('partnerBirth').value;
-        if (!selfName || !selfBirth) {
-          showError('あなたのお名前と生年月日を入力してください。');
-          return;
-        }
-        if (!partnerName || !partnerBirth) {
-          showError('お相手のお名前と生年月日を入力してください。');
-          return;
-        }
-        const selfUnknown = document.getElementById('selfTimeUnknown').checked || !document.getElementById('selfTime').value;
-        const partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !document.getElementById('partnerTime').value;
-
-        payload.name = selfName;
-        payload.birthDate = selfBirth;
-        payload.birthTimeUnknown = selfUnknown;
-        payload.birthTime = selfUnknown ? '' : document.getElementById('selfTime').value;
-        payload.birthTimeZone = selfUnknown ? '' : document.getElementById('selfZone').value;
-        payload.partnerName = partnerName;
-        payload.partnerBirthDate = partnerBirth;
-        payload.partnerBirthTimeUnknown = partnerUnknown;
-        payload.partnerBirthTime = partnerUnknown ? '' : document.getElementById('partnerTime').value;
-        payload.partnerBirthTimeZone = partnerUnknown ? '' : document.getElementById('partnerZone').value;
-      }
-
-      elSubmit.disabled = true;
-      elSubmit.textContent = '送信中…';
-      try {
-        await fetch(GAS_WEB_APP_URL, {
+        elSubmit.disabled = true;
+        elSubmit.textContent = '送信中…';
+        fetch(GAS_WEB_APP_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
+        }).then(function () {
+          showProgressScreen(submissionId);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }).catch(function () {
+          elSubmit.disabled = false;
+          elSubmit.textContent = '申し込む';
+          showError('通信エラーが発生しました。再度お試しください。');
         });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ submissionId: submissionId, ts: Date.now() }));
-        showProgressScreen(submissionId, '');
-      } catch (err) {
+      });
+
+      document.getElementById('new-form-btn').addEventListener('click', function () {
+        if (pollTimer) clearInterval(pollTimer);
+        elProgress.style.display = 'none';
+        document.getElementById('issued-karte-box').style.display = 'none';
+        elForm.classList.remove('is-hidden');
+        elTabs.classList.remove('is-hidden');
         elSubmit.disabled = false;
         elSubmit.textContent = '申し込む';
-        showError('通信エラーが発生しました。再度お試しください。');
-      }
-    });
+      });
 
-    document.getElementById('new-form-btn').addEventListener('click', function () {
-      if (pollTimer) clearInterval(pollTimer);
-      localStorage.removeItem(STORAGE_KEY);
-      elProgress.style.display = 'none';
-      document.getElementById('issued-karte-box').style.display = 'none';
-      elForm.classList.remove('is-hidden');
-      elTabs.classList.remove('is-hidden');
-      elSubmit.disabled = false;
-      elSubmit.textContent = '申し込む';
-    });
-
-    (function init() {
-      const params = new URLSearchParams(window.location.search);
+      var params = new URLSearchParams(window.location.search);
       if (params.get('mode') === 'followup') {
         switchMode('COMPAT_FOLLOWUP');
       } else {
@@ -618,13 +605,6 @@
       }
       if (params.get('order')) document.getElementById('orderNumber').value = params.get('order');
       if (params.get('karte')) document.getElementById('karteId').value = params.get('karte');
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (saved && saved.submissionId && (Date.now() - saved.ts) < 90 * 60 * 1000) {
-          showProgressScreen(saved.submissionId, '');
-        }
-      } catch (e) {}
     })();
   </script>
 </body>
