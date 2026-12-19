@@ -145,4 +145,487 @@
       background: rgba(13, 16, 33, 0.65); border: 1px solid var(--card-border);
       font-family: -apple-system, sans-serif;
     }
-    .karte-id-val { font
+    .karte-id-val { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #fff; margin: 6px 0 10px; }
+    .link-btn {
+      margin-top: 18px; background: transparent; border: none; color: var(--text-sub);
+      font-size: 12px; text-decoration: underline; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-en">Love &amp; Compatibility</div>
+      <h1 class="hero-title">ふたりの恋愛・相性診断</h1>
+    </div>
+
+    <div id="mode-tabs" class="tabs">
+      <button type="button" id="tab-first" class="tab-btn is-active">初回：相性診断</button>
+      <button type="button" id="tab-followup" class="tab-btn">2回目以降：深掘り</button>
+    </div>
+
+    <div id="error-banner" class="error-box"></div>
+
+    <form id="compat-form" novalidate>
+      <div class="hp-wrap" aria-hidden="true">
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="orderNumber">オーダー番号（10桁） <span class="req">必須</span></label>
+          <input type="text" id="orderNumber" inputmode="numeric" placeholder="1234567890" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="deliveryEmail">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" required>
+          <div class="note">※STORESご購入時と同じメールアドレス</div>
+        </div>
+      </div>
+
+      <div id="followup-only-block" class="card is-hidden">
+        <div class="field">
+          <label for="karteId">専用カルテID <span class="req">必須</span></label>
+          <div class="karte-row">
+            <input type="text" id="karteId" placeholder="例：KRT-XXXX-XXXX">
+            <button type="button" id="verify-karte-btn" class="sub-btn">照合</button>
+          </div>
+          <div id="verify-badge" class="verify-badge"></div>
+        </div>
+      </div>
+
+      <div id="first-self-block" class="card">
+        <h2 class="section-title">あなたについて</h2>
+        <div class="field">
+          <label for="selfName">お名前 <span class="req">必須</span></label>
+          <input type="text" id="selfName" placeholder="山田 花子" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="selfBirth">生年月日 <span class="req">必須</span></label>
+          <input type="date" id="selfBirth">
+        </div>
+        <div class="field">
+          <label for="selfTime">出生時刻 <span class="opt">任意</span></label>
+          <div class="time-row">
+            <input type="time" id="selfTime">
+            <label class="chk-inline"><input type="checkbox" id="selfTimeUnknown"> 不明</label>
+          </div>
+          <input type="hidden" id="selfZone" value="Asia/Tokyo">
+        </div>
+      </div>
+
+      <div id="first-partner-block" class="card">
+        <h2 class="section-title">お相手について</h2>
+        <div class="field">
+          <label for="partnerName">お名前（イニシャル・呼び名可） <span class="req">必須</span></label>
+          <input type="text" id="partnerName" placeholder="K / 佐藤 健太" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="partnerBirth">生年月日 <span class="req">必須</span></label>
+          <input type="date" id="partnerBirth">
+        </div>
+        <div class="field">
+          <label for="partnerTime">出生時刻 <span class="opt">任意</span></label>
+          <div class="time-row">
+            <input type="time" id="partnerTime">
+            <label class="chk-inline"><input type="checkbox" id="partnerTimeUnknown"> 不明</label>
+          </div>
+          <input type="hidden" id="partnerZone" value="Asia/Tokyo">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label id="relation-label" for="relationStatus">現在の関係性 <span class="req">必須</span></label>
+          <select id="relationStatus"></select>
+        </div>
+        <div class="field">
+          <label id="concern-label" for="concern">ご相談内容・知りたいこと <span class="req">必須</span></label>
+          <textarea id="concern" maxlength="1200" required></textarea>
+          <span id="char-count" class="is-hidden">0</span>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">申し込む</button>
+    </form>
+
+    <div id="progress-panel" class="card">
+      <div class="status-label" id="prog-label">お申し込みを受け付けました</div>
+      <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
+      <div class="prog-pct" id="prog-percent">進捗 10%</div>
+      <div class="status-detail" id="prog-detail">
+        完成次第メールにてPDFをお届けします（この画面は閉じて構いません）。
+      </div>
+
+      <div id="issued-karte-box" class="karte-box">
+        <div style="font-size:12px;color:#b8bed4;">次回深掘り用 カルテID</div>
+        <div id="issued-karte-id" class="karte-id-val"></div>
+        <button type="button" id="copy-karte-btn" class="sub-btn" style="padding:7px 14px;">IDをコピー</button>
+      </div>
+
+      <button type="button" id="new-form-btn" class="link-btn">別の注文を申し込む</button>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
+    const FOLLOWUP_STORES_URL = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
+    const STORAGE_KEY = 'okaeri_compat_active_submission_v1';
+
+    const RELATIONS_FIRST = [
+      ['crush', '片思い'],
+      ['dating', '交際中・パートナー'],
+      ['reunion', '復縁を望んでいる'],
+      ['ambiguous', '曖昧な関係・友達以上'],
+      ['marriage', '結婚・将来を考えている'],
+      ['other', 'その他']
+    ];
+    const RELATIONS_FOLLOWUP = [
+      ['unchanged', '前回から大きな変化なし'],
+      ['closer', '少し距離が縮まった'],
+      ['contacted', '連絡・会話・再会があった'],
+      ['stalled', 'すれ違い・停滞している'],
+      ['shifted', '関係性や状況が変わった']
+    ];
+
+    let currentMode = 'COMPAT_FIRST';
+    let pollTimer = null;
+
+    const elForm = document.getElementById('compat-form');
+    const elTabs = document.getElementById('mode-tabs');
+    const elTabFirst = document.getElementById('tab-first');
+    const elTabFollow = document.getElementById('tab-followup');
+    const elFollowBlock = document.getElementById('followup-only-block');
+    const elSelfBlock = document.getElementById('first-self-block');
+    const elPartnerBlock = document.getElementById('first-partner-block');
+    const elRelation = document.getElementById('relationStatus');
+    const elRelationLabel = document.getElementById('relation-label');
+    const elConcern = document.getElementById('concern');
+    const elConcernLabel = document.getElementById('concern-label');
+    const elCharCount = document.getElementById('char-count');
+    const elError = document.getElementById('error-banner');
+    const elSubmit = document.getElementById('submit-btn');
+    const elProgress = document.getElementById('progress-panel');
+
+    function generateUuidV4() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function randomHex32() {
+      let s = '';
+      for (let i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
+      return s;
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        elError.style.display = 'none';
+        elError.textContent = '';
+        return;
+      }
+      elError.textContent = msg;
+      elError.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchMode(mode) {
+      currentMode = mode === 'COMPAT_FOLLOWUP' ? 'COMPAT_FOLLOWUP' : 'COMPAT_FIRST';
+      const isFollow = currentMode === 'COMPAT_FOLLOWUP';
+      elTabFirst.classList.toggle('is-active', !isFollow);
+      elTabFollow.classList.toggle('is-active', isFollow);
+      elFollowBlock.classList.toggle('is-hidden', !isFollow);
+      elSelfBlock.classList.toggle('is-hidden', isFollow);
+      elPartnerBlock.classList.toggle('is-hidden', isFollow);
+
+      const options = isFollow ? RELATIONS_FOLLOWUP : RELATIONS_FIRST;
+      elRelation.innerHTML = options.map(function (o) {
+        return '<option value="' + o[0] + '">' + o[1] + '</option>';
+      }).join('');
+
+      elRelationLabel.innerHTML = (isFollow ? '前回からの変化' : '現在の関係性') + ' <span class="req">必須</span>';
+      elConcernLabel.innerHTML = (isFollow ? '今回知りたいこと・最近の出来事' : 'ご相談内容・知りたいこと') + ' <span class="req">必須</span>';
+      elConcern.placeholder = isFollow
+        ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
+        : 'お相手との状況や、今いちばん知りたいことをご記入ください。';
+      elSubmit.textContent = '申し込む';
+      showError('');
+    }
+
+    elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
+    elTabFollow.addEventListener('click', function () { switchMode('COMPAT_FOLLOWUP'); });
+
+    function bindUnknownToggle(chkId, timeId, zoneId) {
+      const chk = document.getElementById(chkId);
+      const tm = document.getElementById(timeId);
+      const zn = document.getElementById(zoneId);
+      chk.addEventListener('change', function () {
+        tm.disabled = chk.checked;
+        zn.disabled = chk.checked;
+        if (chk.checked) tm.value = '';
+      });
+    }
+    bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
+    bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
+
+    elConcern.addEventListener('input', function () {
+      elCharCount.textContent = Array.from(elConcern.value).length;
+    });
+
+    document.getElementById('copy-karte-btn').addEventListener('click', async function () {
+      const btn = this;
+      const idText = (document.getElementById('issued-karte-id').textContent || '').trim();
+      if (!idText) return;
+      try {
+        await navigator.clipboard.writeText(idText);
+      } catch (e) {
+        const temp = document.createElement('input');
+        temp.value = idText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      btn.textContent = '✓ コピーしました';
+      setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
+    });
+
+    function callJsonp(params, callbackPrefix) {
+      return new Promise(function (resolve, reject) {
+        const cbName = callbackPrefix + '_' + randomHex32();
+        const script = document.createElement('script');
+        const timer = setTimeout(function () {
+          cleanup();
+          reject(new Error('通信がタイムアウトしました。'));
+        }, 20000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function (data) {
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = function () {
+          cleanup();
+          reject(new Error('サーバーへの接続に失敗しました。'));
+        };
+
+        const q = new URLSearchParams(Object.assign({}, params, { callback: cbName }));
+        script.src = GAS_WEB_APP_URL + '?' + q.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    document.getElementById('verify-karte-btn').addEventListener('click', async function () {
+      const btn = this;
+      const badge = document.getElementById('verify-badge');
+      const email = document.getElementById('deliveryEmail').value.trim();
+      const karteId = document.getElementById('karteId').value.trim();
+      badge.className = 'verify-badge';
+      if (!email || !karteId) {
+        badge.textContent = 'メールアドレスとカルテIDを入力してください。';
+        badge.classList.add('is-err');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await callJsonp({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify');
+        if (res && res.status === 'ok') {
+          document.getElementById('karteId').value = res.karteId;
+          badge.textContent = '✓ 照合完了：' + res.selfName + ' 様 × ' + res.partnerName + ' 様';
+          badge.classList.add('is-ok');
+        } else {
+          badge.textContent = (res && res.message) || 'IDまたはメールアドレスが一致しません。';
+          badge.classList.add('is-err');
+        }
+      } catch (err) {
+        badge.textContent = err.message || '照合に失敗しました。';
+        badge.classList.add('is-err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function showProgressScreen(submissionId, initialKarteId) {
+      elForm.classList.add('is-hidden');
+      elTabs.classList.add('is-hidden');
+      elProgress.style.display = 'block';
+      if (initialKarteId) {
+        document.getElementById('issued-karte-id').textContent = initialKarteId;
+        document.getElementById('issued-karte-box').style.display = 'block';
+      }
+      startPollingReceipt(submissionId);
+    }
+
+    function startPollingReceipt(submissionId) {
+      if (pollTimer) clearInterval(pollTimer);
+      let attempts = 0;
+
+      async function checkOnce() {
+        attempts++;
+        try {
+          const res = await callJsonp({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt');
+          if (!res) return;
+          if (res.status === 'invalid') {
+            clearInterval(pollTimer);
+            localStorage.removeItem(STORAGE_KEY);
+            elProgress.style.display = 'none';
+            elForm.classList.remove('is-hidden');
+            elTabs.classList.remove('is-hidden');
+            elSubmit.disabled = false;
+            showError(res.message || '入力内容をご確認のうえ再度送信してください。');
+            return;
+          }
+          if (res.karteId) {
+            document.getElementById('issued-karte-id').textContent = res.karteId;
+            document.getElementById('issued-karte-box').style.display = 'block';
+          }
+          if (res.progress) {
+            const p = res.progress;
+            document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
+            document.getElementById('prog-percent').textContent = '進捗 ' + (p.percent || 10) + '%';
+            document.getElementById('prog-label').textContent = p.label || '作成を進めています…';
+            document.getElementById('prog-detail').textContent = p.detail || '';
+            if (p.phase === 'completed' || p.percent >= 100) {
+              clearInterval(pollTimer);
+              localStorage.removeItem(STORAGE_KEY);
+            }
+          }
+        } catch (e) {
+          if (attempts > 180) clearInterval(pollTimer);
+        }
+      }
+
+      checkOnce();
+      pollTimer = setInterval(checkOnce, 12000);
+    }
+
+    elForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      showError('');
+
+      const orderNumber = document.getElementById('orderNumber').value
+        .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+        .replace(/[\s-‐‑‒–—−ー]/g, '').trim();
+      const deliveryEmail = document.getElementById('deliveryEmail').value.trim();
+      const concern = elConcern.value.trim();
+
+      if (!/^\d{10}$/.test(orderNumber)) {
+        showError('オーダー番号は10桁の数字で入力してください。');
+        return;
+      }
+      if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
+        showError('メールアドレスを正しく入力してください。');
+        return;
+      }
+      if (!concern) {
+        showError('ご相談内容を入力してください。');
+        return;
+      }
+
+      const submissionId = generateUuidV4();
+      const payload = {
+        submissionId: submissionId,
+        orderNumber: orderNumber,
+        deliveryFormat: 'pdf',
+        deliveryEmail: deliveryEmail,
+        productType: currentMode,
+        relationStatus: elRelation.value,
+        concern: concern,
+        website: document.getElementById('website').value
+      };
+
+      if (currentMode === 'COMPAT_FOLLOWUP') {
+        const karteId = document.getElementById('karteId').value.trim();
+        if (!karteId) {
+          showError('専用カルテIDを入力してください。');
+          return;
+        }
+        payload.karteId = karteId;
+      } else {
+        const selfName = document.getElementById('selfName').value.trim();
+        const selfBirth = document.getElementById('selfBirth').value;
+        const partnerName = document.getElementById('partnerName').value.trim();
+        const partnerBirth = document.getElementById('partnerBirth').value;
+        if (!selfName || !selfBirth) {
+          showError('あなたのお名前と生年月日を入力してください。');
+          return;
+        }
+        if (!partnerName || !partnerBirth) {
+          showError('お相手のお名前と生年月日を入力してください。');
+          return;
+        }
+        const selfUnknown = document.getElementById('selfTimeUnknown').checked || !document.getElementById('selfTime').value;
+        const partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !document.getElementById('partnerTime').value;
+
+        payload.name = selfName;
+        payload.birthDate = selfBirth;
+        payload.birthTimeUnknown = selfUnknown;
+        payload.birthTime = selfUnknown ? '' : document.getElementById('selfTime').value;
+        payload.birthTimeZone = selfUnknown ? '' : document.getElementById('selfZone').value;
+        payload.partnerName = partnerName;
+        payload.partnerBirthDate = partnerBirth;
+        payload.partnerBirthTimeUnknown = partnerUnknown;
+        payload.partnerBirthTime = partnerUnknown ? '' : document.getElementById('partnerTime').value;
+        payload.partnerBirthTimeZone = partnerUnknown ? '' : document.getElementById('partnerZone').value;
+      }
+
+      elSubmit.disabled = true;
+      elSubmit.textContent = '送信中…';
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ submissionId: submissionId, ts: Date.now() }));
+        showProgressScreen(submissionId, '');
+      } catch (err) {
+        elSubmit.disabled = false;
+        elSubmit.textContent = '申し込む';
+        showError('通信エラーが発生しました。再度お試しください。');
+      }
+    });
+
+    document.getElementById('new-form-btn').addEventListener('click', function () {
+      if (pollTimer) clearInterval(pollTimer);
+      localStorage.removeItem(STORAGE_KEY);
+      elProgress.style.display = 'none';
+      document.getElementById('issued-karte-box').style.display = 'none';
+      elForm.classList.remove('is-hidden');
+      elTabs.classList.remove('is-hidden');
+      elSubmit.disabled = false;
+      elSubmit.textContent = '申し込む';
+    });
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'followup') {
+        switchMode('COMPAT_FOLLOWUP');
+      } else {
+        switchMode('COMPAT_FIRST');
+      }
+      if (params.get('order')) document.getElementById('orderNumber').value = params.get('order');
+      if (params.get('karte')) document.getElementById('karteId').value = params.get('karte');
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.submissionId && (Date.now() - saved.ts) < 90 * 60 * 1000) {
+          showProgressScreen(saved.submissionId, '');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
