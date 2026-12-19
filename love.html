@@ -245,6 +245,7 @@
         </div>
       </div>
 
+      <div id="error-banner-bottom" class="error-box"></div>
       <button type="submit" id="submit-btn" class="submit-btn">申し込む</button>
     </form>
 
@@ -301,6 +302,7 @@
       var elConcern = document.getElementById('concern');
       var elConcernLabel = document.getElementById('concern-label');
       var elError = document.getElementById('error-banner');
+      var elErrorBottom = document.getElementById('error-banner-bottom');
       var elSubmit = document.getElementById('submit-btn');
       var elProgress = document.getElementById('progress-panel');
 
@@ -372,11 +374,14 @@
         if (!msg) {
           elError.style.display = 'none';
           elError.textContent = '';
+          elErrorBottom.style.display = 'none';
+          elErrorBottom.textContent = '';
           return;
         }
         elError.textContent = msg;
         elError.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        elErrorBottom.textContent = msg;
+        elErrorBottom.style.display = 'block';
       }
 
       function switchMode(mode) {
@@ -436,36 +441,23 @@
         setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
       });
 
-      function callJsonp(params, callbackPrefix) {
-        return new Promise(function (resolve, reject) {
-          var cbName = callbackPrefix + '_' + randomHex32();
-          var script = document.createElement('script');
-          var timer = setTimeout(function () {
-            cleanup();
-            reject(new Error('通信がタイムアウトしました。'));
-          }, 20000);
+      function callGasAction(params, callbackPrefix) {
+        var cbName = callbackPrefix + '_' + randomHex32();
+        var q = new URLSearchParams();
+        Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
+        q.set('callback', cbName);
+        var url = GAS_WEB_APP_URL + '?' + q.toString();
 
-          function cleanup() {
-            clearTimeout(timer);
-            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
-            if (script.parentNode) script.parentNode.removeChild(script);
-          }
-
-          window[cbName] = function (data) {
-            cleanup();
-            resolve(data);
-          };
-          script.onerror = function () {
-            cleanup();
-            reject(new Error('サーバーへの接続に失敗しました。'));
-          };
-
-          var q = new URLSearchParams();
-          Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
-          q.set('callback', cbName);
-          script.src = GAS_WEB_APP_URL + '?' + q.toString();
-          document.body.appendChild(script);
-        });
+        return fetch(url, { method: 'GET', credentials: 'omit', redirect: 'follow' })
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var start = text.indexOf('(');
+            var end = text.lastIndexOf(')');
+            if (start !== -1 && end > start) {
+              return JSON.parse(text.slice(start + 1, end));
+            }
+            return JSON.parse(text);
+          });
       }
 
       document.getElementById('verify-karte-btn').addEventListener('click', function () {
@@ -480,7 +472,7 @@
           return;
         }
         btn.disabled = true;
-        callJsonp({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify')
+        callGasAction({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify')
           .then(function (res) {
             if (res && res.status === 'ok') {
               document.getElementById('karteId').value = res.karteId;
@@ -500,10 +492,14 @@
           });
       });
 
-      function showProgressScreen(submissionId) {
+      function showProgressScreen(submissionId, initialKarteId) {
         elForm.classList.add('is-hidden');
         elTabs.classList.add('is-hidden');
         elProgress.style.display = 'block';
+        if (initialKarteId) {
+          document.getElementById('issued-karte-id').textContent = initialKarteId;
+          document.getElementById('issued-karte-box').style.display = 'block';
+        }
         startPollingReceipt(submissionId);
       }
 
@@ -513,10 +509,10 @@
 
         function checkOnce() {
           attempts++;
-          callJsonp({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt')
+          callGasAction({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt')
             .then(function (res) {
               if (!res) return;
-              if (res.status === 'invalid') {
+              if (res.status === 'invalid' || res.status === 'error') {
                 clearInterval(pollTimer);
                 elProgress.style.display = 'none';
                 elForm.classList.remove('is-hidden');
@@ -622,19 +618,35 @@
 
         elSubmit.disabled = true;
         elSubmit.textContent = '送信中…';
+
         fetch(GAS_WEB_APP_URL, {
           method: 'POST',
-          mode: 'no-cors',
+          credentials: 'omit',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
-        }).then(function () {
-          showProgressScreen(submissionId);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }).catch(function () {
-          elSubmit.disabled = false;
-          elSubmit.textContent = '申し込む';
-          showError('通信エラーが発生しました。再度お試しください。');
-        });
+        })
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (e) {}
+            if (!data) {
+              throw new Error('サーバー応答の読み取りに失敗しました（デプロイのアクセス権が「全員」になっているか確認してください）。');
+            }
+            if (data.ok === false || data.accepted === false || data.status === 'invalid' || data.status === 'error' || data.status === 'rejected') {
+              elSubmit.disabled = false;
+              elSubmit.textContent = '申し込む';
+              showError(data.message || '入力内容エラーで弾かれました。');
+              return;
+            }
+            showProgressScreen(submissionId, data.karteId || '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          })
+          .catch(function (err) {
+            elSubmit.disabled = false;
+            elSubmit.textContent = '申し込む';
+            showError('送信エラー：' + (err && err.message ? err.message : '通信に失敗しました。'));
+          });
       });
 
       document.getElementById('new-form-btn').addEventListener('click', function () {
