@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ふたりの恋愛・相性診断 お申し込みフォーム｜おかえりなさい占い</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090D1D;
+      --bg-card: #121A33;
+      --bg-input: #0C1226;
+      --sakura: #F3D5DC;
+      --rose: #D47A92;
+      --gold: #E5C99B;
+      --text-main: #F8F5F7;
+      --text-sub: #B8C0D4;
+      --border: rgba(243, 213, 220, 0.24);
+      --border-focus: #E5C99B;
+      --danger: #FDA4AF;
+      --ok: #A7F3D0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 80% 10%, #1F2B52 0%, #0E152B 48%, #070B18 100%);
+      color: var(--text-main);
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 16px 64px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero-kicker {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+    .hero-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin: 0;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      appearance: none;
+      background: rgba(18, 26, 51, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 10px;
+      color: var(--text-sub);
+      font-family: "Shippori Mincho", serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .tab-btn span {
+      display: block;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, #253363 0%, #3A2648 100%);
+      border-color: var(--sakura);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(212, 122, 146, 0.22);
+    }
+    .card {
+      background: rgba(18, 26, 51, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+    }
+    .sec-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(243, 213, 220, 0.14);
+    }
+    .sec-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+      padding-bottom: 0;
+    }
+    .sec-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--sakura);
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-title::before {
+      content: "❀";
+      color: var(--gold);
+      font-size: 14px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    label.field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #F1F5F9;
+      margin-bottom: 6px;
+    }
+    .req {
+      display: inline-block;
+      font-size: 10.5px;
+      background: rgba(212, 122, 146, 0.28);
+      color: var(--sakura);
+      border: 1px solid rgba(243, 213, 220, 0.4);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .opt {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-left: 6px;
+      font-weight: 400;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--border-focus);
+    }
+    input:disabled, select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin: 5px 0 0;
+    }
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .time-grid { grid-template-columns: 1fr; }
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--sakura);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .check-inline input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--rose);
+    }
+    .karte-verify-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .karte-verify-row input { flex: 1; }
+    .verify-btn {
+      background: rgba(229, 201, 155, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .verify-btn:disabled { opacity: 0.5; cursor: wait; }
+    .verify-badge {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .verify-badge.is-ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      color: var(--ok);
+    }
+    .verify-badge.is-err {
+      display: block;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(253, 164, 175, 0.4);
+      color: var(--danger);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #C76B85 0%, #9E4760 100%);
+      color: #FFFFFF;
+      font-family: "Shippori Mincho", serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(199, 107, 133, 0.35);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .submit-btn:hover { transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+    .error-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: var(--danger);
+      font-size: 13.5px;
+    }
+    .hp-trap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* 進捗画面 */
+    .progress-panel { display: none; text-align: center; padding: 10px 4px; }
+    .progress-kicker {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin: 0 0 6px;
+    }
+    .progress-label {
+      font-family: "Shippori Mincho", serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 14px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #E5C99B, #D47A92);
+      border-radius: 99px;
+      transition: width 0.6s ease;
+    }
+    .progress-percent {
+      font-size: 13px;
+      color: var(--sakura);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .progress-detail {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      text-align: left;
+      background: rgba(12, 18, 38, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    /* カルテID案内カード（続編リピート導線つき） */
+    .issued-karte-box {
+      display: none;
+      background: linear-gradient(145deg, rgba(37, 51, 99, 0.55) 0%, rgba(58, 38, 72, 0.45) 100%);
+      border: 1px solid rgba(229, 201, 155, 0.55);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .karte-box-label {
+      font-size: 12.5px;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .karte-id-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .karte-id-row strong {
+      font-family: monospace;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      color: #FFE8EE;
+      background: rgba(9, 13, 29, 0.55);
+      padding: 4px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(243, 213, 220, 0.25);
+    }
+    .copy-karte-btn {
+      background: rgba(229, 201, 155, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-karte-btn:hover {
+      background: rgba(229, 201, 155, 0.3);
+    }
+    .karte-followup-guide {
+      text-align: left;
+      border-top: 1px solid rgba(243, 213, 220, 0.2);
+      padding-top: 12px;
+    }
+    .kfg-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sakura);
+      margin: 0 0 6px;
+      letter-spacing: 0.04em;
+    }
+    .kfg-body {
+      font-size: 12.8px;
+      color: #E2E8F0;
+      line-height: 1.72;
+      margin: 0 0 8px;
+    }
+    .kfg-highlight {
+      color: #FFE8EE;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 122, 146, 0.7);
+      text-underline-offset: 3px;
+    }
+    .kfg-note {
+      font-size: 11.8px;
+      color: var(--text-sub);
+      margin: 0 0 10px;
+    }
+    .kfg-shop-link {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(229, 201, 155, 0.5);
+      padding-bottom: 1px;
+    }
+    .kfg-shop-link:hover {
+      opacity: 0.85;
+    }
+    .reset-link {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .is-hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="hero-kicker">Six Divinations Love &amp; Compatibility</p>
+      <h1 class="hero-title">ふたりの恋愛・相性診断</h1>
+      <p class="hero-desc">四柱推命・算命学・西洋占星術・九星気学・数秘術・タロット統合鑑定<br>A5横向きPDF（スマホ横画面対応）をメールでお届けします</p>
+    </header>
+
+    <div class="mode-tabs" id="mode-tabs" role="tablist">
+      <button type="button" class="tab-btn is-active" id="tab-first" data-mode="COMPAT_FIRST">
+        初回：ふたりの相性診断
+        <span>全32ページ本編＋専用カルテID発行</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-followup" data-mode="COMPAT_FOLLOWUP">
+        2回目以降：深掘り追加診断
+        <span>カルテIDをお持ちの方（全10ページ続編）</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <div id="error-banner" class="error-banner" role="alert"></div>
+
+      <form id="compat-form" novalidate>
+        <input type="text" name="website" id="website" class="hp-trap" tabindex="-1" autocomplete="off">
+
+        <!-- 共通：ご注文情報 -->
+        <div class="sec-block">
+          <h2 class="sec-title">STORES ご注文情報</h2>
+          <div class="field">
+            <label class="field-label" for="orderNumber">STORES オーダー番号（10桁の数字）<span class="req">必須</span></label>
+            <input type="text" id="orderNumber" inputmode="numeric" maxlength="14" placeholder="例：1234567890" required>
+            <p class="field-hint">STORES購入完了メールに記載されている10桁の番号をご入力ください。</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="deliveryEmail">お届け先メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="deliveryEmail" maxlength="254" placeholder="STORESご購入時と同じメールアドレス" required>
+            <p class="field-hint">誤配防止のため、必ずSTORES購入時と同じメールアドレスをご入力ください。</p>
+          </div>
+        </div>
+
+        <!-- 2回目以降専用：カルテID入力ブロック -->
+        <div class="sec-block is-hidden" id="followup-only-block">
+          <h2 class="sec-title">あなた専用カルテIDの照合</h2>
+          <div class="field">
+            <label class="field-label" for="karteId">専用カルテID<span class="req">必須</span></label>
+            <div class="karte-verify-row">
+              <input type="text" id="karteId" maxlength="20" placeholder="例：OK-7F3A-4829">
+              <button type="button" class="verify-btn" id="verify-karte-btn">カルテを照合</button>
+            </div>
+            <p class="field-hint">初回鑑定書PDFの最終ページ、または納品メールに記載のIDをご入力ください（生年月日の再入力は不要です）。</p>
+            <div id="verify-badge" class="verify-badge"></div>
+          </div>
+        </div>
+
+        <!-- 初回専用：ご本人情報 -->
+        <div class="sec-block" id="first-self-block">
+          <h2 class="sec-title">あなた（ご本人）の情報</h2>
+          <div class="field">
+            <label class="field-label" for="selfName">お名前（ニックネーム可）<span class="req">必須</span></label>
+            <input type="text" id="selfName" maxlength="60" placeholder="表紙と本文の呼びかけに使用します">
+          </div>
+          <div class="field">
+            <label class="field-label" for="selfBirth">生年月日<span class="req">必須</span></label>
+            <input type="text" id="selfBirth" min="1900-01-01" max="2029-12-31" placeholder="例: 1990-05-12">
+          </div>
+          <div class="field">
+            <label class="field-label">出生時刻・出生地タイムゾーン<span class="opt">任意（不明でも鑑定可能です）</span></label>
+            <div class="time-grid">
+              <input type="time" id="selfTime">
+              <select id="selfZone">
+                <option value="+09:00" selected>日本国内（UTC+09:00）</option>
+                <option value="+08:00">台湾・香港・シンガポール（+08:00）</option>
+                <option value="+00:00">イギリス・UTC（+00:00）</option>
+                <option value="+01:00">中央ヨーロッパ（+01:00）</option>
+                <option value="-05:00">米国東部（-05:00）</option>
+                <option value="-08:00">米国太平洋（-08:00）</option>
+                <option value="+10:00">オーストラリア東部（+10:00）</option>
+              </select>
+            </div>
+            <label class="check-inline">
+              <input type="checkbox" id="selfTimeUnknown"> 出生時刻は不明（正午基準で算出）
+            </label>
+          </div>
+        </div>
+
+        <!-- 初回専用：お相手情報 -->
+        <div class="sec-block" id="first-partner-block">
+          <h2 class="sec-title">お相手の情報</h2>
+          <div class="field">
+            <label class="field-label" for="partnerName">お相手のお名前（イニシャル・ニックネーム可）<span class="req">必須</span></label>
+            <input type="text" id="partnerName" maxlength="60" placeholder="例：Kさん ／ たくや など">
+          </div>
+          <div class="field">
+            <label class="field-label" for="partnerBirth">お相手の生年月日<span class="req">必須</span></label>
+            <input type="text" id="partnerBirth" min="1900-01-01" max="2029-12-31" placeholder="例: 1990-05-12">
+          </div>
+          <div class="field">
+            <label class="field-label">お相手の出生時刻<span class="opt">任意（不明な場合はチェックのまま）</span></label>
+            <div class="time-grid">
+              <input type="time" id="partnerTime" disabled>
+              <select id="partnerZone" disabled>
+                <option value="+09:00" selected>日本国内（UTC+09:00）</option>
+                <option value="+08:00">アジア UTC+08:00</option>
+                <option value="+00:00">ヨーロッパ UTC+00:00</option>
+                <option value="-05:00">北米東部 UTC-05:00</option>
+                <option value="-08:00">北米西海岸 UTC-08:00</option>
+              </select>
+            </div>
+            <label class="check-inline">
+              <input type="checkbox" id="partnerTimeUnknown" checked> お相手の出生時刻は不明（正午基準で算出）
+            </label>
+          </div>
+        </div>
+
+        <!-- 共通：関係性と自由質問 -->
+        <div class="sec-block">
+          <h2 class="sec-title">現在の関係性とご相談内容</h2>
+          <div class="field">
+            <label class="field-label" for="relationStatus" id="relation-label">現在の関係性<span class="req">必須</span></label>
+            <select id="relationStatus"></select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="concern" id="concern-label">今いちばん知りたいこと・お悩み（1,200文字まで）<span class="req">必須</span></label>
+            <textarea id="concern" maxlength="1200" placeholder="お相手との現在の状況や、気になっている言動、これからどうなりたいかなどをご自由にお書きください。具体的なほど処方箋レターが深まります。"></textarea>
+            <p class="field-hint"><span id="char-count">0</span> / 1,200文字</p>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">鑑定書データの作成を申し込む</button>
+      </form>
+
+      <!-- 送信後のリアルタイム進捗パネル -->
+      <div id="progress-panel" class="progress-panel">
+        <p class="progress-kicker">CREATING YOUR READING BOOKLET</p>
+        <h2 class="progress-label" id="prog-label">お申し込み内容を確認しています…</h2>
+        <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
+        <p class="progress-percent" id="prog-percent">進捗 10%</p>
+
+        <div class="progress-detail" id="prog-detail">
+          お申し込みを受け付けました。この画面を閉じても鑑定書の作成は自動で進み、完成次第ご登録のメールアドレス宛にPDF添付でお届けいたします。
+        </div>
+
+        <div class="issued-karte-box" id="issued-karte-box">
+          <span class="karte-box-label">次回以降の深掘り相談に使える「あなた専用カルテID」</span>
+          <div class="karte-id-row">
+            <strong id="issued-karte-id"></strong>
+            <button type="button" class="copy-karte-btn" id="copy-karte-btn">IDをコピー</button>
+          </div>
+          <div class="karte-followup-guide">
+            <p class="kfg-title">❀ さらに深掘りして相談したいとき（続編メニューのご案内）</p>
+            <p class="kfg-body">
+              鑑定書を読んだあと「相手からこんな連絡が来た」「状況が動いたので次の一手を知りたい」など、さらに自由文で質問を重ねたいときは、リピート専用の<strong>『続編・深掘り追加診断（全10ページ）』</strong>をご利用いただけます。<br>
+              この専用カルテIDをご入力いただくだけで、<span class="kfg-highlight">次回からはおふたりの生年月日を入れ直す必要がなく、今回の6占術データとこれまでの相談内容がそのまま引き継がれます。</span>
+            </p>
+            <p class="kfg-note">※このカルテIDは、完成後に届く「納品メール」と「鑑定書PDFの最終ページ」にも記載されますのでご安心ください。</p>
+            <a href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener noreferrer" class="kfg-shop-link" id="followup-shop-link">▶ おかえりなさい占い STORESショップを見る</a>
+          </div>
+        </div>
+
+        <button type="button" class="reset-link" id="new-form-btn">新しいお申し込み画面に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ▼ GASから直接開く場合は自動でURLが入ります（外部サイト設置時のみ /exec URLを貼り付け）
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
+
+
+    // ▼ STORESで「続編・深掘り追加診断」の商品ページを公開したら、その商品URLに書き換えると直接リンクされます
+    const FOLLOWUP_STORES_URL = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
+
+    const STORAGE_KEY = 'okaeri_compat_active_submission_v1';
+    const RELATIONS_FIRST = [
+      ['crush', '片思い'],
+      ['dating', '交際中・パートナー'],
+      ['reunion', '復縁を望んでいる'],
+      ['ambiguous', '曖昧な関係・友達以上'],
+      ['marriage', '結婚・将来を考えている'],
+      ['other', 'その他（遠距離・秘密の恋など）']
+    ];
+    const RELATIONS_FOLLOWUP = [
+      ['unchanged', '前回から大きな変化なし'],
+      ['closer', '前回より少し距離が縮まった'],
+      ['contacted', '連絡・会話・再会があった'],
+      ['stalled', 'すれ違い・停滞を感じている'],
+      ['shifted', '関係性や状況が変わった']
+    ];
+
+    let currentMode = 'COMPAT_FIRST';
+    let pollTimer = null;
+
+    const elForm = document.getElementById('compat-form');
+    const elTabs = document.getElementById('mode-tabs');
+    const elTabFirst = document.getElementById('tab-first');
+    const elTabFollow = document.getElementById('tab-followup');
+    const elFollowBlock = document.getElementById('followup-only-block');
+    const elSelfBlock = document.getElementById('first-self-block');
+    const elPartnerBlock = document.getElementById('first-partner-block');
+    const elRelation = document.getElementById('relationStatus');
+    const elRelationLabel = document.getElementById('relation-label');
+    const elConcern = document.getElementById('concern');
+    const elConcernLabel = document.getElementById('concern-label');
+    const elCharCount = document.getElementById('char-count');
+    const elError = document.getElementById('error-banner');
+    const elSubmit = document.getElementById('submit-btn');
+    const elProgress = document.getElementById('progress-panel');
+    const elShopLink = document.getElementById('followup-shop-link');
+    if (elShopLink && FOLLOWUP_STORES_URL) elShopLink.href = FOLLOWUP_STORES_URL;
+
+    function generateUuidV4() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    }
+
+    function randomHex32() {
+      let s = '';
+      for (let i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
+      return s;
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        elError.style.display = 'none';
+        elError.textContent = '';
+        return;
+      }
+      elError.textContent = msg;
+      elError.style.display = 'block';
+      elError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function switchMode(mode) {
+      currentMode = mode === 'COMPAT_FOLLOWUP' ? 'COMPAT_FOLLOWUP' : 'COMPAT_FIRST';
+      const isFollow = currentMode === 'COMPAT_FOLLOWUP';
+      elTabFirst.classList.toggle('is-active', !isFollow);
+      elTabFollow.classList.toggle('is-active', isFollow);
+      elFollowBlock.classList.toggle('is-hidden', !isFollow);
+      elSelfBlock.classList.toggle('is-hidden', isFollow);
+      elPartnerBlock.classList.toggle('is-hidden', isFollow);
+
+      const options = isFollow ? RELATIONS_FOLLOWUP : RELATIONS_FIRST;
+      elRelation.innerHTML = options.map(function (o) {
+        return '<option value="' + o[0] + '">' + o[1] + '</option>';
+      }).join('');
+
+      elRelationLabel.innerHTML = (isFollow ? '前回からの関係性の変化' : '現在の関係性') + '<span class="req">必須</span>';
+      elConcernLabel.innerHTML = (isFollow ? '今回深掘りしたいご質問・最近の出来事（1,200文字まで）' : '今いちばん知りたいこと・お悩み（1,200文字まで）') + '<span class="req">必須</span>';
+      elConcern.placeholder = isFollow
+        ? '例：前回の鑑定のあと彼からこんなLINEが来ました。どういう心理なのか、いつどんな返信をすると効果的か知りたいです。'
+        : 'お相手との現在の状況や、気になっている言動、これからどうなりたいかなどをご自由にお書きください。';
+      elSubmit.textContent = isFollow ? '続編・深掘りリーディングを申し込む' : 'ふたりの恋愛・相性鑑定書を申し込む';
+      showError('');
+    }
+
+    elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
+    elTabFollow.addEventListener('click', function () { switchMode('COMPAT_FOLLOWUP'); });
+
+    function bindUnknownToggle(chkId, timeId, zoneId) {
+      const chk = document.getElementById(chkId);
+      const tm = document.getElementById(timeId);
+      const zn = document.getElementById(zoneId);
+      chk.addEventListener('change', function () {
+        tm.disabled = chk.checked;
+        zn.disabled = chk.checked;
+        if (chk.checked) tm.value = '';
+      });
+    }
+    bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
+    bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
+
+    elConcern.addEventListener('input', function () {
+      elCharCount.textContent = Array.from(elConcern.value).length;
+    });
+
+    // カルテIDワンタップコピー
+    document.getElementById('copy-karte-btn').addEventListener('click', async function () {
+      const btn = this;
+      const idText = (document.getElementById('issued-karte-id').textContent || '').trim();
+      if (!idText) return;
+      try {
+        await navigator.clipboard.writeText(idText);
+        btn.textContent = '✓ コピーしました';
+        setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
+      } catch (e) {
+        const temp = document.createElement('input');
+        temp.value = idText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        btn.textContent = '✓ コピーしました';
+        setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
+      }
+    });
+
+    function callJsonp(params, callbackPrefix) {
+      return new Promise(function (resolve, reject) {
+        if (!/^https:\/\/script\.google\.com\/macros\/s\//.test(GAS_WEB_APP_URL)) {
+          reject(new Error('GAS_WEB_APP_URL がまだ設定されていません。'));
+          return;
+        }
+        const cbName = callbackPrefix + '_' + randomHex32();
+        const script = document.createElement('script');
+        const timer = setTimeout(function () {
+          cleanup();
+          reject(new Error('通信がタイムアウトしました。'));
+        }, 20000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function (data) {
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = function () {
+          cleanup();
+          reject(new Error('サーバーへの接続に失敗しました。'));
+        };
+
+        const q = new URLSearchParams(Object.assign({}, params, { callback: cbName }));
+        script.src = GAS_WEB_APP_URL + '?' + q.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    // カルテID事前照合ボタン
+    document.getElementById('verify-karte-btn').addEventListener('click', async function () {
+      const btn = this;
+      const badge = document.getElementById('verify-badge');
+      const email = document.getElementById('deliveryEmail').value.trim();
+      const karteId = document.getElementById('karteId').value.trim();
+      badge.className = 'verify-badge';
+      if (!email || !karteId) {
+        badge.textContent = '先に「お届け先メールアドレス」と「専用カルテID」の両方を入力してください。';
+        badge.classList.add('is-err');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const res = await callJsonp({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify');
+        if (res && res.status === 'ok') {
+          document.getElementById('karteId').value = res.karteId;
+          badge.textContent = '✓ カルテ照合完了：' + res.selfName + ' 様 × ' + res.partnerName + ' 様（これまでの鑑定 ' + (res.consultCount || 1) + '回）';
+          badge.classList.add('is-ok');
+        } else {
+          badge.textContent = (res && res.message) || 'カルテIDまたはメールアドレスが一致しません。';
+          badge.classList.add('is-err');
+        }
+      } catch (err) {
+        badge.textContent = err.message || '照合通信に失敗しました。';
+        badge.classList.add('is-err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function showProgressScreen(submissionId, initialKarteId) {
+      elForm.classList.add('is-hidden');
+      elTabs.classList.add('is-hidden');
+      elProgress.style.display = 'block';
+      if (initialKarteId) {
+        document.getElementById('issued-karte-id').textContent = initialKarteId;
+        document.getElementById('issued-karte-box').style.display = 'block';
+      }
+      startPollingReceipt(submissionId);
+    }
+
+    function startPollingReceipt(submissionId) {
+      if (pollTimer) clearInterval(pollTimer);
+      let attempts = 0;
+
+      async function checkOnce() {
+        attempts++;
+        try {
+          const res = await callJsonp({ action: 'receipt', submissionId: submissionId }, 'bookletReceipt');
+          if (!res) return;
+          if (res.status === 'invalid') {
+            clearInterval(pollTimer);
+            localStorage.removeItem(STORAGE_KEY);
+            elProgress.style.display = 'none';
+            elForm.classList.remove('is-hidden');
+            elTabs.classList.remove('is-hidden');
+            elSubmit.disabled = false;
+            showError(res.message || '入力内容をご確認のうえ、もう一度送信してください。');
+            return;
+          }
+          if (res.karteId) {
+            document.getElementById('issued-karte-id').textContent = res.karteId;
+            document.getElementById('issued-karte-box').style.display = 'block';
+          }
+          if (res.progress) {
+            const p = res.progress;
+            document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
+            document.getElementById('prog-percent').textContent = '進捗 ' + (p.percent || 10) + '%';
+            document.getElementById('prog-label').textContent = p.label || '作成を進めています…';
+            document.getElementById('prog-detail').textContent = p.detail || '';
+            if (p.phase === 'completed' || p.percent >= 100) {
+              clearInterval(pollTimer);
+              localStorage.removeItem(STORAGE_KEY);
+            }
+          }
+        } catch (e) {
+          if (attempts > 180) clearInterval(pollTimer);
+        }
+      }
+
+      checkOnce();
+      pollTimer = setInterval(checkOnce, 12000);
+    }
+
+    elForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      showError('');
+
+      if (!/^https:\/\/script\.google\.com\/macros\/s\//.test(GAS_WEB_APP_URL)) {
+        showError('フォーム内の GAS_WEB_APP_URL に Apps Script の /exec URL を設定してください。');
+        return;
+      }
+
+      const orderNumber = document.getElementById('orderNumber').value.replace(/[\s-‐‑‒–—−ー]/g, '').trim();
+      const deliveryEmail = document.getElementById('deliveryEmail').value.trim();
+      const concern = elConcern.value.trim();
+
+      if (!/^\d{10}$/.test(orderNumber)) {
+        showError('STORESオーダー番号は10桁の半角数字で入力してください。');
+        return;
+      }
+      if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
+        showError('お届け先のメールアドレスを正しく入力してください。');
+        return;
+      }
+      if (!concern) {
+        showError('ご相談内容・知りたいことを入力してください。');
+        return;
+      }
+
+      const submissionId = generateUuidV4();
+      const payload = {
+        submissionId: submissionId,
+        orderNumber: orderNumber,
+        deliveryFormat: 'pdf',
+        deliveryEmail: deliveryEmail,
+        productType: currentMode,
+        relationStatus: elRelation.value,
+        concern: concern,
+        website: document.getElementById('website').value
+      };
+
+      if (currentMode === 'COMPAT_FOLLOWUP') {
+        const karteId = document.getElementById('karteId').value.trim();
+        if (!karteId) {
+          showError('専用カルテIDを入力してください。');
+          return;
+        }
+        payload.karteId = karteId;
+      } else {
+        const selfName = document.getElementById('selfName').value.trim();
+        const selfBirth = document.getElementById('selfBirth').value;
+        const partnerName = document.getElementById('partnerName').value.trim();
+        const partnerBirth = document.getElementById('partnerBirth').value;
+        if (!selfName || !selfBirth) {
+          showError('あなたのお名前と生年月日を入力してください。');
+          return;
+        }
+        if (!partnerName || !partnerBirth) {
+          showError('お相手のお名前（イニシャル可）と生年月日を入力してください。');
+          return;
+        }
+        const selfUnknown = document.getElementById('selfTimeUnknown').checked || !document.getElementById('selfTime').value;
+        const partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !document.getElementById('partnerTime').value;
+
+        payload.name = selfName;
+        payload.birthDate = selfBirth;
+        payload.birthTimeUnknown = selfUnknown;
+        payload.birthTime = selfUnknown ? '' : document.getElementById('selfTime').value;
+        payload.birthTimeZone = selfUnknown ? '' : document.getElementById('selfZone').value;
+        payload.partnerName = partnerName;
+        payload.partnerBirthDate = partnerBirth;
+        payload.partnerBirthTimeUnknown = partnerUnknown;
+        payload.partnerBirthTime = partnerUnknown ? '' : document.getElementById('partnerTime').value;
+        payload.partnerBirthTimeZone = partnerUnknown ? '' : document.getElementById('partnerZone').value;
+      }
+
+      elSubmit.disabled = true;
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ submissionId: submissionId, ts: Date.now() }));
+        showProgressScreen(submissionId, '');
+      } catch (err) {
+        elSubmit.disabled = false;
+        showError('送信に失敗しました。通信環境をご確認のうえ再度お試しください。');
+      }
+    });
+
+    document.getElementById('new-form-btn').addEventListener('click', function () {
+      if (pollTimer) clearInterval(pollTimer);
+      localStorage.removeItem(STORAGE_KEY);
+      elProgress.style.display = 'none';
+      document.getElementById('issued-karte-box').style.display = 'none';
+      elForm.classList.remove('is-hidden');
+      elTabs.classList.remove('is-hidden');
+      elSubmit.disabled = false;
+    });
+
+    // 初期化（URLパラメータ対応 ＆ 進行中セッションの自動復帰）
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'followup') {
+        switchMode('COMPAT_FOLLOWUP');
+      } else {
+        switchMode('COMPAT_FIRST');
+      }
+      if (params.get('order')) document.getElementById('orderNumber').value = params.get('order');
+      if (params.get('karte')) document.getElementById('karteId').value = params.get('karte');
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.submissionId && (Date.now() - saved.ts) < 90 * 60 * 1000) {
+          showProgressScreen(saved.submissionId, '');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
