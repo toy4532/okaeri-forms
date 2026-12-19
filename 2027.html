@@ -60,9 +60,16 @@
       border-radius: 10px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
+    input:disabled { opacity: 0.45; }
     textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
     .date-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
     .date-row select { padding: 12px 10px; }
+    .time-row { display: flex; align-items: center; gap: 10px; }
+    .time-row input[type="time"] { flex: 1; }
+    .chk-inline {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; color: var(--text-sub); font-weight: 500; margin: 0; white-space: nowrap; cursor: pointer;
+    }
     .note { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
     .error-box {
       display: none; background-color: #4a1c2a;
@@ -130,7 +137,10 @@
         </div>
         <div class="field">
           <label for="birthTime">出生時刻 <span class="badge-opt">任意</span></label>
-          <input type="time" id="birthTime">
+          <div class="time-row">
+            <input type="time" id="birthTime">
+            <label class="chk-inline"><input type="checkbox" id="birthTimeUnknown"> 不明</label>
+          </div>
         </div>
       </div>
 
@@ -156,6 +166,7 @@
         </div>
       </div>
 
+      <div id="errorBoxBottom" class="error-box"></div>
       <button type="submit" id="submitBtn" class="submit-btn">申し込む</button>
     </form>
 
@@ -173,12 +184,29 @@
       var GAS_URL = 'https://script.google.com/macros/s/AKfycbxKMgDQ0413JXdoRSszIEKM_MvLvHKt_cWTb5R0W54xH71ybcgx8_mTlhOVl4PB2EpQ_Q/exec';
       var form = document.getElementById('bookletForm');
       var errorBox = document.getElementById('errorBox');
+      var errorBoxBottom = document.getElementById('errorBoxBottom');
       var submitBtn = document.getElementById('submitBtn');
       var lifeContext = document.getElementById('lifeContext');
       var concern = document.getElementById('concern');
       var elYear = document.getElementById('birthYear');
       var elMonth = document.getElementById('birthMonth');
       var elDay = document.getElementById('birthDay');
+      var elTime = document.getElementById('birthTime');
+      var elTimeUnknown = document.getElementById('birthTimeUnknown');
+
+      elTimeUnknown.addEventListener('change', function () {
+        elTime.disabled = elTimeUnknown.checked;
+        if (elTimeUnknown.checked) elTime.value = '';
+      });
+
+      function friendlyError(msg) {
+        var s = String(msg || '').trim();
+        if (!s) return '入力内容をご確認のうえ、もう一度お試しください。';
+        if (/UTC|HH:mm|時差/i.test(s)) return '出生時刻の形式を確認してください（わからない場合は空欄または「不明」にチェックを入れてください）。';
+        if (/order|オーダー|注文番号/i.test(s) && /重複|使用済|すでに|登録済/.test(s)) return 'このオーダー番号はすでにお申し込み済みです。';
+        if (/メール|email/i.test(s)) return 'メールアドレスをご確認のうえ、STORESご購入時と同じアドレスをご入力ください。';
+        return s;
+      }
 
       function initDateSelects(yEl, mEl, dEl) {
         var nowY = new Date().getFullYear();
@@ -226,9 +254,16 @@
       }
 
       function showError(msg) {
-        errorBox.textContent = msg;
+        if (!msg) {
+          errorBox.style.display = 'none';
+          errorBoxBottom.style.display = 'none';
+          return;
+        }
+        var clean = friendlyError(msg);
+        errorBox.textContent = clean;
         errorBox.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        errorBoxBottom.textContent = clean;
+        errorBoxBottom.style.display = 'block';
       }
 
       function renderProgress(prog) {
@@ -240,26 +275,23 @@
         if (prog.detail) document.getElementById('progDetail').textContent = prog.detail;
       }
 
-      function checkReceiptJsonp(submissionId) {
-        return new Promise(function (resolve) {
-          var cbName = 'bookletReceipt_' + randomHex32();
-          var script = document.createElement('script');
-          var timer = setTimeout(function () { cleanup(); resolve(null); }, 9000);
-          function cleanup() {
-            clearTimeout(timer);
-            try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
-            if (script.parentNode) script.parentNode.removeChild(script);
-          }
-          window[cbName] = function (data) { cleanup(); resolve(data); };
-          script.onerror = function () { cleanup(); resolve(null); };
-          script.src = GAS_URL + '?action=receipt&submissionId=' + encodeURIComponent(submissionId) + '&callback=' + cbName;
-          document.body.appendChild(script);
-        });
+      function checkReceipt(submissionId) {
+        var cbName = 'bookletReceipt_' + randomHex32();
+        var url = GAS_URL + '?action=receipt&submissionId=' + encodeURIComponent(submissionId) + '&callback=' + cbName;
+        return fetch(url, { method: 'GET', credentials: 'omit', redirect: 'follow' })
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var start = text.indexOf('(');
+            var end = text.lastIndexOf(')');
+            if (start !== -1 && end > start) return JSON.parse(text.slice(start + 1, end));
+            return JSON.parse(text);
+          })
+          .catch(function () { return null; });
       }
 
       function startPolling(submissionId) {
         var timer = setInterval(function () {
-          checkReceiptJsonp(submissionId).then(function (res) {
+          checkReceipt(submissionId).then(function (res) {
             if (res && res.progress) {
               renderProgress(res.progress);
               if (res.progress.phase === 'completed' || res.progress.percent >= 100) {
@@ -272,7 +304,7 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        errorBox.style.display = 'none';
+        showError('');
 
         var orderNumber = document.getElementById('orderNumber').value
           .replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
@@ -293,6 +325,9 @@
           return;
         }
 
+        var timeVal = elTime.value.trim();
+        var timeUnknown = elTimeUnknown.checked || !timeVal;
+
         submitBtn.disabled = true;
         submitBtn.textContent = '送信中…';
 
@@ -304,8 +339,9 @@
           deliveryEmail: deliveryEmail,
           name: name,
           birthDate: birthDate,
-          birthTime: document.getElementById('birthTime').value.trim(),
-          birthTimeZone: 'Asia/Tokyo',
+          birthTimeUnknown: timeUnknown,
+          birthTime: timeUnknown ? '' : timeVal,
+          birthTimeZone: timeUnknown ? '' : '+09:00',
           readingFocus: document.getElementById('readingFocus').value,
           lifeContext: lifeContext.value.trim(),
           concern: concernVal,
@@ -314,30 +350,32 @@
 
         fetch(GAS_URL, {
           method: 'POST',
-          mode: 'no-cors',
+          credentials: 'omit',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
-        }).then(function () {
-          return new Promise(function (r) { setTimeout(r, 1800); });
-        }).then(function () {
-          return checkReceiptJsonp(submissionId);
-        }).then(function (res) {
-          if (res && res.status === 'invalid') {
+        })
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (_) {}
+            if (data && (data.ok === false || data.accepted === false || data.status === 'invalid' || data.status === 'error')) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '申し込む';
+              showError(data.message);
+              return;
+            }
+            form.style.display = 'none';
+            document.getElementById('progressView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            checkReceipt(submissionId).then(function (r) { if (r && r.progress) renderProgress(r.progress); });
+            startPolling(submissionId);
+          })
+          .catch(function () {
             submitBtn.disabled = false;
             submitBtn.textContent = '申し込む';
-            showError('入力内容をご確認のうえ再度お試しください。');
-            return;
-          }
-          form.style.display = 'none';
-          document.getElementById('progressView').style.display = 'block';
-          if (res && res.progress) renderProgress(res.progress);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          startPolling(submissionId);
-        }).catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '申し込む';
-          showError('通信エラーが発生しました。再度お試しください。');
-        });
+            showError('通信エラーが発生しました。再度お試しください。');
+          });
       });
     })();
   </script>
