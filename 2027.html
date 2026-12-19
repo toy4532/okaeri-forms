@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027年版 パーソナル鑑定書 お申し込みフォーム｜おかえりなさい占い</title>
+  <title>2027年版 パーソナル鑑定書｜お申し込み</title>
   <style>
     :root {
       --bg-top: #161b33;
@@ -26,38 +26,30 @@
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.65;
+      line-height: 1.6;
     }
-    .container { max-width: 560px; margin: 0 auto; }
-    .hero { text-align: center; margin-bottom: 24px; }
-    .hero-en { font-style: italic; font-size: 13px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 6px; }
-    .hero-title { font-size: 24px; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.05em; }
-    .hero-desc {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      font-size: 13px; color: var(--text-sub); margin: 0;
-    }
+    .container { max-width: 520px; margin: 0 auto; }
+    .hero { text-align: center; margin-bottom: 22px; }
+    .hero-en { font-style: italic; font-size: 12px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 4px; }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; }
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 20px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
-    .card-title {
-      font-size: 16px; font-weight: 700; margin: 0 0 16px;
-      color: var(--accent-light); letter-spacing: 0.04em;
-    }
     .field {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     }
     .field:last-child { margin-bottom: 0; }
     label {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-      font-size: 13.5px; font-weight: 600; margin-bottom: 7px; color: #eef0f8;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #eef0f8;
     }
-    .badge-req, .badge-opt { font-size: 11px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+    .badge-req, .badge-opt { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
     .badge-req { background: rgba(184, 107, 141, 0.35); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
     .badge-opt { background: rgba(184, 190, 212, 0.14); color: var(--text-sub); }
     input[type="text"], input[type="email"], input[type="date"], input[type="time"], select, textarea {
@@ -66,9 +58,8 @@
       border-radius: 10px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
-    textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
-    .hint { font-size: 12px; color: var(--text-sub); margin-top: 6px; }
-    .counter { text-align: right; font-size: 11.5px; color: var(--text-sub); margin-top: 4px; }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .note { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
     .error-box {
       display: none; background: rgba(180, 45, 70, 0.25);
       border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
@@ -83,25 +74,21 @@
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-    #progressView { display: none; }
+    #progressView { display: none; text-align: center; padding: 26px 20px; }
     .bar-track {
-      width: 100%; height: 10px; background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px; overflow: hidden; margin: 14px 0 10px;
+      width: 100%; height: 8px; background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px; overflow: hidden; margin: 16px 0 12px;
     }
     .bar-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #d79ab7, #b86b8d); transition: width 0.5s ease; }
-    .status-label { font-size: 15px; font-weight: 700; color: var(--accent-light); margin-bottom: 8px; }
-    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 13px; color: var(--text-sub); }
+    .status-label { font-size: 15px; font-weight: 700; color: var(--accent-light); margin-bottom: 6px; }
+    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: var(--text-sub); }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="hero">
-      <div class="hero-en">Six Divinations Personal Booklet 2027</div>
+      <div class="hero-en">Personal Booklet 2027</div>
       <h1 class="hero-title">2027年版 パーソナル鑑定書</h1>
-      <p class="hero-desc">
-        四柱推命・算命学・西洋占星術・九星気学・数秘術・タロット統合鑑定<br>
-        あなた専用のA5冊子PDF（全34ページ）を作成し、メールでお届けします
-      </p>
     </div>
 
     <div id="errorBox" class="error-box"></div>
@@ -112,70 +99,62 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">❖ STORES ご注文情報</h2>
         <div class="field">
-          <label for="orderNumber">STORES オーダー番号（10桁の数字） <span class="badge-req">必須</span></label>
-          <input type="text" id="orderNumber" inputmode="numeric" placeholder="例：1110668356" maxlength="20" required>
-          <div class="hint">購入完了メール・ご案内メールに記載されている10桁の番号をご入力ください。</div>
+          <label for="orderNumber">オーダー番号（10桁） <span class="badge-req">必須</span></label>
+          <input type="text" id="orderNumber" inputmode="numeric" placeholder="1234567890" maxlength="20" required>
         </div>
         <div class="field">
-          <label for="deliveryEmail">PDFお届け先メールアドレス <span class="badge-req">必須</span></label>
-          <input type="email" id="deliveryEmail" placeholder="例：example@gmail.com" required>
-          <div class="hint">※誤配防止のため、必ずSTORESご購入時と同じメールアドレスをご入力ください。</div>
+          <label for="deliveryEmail">メールアドレス <span class="badge-req">必須</span></label>
+          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" required>
+          <div class="note">※STORESご購入時と同じメールアドレス</div>
         </div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">❖ 鑑定対象プロフィール</h2>
         <div class="field">
-          <label for="name">お名前（ニックネーム・呼び名可） <span class="badge-req">必須</span></label>
-          <input type="text" id="name" placeholder="例：山田 花子" maxlength="80" required>
+          <label for="name">お名前 <span class="badge-req">必須</span></label>
+          <input type="text" id="name" placeholder="山田 花子" maxlength="80" required>
         </div>
         <div class="field">
           <label for="birthDate">生年月日 <span class="badge-req">必須</span></label>
           <input type="date" id="birthDate" required>
         </div>
         <div class="field">
-          <label for="birthTime">出生時刻 <span class="badge-opt">任意（不明な場合は空欄）</span></label>
+          <label for="birthTime">出生時刻 <span class="badge-opt">任意</span></label>
           <input type="time" id="birthTime">
-          <div class="hint">母子手帳などで分かる場合はご入力いただくと西洋占星術・四柱推命の精度が高まります。</div>
         </div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">❖ 重点テーマ・ご相談内容</h2>
         <div class="field">
-          <label for="readingFocus">特に詳しく知りたいテーマ <span class="badge-opt">任意</span></label>
+          <label for="readingFocus">重視したいテーマ <span class="badge-opt">任意</span></label>
           <select id="readingFocus">
-            <option value="">選択しない（バランスよく総合鑑定）</option>
+            <option value="">総合（バランスよく）</option>
             <option value="work">仕事・働き方</option>
             <option value="home">家庭・暮らし</option>
-            <option value="both">仕事・働き方と家庭・暮らしの両方</option>
+            <option value="both">仕事と家庭の両方</option>
             <option value="relationships">人間関係・パートナーシップ</option>
             <option value="interests">趣味・学び・これからの楽しみ</option>
           </select>
         </div>
         <div class="field">
-          <label for="lifeContext">今の生活や役割・状況メモ <span class="badge-opt">任意</span></label>
-          <textarea id="lifeContext" style="min-height:76px;" maxlength="240" placeholder="例：フリーランス3年目／子育てと仕事の両立中／転職を検討中 など"></textarea>
-          <div class="counter"><span id="contextCount">0</span> / 240文字</div>
+          <label for="lifeContext">現在の状況メモ <span class="badge-opt">任意</span></label>
+          <input type="text" id="lifeContext" maxlength="240" placeholder="例：フリーランス3年目、転職検討中 など">
         </div>
         <div class="field">
-          <label for="concern">今いちばん知りたいこと・お悩み <span class="badge-req">必須</span></label>
-          <textarea id="concern" maxlength="1200" placeholder="2027年に向けて気になっていること、迷っている選択、背中を押してほしいことなどをご自由にお書きください。" required></textarea>
-          <div class="counter"><span id="concernCount">0</span> / 1200文字</div>
+          <label for="concern">ご相談内容・知りたいこと <span class="badge-req">必須</span></label>
+          <textarea id="concern" maxlength="1200" placeholder="2027年に向けて知りたいことや迷っていることなどをご記入ください。" required></textarea>
         </div>
       </div>
 
-      <button type="submit" id="submitBtn" class="submit-btn">鑑定書のお申し込みを送信する</button>
+      <button type="submit" id="submitBtn" class="submit-btn">申し込む</button>
     </form>
 
     <div id="progressView" class="card">
-      <h2 class="card-title">❖ お申し込みを受け付けました</h2>
-      <div class="status-label" id="progLabel">ご注文情報を照合し、6占術の命式データを算出しています…</div>
+      <div class="status-label" id="progLabel">お申し込みを受け付けました</div>
       <div class="bar-track"><div class="bar-fill" id="progBar"></div></div>
       <div class="status-detail" id="progDetail">
-        完成まで約40〜60分ほどかかります。この画面を閉じても作成は進み、完成次第ご入力のメールアドレス宛にPDFをお届けします。
+        約40〜60分ほどでメールにてPDFをお届けします（この画面は閉じて構いません）。
       </div>
     </div>
   </div>
@@ -189,18 +168,10 @@
       var lifeContext = document.getElementById('lifeContext');
       var concern = document.getElementById('concern');
 
-      // URLパラメータ ?order=xxxx があれば自動セット
       var params = new URLSearchParams(window.location.search);
       if (params.get('order')) {
         document.getElementById('orderNumber').value = params.get('order').trim();
       }
-
-      lifeContext.addEventListener('input', function () {
-        document.getElementById('contextCount').textContent = lifeContext.value.length;
-      });
-      concern.addEventListener('input', function () {
-        document.getElementById('concernCount').textContent = concern.value.length;
-      });
 
       function randomHex32() {
         var arr = new Uint8Array(16);
@@ -257,23 +228,23 @@
         e.preventDefault();
         errorBox.style.display = 'none';
 
-        var orderNumber = document.getElementById('orderNumber').value.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); }).trim();
+        var orderNumber = document.getElementById('orderNumber').value.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); }).replace(/[\s-]/g, '').trim();
         var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
         var name = document.getElementById('name').value.trim();
         var birthDate = document.getElementById('birthDate').value.trim();
         var concernVal = concern.value.trim();
 
         if (!/^\d{10}$/.test(orderNumber)) {
-          showError('STORESオーダー番号は10桁の半角数字でご入力ください。');
+          showError('オーダー番号は10桁の数字でご入力ください。');
           return;
         }
         if (!deliveryEmail || !name || !birthDate || !concernVal) {
-          showError('必須項目（オーダー番号・メールアドレス・お名前・生年月日・お悩み）をすべてご入力ください。');
+          showError('必須項目をすべてご入力ください。');
           return;
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = '受付情報を送信しています…';
+        submitBtn.textContent = '送信中…';
 
         var submissionId = randomHex32();
         var payload = {
@@ -303,8 +274,8 @@
         }).then(function (res) {
           if (res && res.status === 'invalid') {
             submitBtn.disabled = false;
-            submitBtn.textContent = '鑑定書のお申し込みを送信する';
-            showError('入力内容にエラーがありました。メールアドレスや生年月日をご確認のうえ再度お試しください。');
+            submitBtn.textContent = '申し込む';
+            showError('入力内容をご確認のうえ再度お試しください。');
             return;
           }
           form.style.display = 'none';
@@ -314,8 +285,8 @@
           startPolling(submissionId);
         }).catch(function () {
           submitBtn.disabled = false;
-          submitBtn.textContent = '鑑定書のお申し込みを送信する';
-          showError('通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。');
+          submitBtn.textContent = '申し込む';
+          showError('通信エラーが発生しました。再度お試しください。');
         });
       });
     })();
