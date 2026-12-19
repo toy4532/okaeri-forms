@@ -7,10 +7,8 @@
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #13172e;
-      color: #f7f4f8;
+      margin: 0; padding: 0;
+      background-color: #13172e; color: #f7f4f8;
     }
     body {
       padding: 28px 16px 56px;
@@ -42,8 +40,7 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      -webkit-appearance: none;
-      appearance: none;
+      -webkit-appearance: none; appearance: none;
     }
     .tab-btn.is-active {
       background-color: #3b2238;
@@ -79,7 +76,7 @@
     .req { background-color: rgba(184, 107, 141, 0.38); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
     .opt { background-color: rgba(184, 190, 212, 0.16); color: #b8bed4; }
 
-    input[type="text"], input[type="email"], input[type="date"], input[type="time"], select, textarea {
+    input[type="text"], input[type="email"], input[type="time"], select, textarea {
       width: 100%; padding: 12px 13px; font-size: 16px; color: #f7f4f8;
       background-color: #0d1021; border: 1px solid rgba(184, 190, 212, 0.32);
       border-radius: 10px; outline: none; font-family: inherit;
@@ -87,6 +84,8 @@
     input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
     input:disabled, select:disabled { opacity: 0.45; }
     textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .date-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+    .date-row select { padding: 12px 10px; }
     .note { font-size: 11.5px; color: #b8bed4; margin-top: 5px; }
     .time-row { display: flex; align-items: center; gap: 10px; }
     .time-row input[type="time"] { flex: 1; }
@@ -118,8 +117,7 @@
       background-color: #a35277;
       background-image: linear-gradient(135deg, #b86b8d 0%, #8d3b61 100%);
       border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em;
-      -webkit-appearance: none;
-      appearance: none;
+      -webkit-appearance: none; appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
@@ -194,8 +192,12 @@
           <input type="text" id="selfName" placeholder="山田 花子" maxlength="80">
         </div>
         <div class="field">
-          <label for="selfBirth">生年月日 <span class="req">必須</span></label>
-          <input type="date" id="selfBirth">
+          <label>生年月日 <span class="req">必須</span></label>
+          <div class="date-row">
+            <select id="selfYear" aria-label="あなたの生年"></select>
+            <select id="selfMonth" aria-label="あなたの生月"></select>
+            <select id="selfDay" aria-label="あなたの生日"></select>
+          </div>
         </div>
         <div class="field">
           <label for="selfTime">出生時刻 <span class="opt">任意</span></label>
@@ -214,8 +216,12 @@
           <input type="text" id="partnerName" placeholder="K / 佐藤 健太" maxlength="80">
         </div>
         <div class="field">
-          <label for="partnerBirth">生年月日 <span class="req">必須</span></label>
-          <input type="date" id="partnerBirth">
+          <label>生年月日 <span class="req">必須</span></label>
+          <div class="date-row">
+            <select id="partnerYear" aria-label="お相手の生年"></select>
+            <select id="partnerMonth" aria-label="お相手の生月"></select>
+            <select id="partnerDay" aria-label="お相手の生日"></select>
+          </div>
         </div>
         <div class="field">
           <label for="partnerTime">出生時刻 <span class="opt">任意</span></label>
@@ -298,8 +304,52 @@
       var elSubmit = document.getElementById('submit-btn');
       var elProgress = document.getElementById('progress-panel');
 
-      // 過去にスマホブラウザに残っていた古いセッションキャッシュをクリア
       try { localStorage.removeItem('okaeri_compat_active_submission_v1'); } catch (e) {}
+
+      function initDateSelects(yId, mId, dId) {
+        var yEl = document.getElementById(yId);
+        var mEl = document.getElementById(mId);
+        var dEl = document.getElementById(dId);
+        var nowY = new Date().getFullYear();
+        var yHtml = '<option value="">年</option>';
+        for (var y = nowY; y >= 1930; y--) {
+          yHtml += '<option value="' + y + '">' + y + '年</option>';
+        }
+        yEl.innerHTML = yHtml;
+
+        var mHtml = '<option value="">月</option>';
+        for (var m = 1; m <= 12; m++) {
+          var mm = ('0' + m).slice(-2);
+          mHtml += '<option value="' + mm + '">' + m + '月</option>';
+        }
+        mEl.innerHTML = mHtml;
+
+        function updateDays() {
+          var prevD = dEl.value;
+          var yVal = parseInt(yEl.value, 10) || 2000;
+          var mVal = parseInt(mEl.value, 10) || 1;
+          var maxD = new Date(yVal, mVal, 0).getDate();
+          var dHtml = '<option value="">日</option>';
+          for (var d = 1; d <= maxD; d++) {
+            var dd = ('0' + d).slice(-2);
+            dHtml += '<option value="' + dd + '">' + d + '日</option>';
+          }
+          dEl.innerHTML = dHtml;
+          if (prevD && parseInt(prevD, 10) <= maxD) dEl.value = prevD;
+        }
+        updateDays();
+        yEl.addEventListener('change', updateDays);
+        mEl.addEventListener('change', updateDays);
+      }
+      initDateSelects('selfYear', 'selfMonth', 'selfDay');
+      initDateSelects('partnerYear', 'partnerMonth', 'partnerDay');
+
+      function getSelectedDate(yId, mId, dId) {
+        var y = document.getElementById(yId).value;
+        var m = document.getElementById(mId).value;
+        var d = document.getElementById(dId).value;
+        return (y && m && d) ? (y + '-' + m + '-' + d) : '';
+      }
 
       function generateUuidV4() {
         if (window.crypto && typeof window.crypto.randomUUID === 'function') {
@@ -544,15 +594,15 @@
           payload.karteId = karteId;
         } else {
           var selfName = document.getElementById('selfName').value.trim();
-          var selfBirth = document.getElementById('selfBirth').value;
+          var selfBirth = getSelectedDate('selfYear', 'selfMonth', 'selfDay');
           var partnerName = document.getElementById('partnerName').value.trim();
-          var partnerBirth = document.getElementById('partnerBirth').value;
+          var partnerBirth = getSelectedDate('partnerYear', 'partnerMonth', 'partnerDay');
           if (!selfName || !selfBirth) {
-            showError('あなたのお名前と生年月日を入力してください。');
+            showError('あなたのお名前と生年月日（年・月・日）を入力してください。');
             return;
           }
           if (!partnerName || !partnerBirth) {
-            showError('お相手のお名前と生年月日を入力してください。');
+            showError('お相手のお名前と生年月日（年・月・日）を入力してください。');
             return;
           }
           var selfUnknown = document.getElementById('selfTimeUnknown').checked || !document.getElementById('selfTime').value;
