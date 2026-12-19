@@ -8,37 +8,39 @@
     :root {
       --bg-top: #161b33;
       --bg-bottom: #0d1021;
-      --card-bg: rgba(28, 33, 61, 0.88);
-      --card-border: rgba(214, 179, 198, 0.22);
+      --card-bg: #1c213d;
+      --card-border: rgba(214, 179, 198, 0.25);
       --accent: #b86b8d;
       --accent-strong: #8d3b61;
       --accent-light: #f3dce6;
       --text-main: #f7f4f8;
       --text-sub: #b8bed4;
-      --input-bg: rgba(13, 16, 33, 0.75);
-      --input-border: rgba(184, 190, 212, 0.28);
+      --input-bg: #0d1021;
+      --input-border: rgba(184, 190, 212, 0.32);
     }
     * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: #13172e; color: var(--text-main);
+    }
     body {
-      margin: 0;
       padding: 28px 16px 56px;
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      color: var(--text-main);
+      background-image: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       min-height: 100vh;
       line-height: 1.6;
     }
     .container { max-width: 520px; margin: 0 auto; }
     .hero { text-align: center; margin-bottom: 22px; }
     .hero-en { font-style: italic; font-size: 12px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 4px; }
-    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; color: #ffffff; }
     .card {
-      background: var(--card-bg);
+      background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     .field {
       margin-bottom: 16px;
@@ -50,36 +52,39 @@
       font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #eef0f8;
     }
     .badge-req, .badge-opt { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .badge-req { background: rgba(184, 107, 141, 0.35); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
-    .badge-opt { background: rgba(184, 190, 212, 0.14); color: var(--text-sub); }
-    input[type="text"], input[type="email"], input[type="date"], input[type="time"], select, textarea {
+    .badge-req { background-color: rgba(184, 107, 141, 0.38); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
+    .badge-opt { background-color: rgba(184, 190, 212, 0.16); color: var(--text-sub); }
+    input[type="text"], input[type="email"], input[type="time"], select, textarea {
       width: 100%; padding: 12px 13px; font-size: 16px; color: var(--text-main);
-      background: var(--input-bg); border: 1px solid var(--input-border);
+      background-color: var(--input-bg); border: 1px solid var(--input-border);
       border-radius: 10px; outline: none; font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
     textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .date-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+    .date-row select { padding: 12px 10px; }
     .note { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
     .error-box {
-      display: none; background: rgba(180, 45, 70, 0.25);
+      display: none; background-color: #4a1c2a;
       border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
       padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     .submit-btn {
       width: 100%; padding: 15px 20px; font-size: 16px; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      background-color: #a35277;
+      background-image: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
       border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em;
-      box-shadow: 0 6px 20px rgba(141, 59, 97, 0.45);
+      -webkit-appearance: none; appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
     #progressView { display: none; text-align: center; padding: 26px 20px; }
     .bar-track {
-      width: 100%; height: 8px; background: rgba(255, 255, 255, 0.12);
+      width: 100%; height: 8px; background-color: rgba(255, 255, 255, 0.14);
       border-radius: 999px; overflow: hidden; margin: 16px 0 12px;
     }
-    .bar-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #d79ab7, #b86b8d); transition: width 0.5s ease; }
+    .bar-fill { height: 100%; width: 10%; background-color: #c87fa0; transition: width 0.5s ease; }
     .status-label { font-size: 15px; font-weight: 700; color: var(--accent-light); margin-bottom: 6px; }
     .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: var(--text-sub); }
   </style>
@@ -116,8 +121,12 @@
           <input type="text" id="name" placeholder="山田 花子" maxlength="80" required>
         </div>
         <div class="field">
-          <label for="birthDate">生年月日 <span class="badge-req">必須</span></label>
-          <input type="date" id="birthDate" required>
+          <label>生年月日 <span class="badge-req">必須</span></label>
+          <div class="date-row">
+            <select id="birthYear" aria-label="生年"></select>
+            <select id="birthMonth" aria-label="生月"></select>
+            <select id="birthDay" aria-label="生日"></select>
+          </div>
         </div>
         <div class="field">
           <label for="birthTime">出生時刻 <span class="badge-opt">任意</span></label>
@@ -167,6 +176,43 @@
       var submitBtn = document.getElementById('submitBtn');
       var lifeContext = document.getElementById('lifeContext');
       var concern = document.getElementById('concern');
+      var elYear = document.getElementById('birthYear');
+      var elMonth = document.getElementById('birthMonth');
+      var elDay = document.getElementById('birthDay');
+
+      function initDateSelects(yEl, mEl, dEl) {
+        var nowY = new Date().getFullYear();
+        var yHtml = '<option value="">年</option>';
+        for (var y = nowY; y >= 1930; y--) {
+          yHtml += '<option value="' + y + '">' + y + '年</option>';
+        }
+        yEl.innerHTML = yHtml;
+
+        var mHtml = '<option value="">月</option>';
+        for (var m = 1; m <= 12; m++) {
+          var mm = ('0' + m).slice(-2);
+          mHtml += '<option value="' + mm + '">' + m + '月</option>';
+        }
+        mEl.innerHTML = mHtml;
+
+        function updateDays() {
+          var prevD = dEl.value;
+          var yVal = parseInt(yEl.value, 10) || 2000;
+          var mVal = parseInt(mEl.value, 10) || 1;
+          var maxD = new Date(yVal, mVal, 0).getDate();
+          var dHtml = '<option value="">日</option>';
+          for (var d = 1; d <= maxD; d++) {
+            var dd = ('0' + d).slice(-2);
+            dHtml += '<option value="' + dd + '">' + d + '日</option>';
+          }
+          dEl.innerHTML = dHtml;
+          if (prevD && parseInt(prevD, 10) <= maxD) dEl.value = prevD;
+        }
+        updateDays();
+        yEl.addEventListener('change', updateDays);
+        mEl.addEventListener('change', updateDays);
+      }
+      initDateSelects(elYear, elMonth, elDay);
 
       var params = new URLSearchParams(window.location.search);
       if (params.get('order')) {
@@ -228,10 +274,14 @@
         e.preventDefault();
         errorBox.style.display = 'none';
 
-        var orderNumber = document.getElementById('orderNumber').value.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); }).replace(/[\s-]/g, '').trim();
+        var orderNumber = document.getElementById('orderNumber').value
+          .replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+          .replace(/[\s-]/g, '').trim();
         var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
         var name = document.getElementById('name').value.trim();
-        var birthDate = document.getElementById('birthDate').value.trim();
+        var birthDate = (elYear.value && elMonth.value && elDay.value)
+          ? (elYear.value + '-' + elMonth.value + '-' + elDay.value)
+          : '';
         var concernVal = concern.value.trim();
 
         if (!/^\d{10}$/.test(orderNumber)) {
@@ -239,7 +289,7 @@
           return;
         }
         if (!deliveryEmail || !name || !birthDate || !concernVal) {
-          showError('必須項目をすべてご入力ください。');
+          showError('必須項目（生年月日を含む）をすべてご入力ください。');
           return;
         }
 
