@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【初回無料】6占術カルテ＆個別お悩み鑑定書 お申し込みフォーム｜おかえりなさい占い</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FDF9FA;
+      --bg-card: #FFFFFF;
+      --sakura-main: #D4788F;
+      --sakura-deep: #7C3A4D;
+      --sakura-soft: #FAECEF;
+      --gold-accent: #C5A059;
+      --gold-border: #E6D5B8;
+      --text-main: #2C2226;
+      --text-sub: #6B5B61;
+      --navy-card: #0D1326;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #FFF3F6 0%, var(--bg-base) 55%);
+      color: var(--text-main);
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.7;
+      padding: 24px 14px 56px;
+    }
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      padding: 22px 16px 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--sakura-deep);
+      background: var(--sakura-soft);
+      border: 1px solid #EDC9D3;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 22px;
+      line-height: 1.48;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .hero h1 span {
+      color: var(--sakura-deep);
+    }
+    .hero p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 28px rgba(124, 58, 77, 0.06);
+    }
+    .notice-box {
+      background: #FFFBFC;
+      border: 1px solid #F0D6DD;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+    .notice-box strong { color: var(--sakura-deep); }
+    .field { margin-bottom: 18px; }
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .req {
+      font-size: 11px;
+      background: var(--sakura-deep);
+      color: #FFF;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .opt {
+      font-size: 11px;
+      background: #EFE9EB;
+      color: var(--text-sub);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FFFEFE;
+      border: 1px solid #D9C8CD;
+      border-radius: 9px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sakura-main);
+      box-shadow: 0 0 0 3px rgba(212, 120, 143, 0.16);
+    }
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+    }
+    .date-unit {
+      position: relative;
+    }
+    .date-unit input {
+      padding-right: 28px;
+      text-align: center;
+    }
+    .date-unit span {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-sub);
+      pointer-events: none;
+    }
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+    textarea {
+      min-height: 135px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+    .char-count {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .hp-wrap {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .error-msg {
+      display: none;
+      background: #FFF1F3;
+      border: 1px solid #E598A8;
+      color: #9E2A42;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--sakura-deep), #9A4C63);
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(124, 58, 77, 0.24);
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    /* 進捗画面 */
+    #progress-view { display: none; }
+    .prog-title {
+      font-family: "Shippori Mincho", serif;
+      font-size: 18px;
+      color: var(--sakura-deep);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      background: #F2E4E8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, var(--sakura-main), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+    .prog-status {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .prog-detail {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: center;
+      line-height: 1.7;
+    }
+    .karte-done-box {
+      display: none;
+      margin-top: 20px;
+      background: var(--navy-card);
+      color: #F5F2F0;
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .karte-done-id {
+      font-family: "Shippori Mincho", serif;
+      font-size: 21px;
+      color: #F4B8C8;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin: 8px 0;
+    }
+    .shop-link-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 22px;
+      background: linear-gradient(90deg, #C9A461, #E2C383);
+      color: #0D1326;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-badge">四柱推命・算命学・西洋占星術・九星気学・数秘術・タロット</div>
+      <h1>6占術プロフィール表＆<br><span>個別お悩み鑑定書（PDF）</span></h1>
+      <p>あなたの本質データ一覧と、今聞きたいご相談への個別回答を全7ページの冊子PDFでお届けします</p>
+    </div>
+
+    <!-- 入力フォーム -->
+    <div class="card" id="form-view">
+      <div class="notice-box">
+        <strong>✦ ご入力の前に</strong><br>
+        STORESでのご注文完了メールに記載された<strong>10桁のオーダー番号</strong>と、<strong>ご購入時と同じメールアドレス</strong>をご入力ください（おひとり様初回1回限定）。
+      </div>
+
+      <div id="error-box" class="error-msg" role="alert"></div>
+
+      <form id="free-trial-form" novalidate>
+        <div class="hp-wrap" aria-hidden="true">
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="orderNumber">STORES オーダー番号（10桁）</label><span class="req">必須</span></div>
+          <input type="text" id="orderNumber" inputmode="numeric" maxlength="14" placeholder="例：1234567890" required>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="email">お届け先メールアドレス</label><span class="req">必須</span></div>
+          <p class="hint">※誤配防止のため、STORES注文時と同じアドレスをご入力ください</p>
+          <input type="email" id="email" placeholder="example@gmail.com" required>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="name">鑑定書に記載するお名前</label><span class="req">必須</span></div>
+          <p class="hint">※ニックネーム・下の名前のみでも大丈夫です</p>
+          <input type="text" id="name" maxlength="40" placeholder="例：さくら" required>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>生年月日（西暦）</label><span class="req">必須</span></div>
+          <div class="date-grid">
+            <div class="date-unit"><input type="text" id="birthYear" inputmode="numeric" maxlength="4" placeholder="1988"><span>年</span></div>
+            <div class="date-unit"><input type="text" id="birthMonth" inputmode="numeric" maxlength="2" placeholder="04"><span>月</span></div>
+            <div class="date-unit"><input type="text" id="birthDay" inputmode="numeric" maxlength="2" placeholder="15"><span>日</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="birthTime">出生時刻・生まれた場所の時差</label><span class="opt">任意（不明は空欄でOK）</span></div>
+          <p class="hint">※分かると四柱推命の時柱や月星座の精度がさらに高まります（24時間制 例 22:20）</p>
+          <div class="time-grid">
+            <input type="text" id="birthTime" inputmode="tel" maxlength="5" placeholder="例：14:30（不明は空欄）">
+            <select id="birthTimeZone">
+              <option value="+09:00" selected>日本国内（UTC+09:00）</option>
+              <option value="+08:00">台湾・香港・シンガポール（+08:00）</option>
+              <option value="+07:00">タイ・ベトナム（+07:00）</option>
+              <option value="+01:00">中央ヨーロッパ標準時（+01:00）</option>
+              <option value="+00:00">イギリス・UTC（+00:00）</option>
+              <option value="-05:00">米国東部標準時（-05:00）</option>
+              <option value="-08:00">米国太平洋標準時（-08:00）</option>
+              <option value="-10:00">ハワイ（-10:00）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="category">今回のご相談ジャンル</label><span class="req">必須</span></div>
+          <select id="category">
+            <option value="personal">自分の本質・これからの生き方・総合相談</option>
+            <option value="work">仕事・キャリア・転職・働き方</option>
+            <option value="love">恋愛・パートナー・結婚・復縁</option>
+            <option value="health">健康・心身のバランス・休息リズム</option>
+            <option value="relation">人間関係・家族・子育て・職場</option>
+            <option value="money">お金・才能の活かし方・暮らし</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label for="concern">いま気になっていること・ご相談内容</label><span class="req">必須</span></div>
+          <p class="hint">※仕事・健康・恋愛・個人のモヤモヤなど何でも自由にお書きください。状況が具体的であるほど、あなただけの深い回答になります。</p>
+          <textarea id="concern" maxlength="1200" placeholder="例：今の仕事がひと区切りつき、これからどんな働き方や方向性に力を注ぐと自分らしく輝けるのか知りたいです。最近少し疲れが溜まりやすいのも気になっています。"></textarea>
+          <div class="char-count"><span id="char-num">0</span> / 1,200文字</div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn">無料鑑定書PDFの作成を申し込む</button>
+      </form>
+    </div>
+
+    <!-- リアルタイム進捗画面 -->
+    <div class="card" id="progress-view">
+      <div class="prog-title">✦ あなた専用の鑑定書を作成しています</div>
+      <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+      <div class="prog-status" id="prog-status">お申し込みを受け付けました…</div>
+      <div class="prog-detail" id="prog-detail">完成まで約3〜5分ほどでお届けいたします。この画面を閉じても、完成次第メール添付にてPDFをお届けいたします。</div>
+
+      <div class="karte-done-box" id="karte-done-box">
+        <div style="font-size:12px;color:#C9A461;">次回引き継ぎ用・あなた専用カルテID</div>
+        <div class="karte-done-id" id="karte-done-id">OK-XXXX-XXXX</div>
+        <div style="font-size:12px;line-height:1.6;color:#E5DDD5;">メールに添付された全7ページの鑑定書PDFをご確認ください。<br>このカルテIDを使って、2027年完全版や相性診断・深掘り相談へいつでも引き継げます。</div>
+        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">おかえりなさい占い ショップを見る</a>
+      </div>
+    </div>
+
+    <div class="footer">おかえりなさい占い</div>
+  </div>
+
+  <script>
+    // ★GitHub Pages（okaeri-forms/free.html）に設置する場合は、ここに新しいGASの /exec URL を入れてください
+    // （GAS単体のWebアプリURLとして開く場合は空文字 '' のままで自動動作します）
+    var GAS_WEB_APP_URL = '';
+
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var prefillOrder = params.get('order') || '';
+      if (prefillOrder) {
+        document.getElementById('orderNumber').value = prefillOrder.replace(/\D/g, '').slice(0, 10);
+      }
+
+      var concernEl = document.getElementById('concern');
+      var charNumEl = document.getElementById('char-num');
+      concernEl.addEventListener('input', function() {
+        charNumEl.textContent = String(concernEl.value.length);
+      });
+
+      var form = document.getElementById('free-trial-form');
+      var errBox = document.getElementById('error-box');
+      var submitBtn = document.getElementById('submit-btn');
+
+      function showError(msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function normalizeDigits(str) {
+        return String(str || '').replace(/[０-９]/g, function(c) {
+          return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+        }).replace(/[：]/g, ':').trim();
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        errBox.style.display = 'none';
+
+        var orderNumber = normalizeDigits(document.getElementById('orderNumber').value).replace(/[\s-]/g, '');
+        if (/^\d{9}$/.test(orderNumber)) orderNumber = '0' + orderNumber;
+        var email = document.getElementById('email').value.trim();
+        var name = document.getElementById('name').value.trim();
+        var y = normalizeDigits(document.getElementById('birthYear').value);
+        var m = normalizeDigits(document.getElementById('birthMonth').value).padStart(2, '0');
+        var d = normalizeDigits(document.getElementById('birthDay').value).padStart(2, '0');
+        var rawTime = normalizeDigits(document.getElementById('birthTime').value);
+        var tz = document.getElementById('birthTimeZone').value;
+        var category = document.getElementById('category').value;
+        var concern = concernEl.value.trim();
+
+        if (!/^\d{10}$/.test(orderNumber)) {
+          return showError('STORESオーダー番号は10桁の数字でご入力ください。');
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return showError('正しいメールアドレスをご入力ください。');
+        }
+        if (!name) {
+          return showError('鑑定書に記載するお名前をご入力ください。');
+        }
+        if (!/^\d{4}$/.test(y) || !/^(0[1-9]|1[0-2])$/.test(m) || !/^(0[1-9]|[12]\d|3[01])$/.test(d)) {
+          return showError('生年月日を西暦（例：1988年 4月 15日）で正しくご入力ください。');
+        }
+
+        var formattedTime = '';
+        if (rawTime) {
+          var tm = /^(\d{1,2}):(\d{2})$/.exec(rawTime) || /^(\d{2})(\d{2})$/.exec(rawTime);
+          if (!tm || Number(tm[1]) > 23 || Number(tm[2]) > 59) {
+            return showError('出生時刻は24時間制の「14:30」や「08:05」の形式でご入力ください（不明な場合は空欄にしてください）。');
+          }
+          formattedTime = String(tm[1]).padStart(2, '0') + ':' + tm[2];
+        }
+
+        if (concern.length < 5) {
+          return showError('ご相談内容を5文字以上でご入力ください。');
+        }
+
+        var payload = {
+          orderNumber: orderNumber,
+          email: email,
+          name: name,
+          birthDate: y + '-' + m + '-' + d,
+          birthTime: formattedTime,
+          birthTimeZone: formattedTime ? tz : '',
+          category: category,
+          concern: concern,
+          website: document.getElementById('website').value
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '受付情報を送信しています…';
+
+        sendToBackend(payload, function(res) {
+          if (!res || !res.ok) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '無料鑑定書PDFの作成を申し込む';
+            return showError((res && res.message) || '送信に失敗しました。時間をおいて再度お試しください。');
+          }
+          startProgressView(res.receiptId, res.progress);
+        });
+      });
+
+      function sendToBackend(payload, callback) {
+        if (typeof google !== 'undefined' && google.script && google.script.run && !GAS_WEB_APP_URL) {
+          google.script.run
+            .withSuccessHandler(callback)
+            .withFailureHandler(function(err) {
+              callback({ ok: false, message: err && err.message ? err.message : '通信エラーが発生しました。' });
+            })
+            .submitFreeTrialWebForm(payload);
+          return;
+        }
+        if (!GAS_WEB_APP_URL) {
+          return callback({ ok: false, message: 'フォームの接続先URL（GAS_WEB_APP_URL）が未設定です。' });
+        }
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+        .then(function(r) { return r.json(); })
+        .then(callback)
+        .catch(function() {
+          callback({ ok: false, message: '通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。' });
+        });
+      }
+
+      function startProgressView(receiptId, initialProg) {
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('progress-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderProgress(initialProg);
+
+        var timer = setInterval(function() {
+          pollProgress(receiptId, function(prog) {
+            if (!prog) return;
+            renderProgress(prog);
+            if (prog.phase === 'completed' || prog.phase === 'attention') {
+              clearInterval(timer);
+            }
+          });
+        }, 8000);
+      }
+
+      function renderProgress(prog) {
+        if (!prog) return;
+        document.getElementById('bar-fill').style.width = Math.max(12, Number(prog.percent || 20)) + '%';
+        if (prog.label) document.getElementById('prog-status').textContent = prog.label;
+        if (prog.detail) document.getElementById('prog-detail').textContent = prog.detail;
+        if (prog.phase === 'completed' && prog.karteId) {
+          document.getElementById('karte-done-id').textContent = prog.karteId;
+          document.getElementById('karte-done-box').style.display = 'block';
+        }
+      }
+
+      function pollProgress(receiptId, cb) {
+        if (typeof google !== 'undefined' && google.script && google.script.run && !GAS_WEB_APP_URL) {
+          fetch(window.location.pathname + '?action=progress&receiptId=' + encodeURIComponent(receiptId))
+            .then(function(r) { return r.json(); }).then(cb).catch(function(){});
+          return;
+        }
+        if (!GAS_WEB_APP_URL) return;
+        var cbName = 'okaeriFreeProg_' + Math.floor(Math.random() * 1000000);
+        var script = document.createElement('script');
+        window[cbName] = function(data) {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          cb(data);
+        };
+        script.src = GAS_WEB_APP_URL + '?action=progress&receiptId=' + encodeURIComponent(receiptId) + '&callback=' + cbName;
+        document.body.appendChild(script);
+      }
+    })();
+  </script>
+</body>
+</html>
