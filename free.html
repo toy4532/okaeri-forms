@@ -24,31 +24,32 @@
       color: var(--text-main);
       font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
       line-height: 1.7;
-      padding: 24px 14px 56px;
+      padding: 20px 12px 56px;
+      -webkit-text-size-adjust: 100%;
     }
     .container {
-      max-width: 580px;
+      max-width: 560px;
       margin: 0 auto;
     }
     .hero {
       text-align: center;
-      padding: 22px 16px 24px;
+      padding: 18px 10px 22px;
     }
     .hero-badge {
       display: inline-block;
-      font-size: 11.5px;
-      letter-spacing: 0.1em;
+      font-size: 11px;
+      letter-spacing: 0.06em;
       color: var(--sakura-deep);
       background: var(--sakura-soft);
       border: 1px solid #EDC9D3;
-      padding: 4px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-weight: 700;
       margin-bottom: 12px;
     }
     .hero h1 {
       font-family: "Shippori Mincho", serif;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.48;
       color: var(--text-main);
       margin-bottom: 10px;
@@ -57,35 +58,36 @@
       color: var(--sakura-deep);
     }
     .hero p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-sub);
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
-      padding: 24px 20px;
+      padding: 22px 16px;
       box-shadow: 0 8px 28px rgba(124, 58, 77, 0.06);
     }
     .notice-box {
       background: #FFFBFC;
       border: 1px solid #F0D6DD;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 12px 13px;
       font-size: 12.5px;
       color: var(--text-sub);
       margin-bottom: 20px;
     }
     .notice-box strong { color: var(--sakura-deep); }
-    .field { margin-bottom: 18px; }
+    .field { margin-bottom: 20px; }
     .label-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-bottom: 6px;
     }
     label {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -96,6 +98,7 @@
       padding: 1px 7px;
       border-radius: 4px;
       font-weight: 700;
+      white-space: nowrap;
     }
     .opt {
       font-size: 11px;
@@ -103,26 +106,44 @@
       color: var(--text-sub);
       padding: 1px 7px;
       border-radius: 4px;
+      white-space: nowrap;
     }
     .hint {
       font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      line-height: 1.55;
     }
+    /* iPhone自動ズーム防止のため入力系は16px統一 */
     input[type="text"],
     input[type="email"],
     select,
     textarea {
       width: 100%;
-      padding: 12px 13px;
-      font-size: 15px;
+      padding: 12px 12px;
+      font-size: 16px;
       font-family: inherit;
       color: var(--text-main);
-      background: #FFFEFE;
+      background-color: #FFFEFE;
       border: 1px solid #D9C8CD;
       border-radius: 9px;
       transition: border-color 0.2s, box-shadow 0.2s;
       appearance: none;
+      -webkit-appearance: none;
+    }
+    select {
+      padding-right: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%237C3A4D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 8px;
+      cursor: pointer;
+    }
+    select:disabled {
+      background-color: #F5F1F2;
+      color: #A3969B;
+      border-color: #E5DCE0;
+      cursor: default;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
@@ -131,40 +152,53 @@
     }
     .date-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 6px;
     }
-    .date-unit {
-      position: relative;
-    }
-    .date-unit input {
-      padding-right: 28px;
-      text-align: center;
-    }
-    .date-unit span {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-      color: var(--text-sub);
-      pointer-events: none;
+    .date-grid select {
+      padding-left: 10px;
+      padding-right: 26px;
     }
     .time-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 10px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+    }
+    .time-grid select {
+      padding-left: 10px;
+      padding-right: 26px;
+    }
+    .overseas-toggle {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+    .overseas-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sakura-deep);
+      cursor: pointer;
+    }
+    .tz-box {
+      display: none;
+      margin-top: 8px;
     }
     textarea {
-      min-height: 135px;
+      min-height: 140px;
       resize: vertical;
       line-height: 1.65;
     }
     .char-count {
       text-align: right;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-sub);
-      margin-top: 4px;
+      margin-top: 5px;
+      padding-right: 2px;
     }
     .hp-wrap {
       position: absolute;
@@ -186,7 +220,7 @@
     .submit-btn {
       width: 100%;
       padding: 15px 20px;
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       font-family: inherit;
       color: #FFFFFF;
@@ -314,28 +348,67 @@
         </div>
 
         <div class="field">
-          <div class="label-row"><label>生年月日（西暦）</label><span class="req">必須</span></div>
+          <div class="label-row"><label for="birthYear">生年月日（西暦）</label><span class="req">必須</span></div>
           <div class="date-grid">
-            <div class="date-unit"><input type="text" id="birthYear" inputmode="numeric" maxlength="4" placeholder="1988"><span>年</span></div>
-            <div class="date-unit"><input type="text" id="birthMonth" inputmode="numeric" maxlength="2" placeholder="04"><span>月</span></div>
-            <div class="date-unit"><input type="text" id="birthDay" inputmode="numeric" maxlength="2" placeholder="15"><span>日</span></div>
+            <select id="birthYear" aria-label="生まれた年" required></select>
+            <select id="birthMonth" aria-label="生まれた月" required></select>
+            <select id="birthDay" aria-label="生まれた日" required></select>
           </div>
         </div>
 
         <div class="field">
-          <div class="label-row"><label for="birthTime">出生時刻・生まれた場所の時差</label><span class="opt">任意（不明は空欄でOK）</span></div>
-          <p class="hint">※分かると四柱推命の時柱や月星座の精度がさらに高まります（24時間制 例 22:20）</p>
+          <div class="label-row"><label for="birthHour">出生時刻</label><span class="opt">任意（不明でもOK）</span></div>
+          <p class="hint">※母子手帳などでわかる場合のみお選びください（「不明」のままでも鑑定できます）</p>
           <div class="time-grid">
-            <input type="text" id="birthTime" inputmode="tel" maxlength="5" placeholder="例：14:30（不明は空欄）">
-            <select id="birthTimeZone">
-              <option value="+09:00" selected>日本国内（UTC+09:00）</option>
-              <option value="+08:00">台湾・香港・シンガポール（+08:00）</option>
-              <option value="+07:00">タイ・ベトナム（+07:00）</option>
-              <option value="+01:00">中央ヨーロッパ標準時（+01:00）</option>
-              <option value="+00:00">イギリス・UTC（+00:00）</option>
-              <option value="-05:00">米国東部標準時（-05:00）</option>
-              <option value="-08:00">米国太平洋標準時（-08:00）</option>
-              <option value="-10:00">ハワイ（-10:00）</option>
+            <select id="birthHour" aria-label="生まれた時">
+              <option value="" selected>不明（わからない）</option>
+              <option value="00">午前 0時（0時）</option>
+              <option value="01">午前 1時（1時）</option>
+              <option value="02">午前 2時（2時）</option>
+              <option value="03">午前 3時（3時）</option>
+              <option value="04">午前 4時（4時）</option>
+              <option value="05">午前 5時（5時）</option>
+              <option value="06">午前 6時（6時）</option>
+              <option value="07">午前 7時（7時）</option>
+              <option value="08">午前 8時（8時）</option>
+              <option value="09">午前 9時（9時）</option>
+              <option value="10">午前10時（10時）</option>
+              <option value="11">午前11時（11時）</option>
+              <option value="12">午後 0時（12時）</option>
+              <option value="13">午後 1時（13時）</option>
+              <option value="14">午後 2時（14時）</option>
+              <option value="15">午後 3時（15時）</option>
+              <option value="16">午後 4時（16時）</option>
+              <option value="17">午後 5時（17時）</option>
+              <option value="18">午後 6時（18時）</option>
+              <option value="19">午後 7時（19時）</option>
+              <option value="20">午後 8時（20時）</option>
+              <option value="21">午後 9時（21時）</option>
+              <option value="22">午後10時（22時）</option>
+              <option value="23">午後11時（23時）</option>
+            </select>
+            <select id="birthMinute" aria-label="生まれた分" disabled>
+              <option value="">— 分</option>
+            </select>
+          </div>
+
+          <label class="overseas-toggle">
+            <input type="checkbox" id="overseasCheck">
+            <span>海外で生まれた方のみチェック（時差を選択）</span>
+          </label>
+          <div class="tz-box" id="tzBox">
+            <select id="birthTimeZone" aria-label="生まれた場所の時差">
+              <option value="+09:00" selected>日本・韓国（UTC+09:00）</option>
+              <option value="+08:00">台湾・香港・シンガポール・中国（UTC+08:00）</option>
+              <option value="+07:00">タイ・ベトナム（UTC+07:00）</option>
+              <option value="+10:00">オーストラリア東部（UTC+10:00）</option>
+              <option value="+01:00">ヨーロッパ中部・パリ・ベルリン（UTC+01:00）</option>
+              <option value="+00:00">イギリス・ロンドン（UTC+00:00）</option>
+              <option value="-05:00">アメリカ東部・ニューヨーク（UTC-05:00）</option>
+              <option value="-06:00">アメリカ中部・シカゴ（UTC-06:00）</option>
+              <option value="-08:00">アメリカ西海岸・ロサンゼルス（UTC-08:00）</option>
+              <option value="-10:00">ハワイ（UTC-10:00）</option>
+              <option value="-03:00">ブラジル・サンパウロ（UTC-03:00）</option>
             </select>
           </div>
         </div>
@@ -382,23 +455,116 @@
   </div>
 
   <script>
-    // ★GitHub Pages（okaeri-forms/free.html）に設置する場合は、ここに新しいGASの /exec URL を入れてください
-    // （GAS単体のWebアプリURLとして開く場合は空文字 '' のままで自動動作します）
+    // ★GitHub Pages（okaeri-forms/free.html）に置く際は、いま設定済みの /exec URL をここに入れてください
     var GAS_WEB_APP_URL = '';
 
     (function() {
+      // 1. オーダー番号のURL自動入力
       var params = new URLSearchParams(window.location.search);
       var prefillOrder = params.get('order') || '';
       if (prefillOrder) {
         document.getElementById('orderNumber').value = prefillOrder.replace(/\D/g, '').slice(0, 10);
       }
 
+      // 2. 生年月日プルダウン生成（スマホのドラムが1985年前後からすぐ選べる中央配置）
+      var yearEl = document.getElementById('birthYear');
+      var monthEl = document.getElementById('birthMonth');
+      var dayEl = document.getElementById('birthDay');
+      var currentYear = new Date().getFullYear();
+
+      for (var y = 1930; y <= currentYear; y++) {
+        if (y === 1985) {
+          var phY = document.createElement('option');
+          phY.value = '';
+          phY.textContent = '年を選択';
+          phY.selected = true;
+          yearEl.appendChild(phY);
+        }
+        var optY = document.createElement('option');
+        optY.value = String(y);
+        optY.textContent = y + '年';
+        yearEl.appendChild(optY);
+      }
+
+      var phM = document.createElement('option');
+      phM.value = '';
+      phM.textContent = '月';
+      phM.selected = true;
+      monthEl.appendChild(phM);
+      for (var m = 1; m <= 12; m++) {
+        var optM = document.createElement('option');
+        optM.value = String(m).padStart(2, '0');
+        optM.textContent = m + '月';
+        monthEl.appendChild(optM);
+      }
+
+      function updateDayOptions() {
+        var prevDay = dayEl.value;
+        var yVal = Number(yearEl.value) || 2000;
+        var mVal = Number(monthEl.value) || 1;
+        var maxDay = new Date(yVal, mVal, 0).getDate();
+
+        dayEl.innerHTML = '';
+        var phD = document.createElement('option');
+        phD.value = '';
+        phD.textContent = '日';
+        dayEl.appendChild(phD);
+
+        for (var d = 1; d <= maxDay; d++) {
+          var val = String(d).padStart(2, '0');
+          var optD = document.createElement('option');
+          optD.value = val;
+          optD.textContent = d + '日';
+          if (val === prevDay) optD.selected = true;
+          dayEl.appendChild(optD);
+        }
+      }
+      updateDayOptions();
+      yearEl.addEventListener('change', updateDayOptions);
+      monthEl.addEventListener('change', updateDayOptions);
+
+      // 3. 出生時刻（時を選ぶと分が有効化・初期値00分）＆ 海外生まれチェック
+      var hourEl = document.getElementById('birthHour');
+      var minEl = document.getElementById('birthMinute');
+
+      hourEl.addEventListener('change', function() {
+        var prevMin = minEl.value;
+        minEl.innerHTML = '';
+        if (!hourEl.value) {
+          minEl.disabled = true;
+          var emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = '— 分';
+          minEl.appendChild(emptyOpt);
+          return;
+        }
+        minEl.disabled = false;
+        for (var i = 0; i < 60; i++) {
+          var mv = String(i).padStart(2, '0');
+          var opt = document.createElement('option');
+          opt.value = mv;
+          opt.textContent = (i === 0) ? '00分（だいたいでもOK）' : (mv + '分');
+          if (prevMin ? (mv === prevMin) : (i === 0)) opt.selected = true;
+          minEl.appendChild(opt);
+        }
+      });
+
+      var overseasCheck = document.getElementById('overseasCheck');
+      var tzBox = document.getElementById('tzBox');
+      var tzEl = document.getElementById('birthTimeZone');
+      overseasCheck.addEventListener('change', function() {
+        tzBox.style.display = overseasCheck.checked ? 'block' : 'none';
+        if (!overseasCheck.checked) tzEl.value = '+09:00';
+      });
+
+      // 4. 文字数カウント
       var concernEl = document.getElementById('concern');
       var charNumEl = document.getElementById('char-num');
       concernEl.addEventListener('input', function() {
         charNumEl.textContent = String(concernEl.value.length);
       });
 
+      // 5. フォーム送信
       var form = document.getElementById('free-trial-form');
       var errBox = document.getElementById('error-box');
       var submitBtn = document.getElementById('submit-btn');
@@ -412,7 +578,7 @@
       function normalizeDigits(str) {
         return String(str || '').replace(/[０-９]/g, function(c) {
           return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
-        }).replace(/[：]/g, ':').trim();
+        }).trim();
       }
 
       form.addEventListener('submit', function(e) {
@@ -423,11 +589,12 @@
         if (/^\d{9}$/.test(orderNumber)) orderNumber = '0' + orderNumber;
         var email = document.getElementById('email').value.trim();
         var name = document.getElementById('name').value.trim();
-        var y = normalizeDigits(document.getElementById('birthYear').value);
-        var m = normalizeDigits(document.getElementById('birthMonth').value).padStart(2, '0');
-        var d = normalizeDigits(document.getElementById('birthDay').value).padStart(2, '0');
-        var rawTime = normalizeDigits(document.getElementById('birthTime').value);
-        var tz = document.getElementById('birthTimeZone').value;
+        var y = yearEl.value;
+        var m = monthEl.value;
+        var d = dayEl.value;
+        var h = hourEl.value;
+        var min = minEl.value || '00';
+        var tz = overseasCheck.checked ? tzEl.value : '+09:00';
         var category = document.getElementById('category').value;
         var concern = concernEl.value.trim();
 
@@ -440,22 +607,14 @@
         if (!name) {
           return showError('鑑定書に記載するお名前をご入力ください。');
         }
-        if (!/^\d{4}$/.test(y) || !/^(0[1-9]|1[0-2])$/.test(m) || !/^(0[1-9]|[12]\d|3[01])$/.test(d)) {
-          return showError('生年月日を西暦（例：1988年 4月 15日）で正しくご入力ください。');
+        if (!y || !m || !d) {
+          return showError('生年月日（年・月・日）をすべて選択してください。');
         }
-
-        var formattedTime = '';
-        if (rawTime) {
-          var tm = /^(\d{1,2}):(\d{2})$/.exec(rawTime) || /^(\d{2})(\d{2})$/.exec(rawTime);
-          if (!tm || Number(tm[1]) > 23 || Number(tm[2]) > 59) {
-            return showError('出生時刻は24時間制の「14:30」や「08:05」の形式でご入力ください（不明な場合は空欄にしてください）。');
-          }
-          formattedTime = String(tm[1]).padStart(2, '0') + ':' + tm[2];
-        }
-
         if (concern.length < 5) {
           return showError('ご相談内容を5文字以上でご入力ください。');
         }
+
+        var formattedTime = h ? (h + ':' + min) : '';
 
         var payload = {
           orderNumber: orderNumber,
