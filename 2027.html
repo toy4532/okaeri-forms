@@ -183,6 +183,8 @@
   <script>
     (function () {
       var GAS_URL = 'https://script.google.com/macros/s/AKfycbxKMgDQ0413JXdoRSszIEKM_MvLvHKt_cWTb5R0W54xH71ybcgx8_mTlhOVl4PB2EpQ_Q/exec';
+      var UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
       var form = document.getElementById('bookletForm');
       var errorBox = document.getElementById('errorBox');
       var errorBoxBottom = document.getElementById('errorBoxBottom');
@@ -201,17 +203,74 @@
         if (elTimeUnknown.checked) elTime.value = '';
       });
 
+      function stripControlChars(val) {
+        return String(val || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+      }
+
       function cleanOrderNumber(val) {
-        return String(val || '')
+        return stripControlChars(val)
           .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
           .replace(/^[#＃]+/, '')
           .replace(/[\s-]/g, '')
           .trim();
       }
 
+      function normalizeTimeHHMM(val) {
+        var s = stripControlChars(val).trim();
+        if (!s) return '';
+        var m = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
+        if (!m) return s;
+        return ('0' + parseInt(m[1], 10)).slice(-2) + ':' + m[2];
+      }
+
+      function randomBytes16() {
+        var arr = new Uint8Array(16);
+        var cryptoObj = window.crypto || window.msCrypto;
+        if (cryptoObj && cryptoObj.getRandomValues) {
+          cryptoObj.getRandomValues(arr);
+        } else {
+          for (var i = 0; i < 16; i++) {
+            arr[i] = Math.floor(Math.random() * 256);
+          }
+        }
+        return arr;
+      }
+
+      // doGet の JSONP callback 用（32桁16進数・ハイフンなし）
+      function randomHex32() {
+        var arr = randomBytes16();
+        var out = '';
+        for (var i = 0; i < arr.length; i++) {
+          out += ('0' + arr[i].toString(16)).slice(-2);
+        }
+        return out;
+      }
+
+      // doPost の submissionId 用（BOOKLET_RECEIPT_ID 準拠の UUID v4）
+      function generateUuidV4() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          var nativeId = String(window.crypto.randomUUID()).toLowerCase();
+          if (UUID_V4_RE.test(nativeId)) return nativeId;
+        }
+        var arr = randomBytes16();
+        arr[6] = (arr[6] & 0x0f) | 0x40;
+        arr[8] = (arr[8] & 0x3f) | 0x80;
+        var hex = '';
+        for (var i = 0; i < arr.length; i++) {
+          hex += ('0' + arr[i].toString(16)).slice(-2);
+        }
+        return (
+          hex.slice(0, 8) + '-' +
+          hex.slice(8, 12) + '-' +
+          hex.slice(12, 16) + '-' +
+          hex.slice(16, 20) + '-' +
+          hex.slice(20, 32)
+        );
+      }
+
       function friendlyError(msg) {
         var s = String(msg || '').trim();
-        if (!s) return 'お申し込みを受け付けられませんでした。オーダー番号・メールアドレス・入力内容をご確認のうえ、もう一度お試しください。';
+        if (!s) return '入力内容をご確認のうえ、もう一度お試しください（メールアドレスに全角文字や空白が含まれていないかもご確認ください）。';
         if (/UTC|HH:mm|時差/i.test(s)) return '出生時刻の形式を確認してください（わからない場合は空欄または「不明」にチェックを入れてください）。';
         if (/order|オーダー|注文番号/i.test(s) && /重複|使用済|すでに|登録済/.test(s)) return 'このオーダー番号はすでにお申し込み済みです。';
         if (/メール|email/i.test(s)) return 'メールアドレスをご確認のうえ、STORESご購入時と同じアドレスをご入力ください。';
@@ -220,6 +279,9 @@
 
       function extractServerError(data) {
         if (!data || typeof data !== 'object') return '';
+        if (data.status === 'pending') {
+          return 'サーバー側で受付データの保存に一時的なエラーが発生しました。少し時間をおいて再度お試しください。';
+        }
         var candidates = [
           data.message,
           data.error,
@@ -233,7 +295,6 @@
             return String(candidates[i]).trim();
           }
         }
-        if (data.code) return 'エラーが発生しました（コード: ' + data.code + '）';
         return '';
       }
 
@@ -277,24 +338,6 @@
           document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
         }
       } catch (_) {}
-
-      function randomHex32() {
-        var cryptoObj = window.crypto || window.msCrypto;
-        if (cryptoObj && cryptoObj.getRandomValues) {
-          var arr = new Uint8Array(16);
-          cryptoObj.getRandomValues(arr);
-          var out = '';
-          for (var i = 0; i < arr.length; i++) {
-            out += ('0' + arr[i].toString(16)).slice(-2);
-          }
-          return out;
-        }
-        var fallback = '';
-        for (var j = 0; j < 32; j++) {
-          fallback += Math.floor(Math.random() * 16).toString(16);
-        }
-        return fallback;
-      }
 
       function clearError() {
         errorBox.style.display = 'none';
@@ -363,19 +406,20 @@
 
         try {
           var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
-          var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
-          var name = document.getElementById('name').value.trim();
+          var deliveryEmail = stripControlChars(document.getElementById('deliveryEmail').value).trim();
+          var name = stripControlChars(document.getElementById('name').value).replace(/\s+/g, ' ').trim();
           var birthDate = (elYear.value && elMonth.value && elDay.value)
             ? (elYear.value + '-' + elMonth.value + '-' + elDay.value)
             : '';
-          var concernVal = concern.value.trim();
+          var concernVal = stripControlChars(concern.value).replace(/\r\n?/g, '\n').trim();
+          var lifeVal = stripControlChars(lifeContext.value).replace(/\r\n?/g, '\n').trim();
 
           if (!/^\d{10}$/.test(orderNumber)) {
             showError('オーダー番号は10桁の数字でご入力ください。');
             return;
           }
-          if (!deliveryEmail) {
-            showError('メールアドレスをご入力ください。');
+          if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
+            showError('メールアドレスを正しい形式でご入力ください。');
             return;
           }
           if (!name) {
@@ -391,14 +435,14 @@
             return;
           }
 
-          var timeVal = (elTime.value || '').trim();
+          var timeVal = normalizeTimeHHMM(elTime.value);
           var timeUnknown = elTimeUnknown.checked || !timeVal;
 
           isSubmitting = true;
           submitBtn.disabled = true;
           submitBtn.textContent = '送信中…';
 
-          var submissionId = randomHex32();
+          var submissionId = generateUuidV4();
           var payload = {
             submissionId: submissionId,
             orderNumber: orderNumber,
@@ -406,11 +450,10 @@
             deliveryEmail: deliveryEmail,
             name: name,
             birthDate: birthDate,
-            birthTimeUnknown: timeUnknown,
             birthTime: timeUnknown ? '' : timeVal,
             birthTimeZone: timeUnknown ? '' : '+09:00',
             readingFocus: document.getElementById('readingFocus').value,
-            lifeContext: lifeContext.value.trim(),
+            lifeContext: lifeVal,
             concern: concernVal,
             website: document.getElementById('website').value
           };
@@ -431,14 +474,12 @@
                 showError('サーバーからの応答を読み取れませんでした。時間をおいて再度お試しください。');
                 return;
               }
-              var hasErrorFlag = (
-                data.ok === false ||
-                data.accepted === false ||
-                data.status === 'invalid' ||
-                data.status === 'error' ||
-                Boolean(data.error && String(data.error).trim() && data.ok !== true && data.accepted !== true)
+              var isAccepted = (
+                data.status === 'received' ||
+                data.ok === true ||
+                data.accepted === true
               );
-              if (hasErrorFlag) {
+              if (!isAccepted) {
                 resetButton();
                 showError(extractServerError(data));
                 return;
