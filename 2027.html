@@ -75,6 +75,7 @@
       display: none; background-color: #4a1c2a;
       border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
       padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 16px;
+      white-space: pre-wrap; word-break: break-word;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     .submit-btn {
@@ -167,7 +168,7 @@
       </div>
 
       <div id="errorBoxBottom" class="error-box"></div>
-      <button type="submit" id="submitBtn" class="submit-btn">申し込む</button>
+      <button type="button" id="submitBtn" class="submit-btn">申し込む</button>
     </form>
 
     <div id="progressView" class="card">
@@ -193,19 +194,47 @@
       var elDay = document.getElementById('birthDay');
       var elTime = document.getElementById('birthTime');
       var elTimeUnknown = document.getElementById('birthTimeUnknown');
+      var isSubmitting = false;
 
       elTimeUnknown.addEventListener('change', function () {
         elTime.disabled = elTimeUnknown.checked;
         if (elTimeUnknown.checked) elTime.value = '';
       });
 
+      function cleanOrderNumber(val) {
+        return String(val || '')
+          .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+          .replace(/^[#＃]+/, '')
+          .replace(/[\s-]/g, '')
+          .trim();
+      }
+
       function friendlyError(msg) {
         var s = String(msg || '').trim();
-        if (!s) return '入力内容をご確認のうえ、もう一度お試しください。';
+        if (!s) return 'お申し込みを受け付けられませんでした。オーダー番号・メールアドレス・入力内容をご確認のうえ、もう一度お試しください。';
         if (/UTC|HH:mm|時差/i.test(s)) return '出生時刻の形式を確認してください（わからない場合は空欄または「不明」にチェックを入れてください）。';
         if (/order|オーダー|注文番号/i.test(s) && /重複|使用済|すでに|登録済/.test(s)) return 'このオーダー番号はすでにお申し込み済みです。';
         if (/メール|email/i.test(s)) return 'メールアドレスをご確認のうえ、STORESご購入時と同じアドレスをご入力ください。';
         return s;
+      }
+
+      function extractServerError(data) {
+        if (!data || typeof data !== 'object') return '';
+        var candidates = [
+          data.message,
+          data.error,
+          data.reason,
+          data.detail,
+          data.errorMessage,
+          Array.isArray(data.errors) ? data.errors.join('\n') : ''
+        ];
+        for (var i = 0; i < candidates.length; i++) {
+          if (candidates[i] && String(candidates[i]).trim()) {
+            return String(candidates[i]).trim();
+          }
+        }
+        if (data.code) return 'エラーが発生しました（コード: ' + data.code + '）';
+        return '';
       }
 
       function initDateSelects(yEl, mEl, dEl) {
@@ -242,28 +271,53 @@
       }
       initDateSelects(elYear, elMonth, elDay);
 
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('order')) {
-        document.getElementById('orderNumber').value = params.get('order').trim();
-      }
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('order')) {
+          document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
+        }
+      } catch (_) {}
 
       function randomHex32() {
-        var arr = new Uint8Array(16);
-        (window.crypto || window.msCrypto).getRandomValues(arr);
-        return Array.from(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        var cryptoObj = window.crypto || window.msCrypto;
+        if (cryptoObj && cryptoObj.getRandomValues) {
+          var arr = new Uint8Array(16);
+          cryptoObj.getRandomValues(arr);
+          var out = '';
+          for (var i = 0; i < arr.length; i++) {
+            out += ('0' + arr[i].toString(16)).slice(-2);
+          }
+          return out;
+        }
+        var fallback = '';
+        for (var j = 0; j < 32; j++) {
+          fallback += Math.floor(Math.random() * 16).toString(16);
+        }
+        return fallback;
+      }
+
+      function clearError() {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+        errorBoxBottom.style.display = 'none';
+        errorBoxBottom.textContent = '';
       }
 
       function showError(msg) {
-        if (!msg) {
-          errorBox.style.display = 'none';
-          errorBoxBottom.style.display = 'none';
-          return;
-        }
         var clean = friendlyError(msg);
         errorBox.textContent = clean;
         errorBox.style.display = 'block';
         errorBoxBottom.textContent = clean;
         errorBoxBottom.style.display = 'block';
+        try {
+          errorBoxBottom.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (_) {}
+      }
+
+      function resetButton() {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '申し込む';
       }
 
       function renderProgress(prog) {
@@ -302,81 +356,111 @@
         }, 12000);
       }
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        showError('');
+      function handleSubmit(e) {
+        if (e) e.preventDefault();
+        if (isSubmitting) return;
+        clearError();
 
-        var orderNumber = document.getElementById('orderNumber').value
-          .replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
-          .replace(/[\s-]/g, '').trim();
-        var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
-        var name = document.getElementById('name').value.trim();
-        var birthDate = (elYear.value && elMonth.value && elDay.value)
-          ? (elYear.value + '-' + elMonth.value + '-' + elDay.value)
-          : '';
-        var concernVal = concern.value.trim();
+        try {
+          var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
+          var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
+          var name = document.getElementById('name').value.trim();
+          var birthDate = (elYear.value && elMonth.value && elDay.value)
+            ? (elYear.value + '-' + elMonth.value + '-' + elDay.value)
+            : '';
+          var concernVal = concern.value.trim();
 
-        if (!/^\d{10}$/.test(orderNumber)) {
-          showError('オーダー番号は10桁の数字でご入力ください。');
-          return;
-        }
-        if (!deliveryEmail || !name || !birthDate || !concernVal) {
-          showError('必須項目（生年月日を含む）をすべてご入力ください。');
-          return;
-        }
+          if (!/^\d{10}$/.test(orderNumber)) {
+            showError('オーダー番号は10桁の数字でご入力ください。');
+            return;
+          }
+          if (!deliveryEmail) {
+            showError('メールアドレスをご入力ください。');
+            return;
+          }
+          if (!name) {
+            showError('お名前をご入力ください。');
+            return;
+          }
+          if (!birthDate) {
+            showError('生年月日（年・月・日）をすべて選択してください。');
+            return;
+          }
+          if (!concernVal) {
+            showError('ご相談内容・知りたいことをご入力ください。');
+            return;
+          }
 
-        var timeVal = elTime.value.trim();
-        var timeUnknown = elTimeUnknown.checked || !timeVal;
+          var timeVal = (elTime.value || '').trim();
+          var timeUnknown = elTimeUnknown.checked || !timeVal;
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = '送信中…';
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = '送信中…';
 
-        var submissionId = randomHex32();
-        var payload = {
-          submissionId: submissionId,
-          orderNumber: orderNumber,
-          deliveryFormat: 'pdf',
-          deliveryEmail: deliveryEmail,
-          name: name,
-          birthDate: birthDate,
-          birthTimeUnknown: timeUnknown,
-          birthTime: timeUnknown ? '' : timeVal,
-          birthTimeZone: timeUnknown ? '' : '+09:00',
-          readingFocus: document.getElementById('readingFocus').value,
-          lifeContext: lifeContext.value.trim(),
-          concern: concernVal,
-          website: document.getElementById('website').value
-        };
+          var submissionId = randomHex32();
+          var payload = {
+            submissionId: submissionId,
+            orderNumber: orderNumber,
+            deliveryFormat: 'pdf',
+            deliveryEmail: deliveryEmail,
+            name: name,
+            birthDate: birthDate,
+            birthTimeUnknown: timeUnknown,
+            birthTime: timeUnknown ? '' : timeVal,
+            birthTimeZone: timeUnknown ? '' : '+09:00',
+            readingFocus: document.getElementById('readingFocus').value,
+            lifeContext: lifeContext.value.trim(),
+            concern: concernVal,
+            website: document.getElementById('website').value
+          };
 
-        fetch(GAS_URL, {
-          method: 'POST',
-          credentials: 'omit',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        })
-          .then(function (res) { return res.text(); })
-          .then(function (text) {
-            var data = null;
-            try { data = JSON.parse(text); } catch (_) {}
-            if (data && (data.ok === false || data.accepted === false || data.status === 'invalid' || data.status === 'error')) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = '申し込む';
-              showError(data.message);
-              return;
-            }
-            form.style.display = 'none';
-            document.getElementById('progressView').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            checkReceipt(submissionId).then(function (r) { if (r && r.progress) renderProgress(r.progress); });
-            startPolling(submissionId);
+          fetch(GAS_URL, {
+            method: 'POST',
+            credentials: 'omit',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
           })
-          .catch(function () {
-            submitBtn.disabled = false;
-            submitBtn.textContent = '申し込む';
-            showError('通信エラーが発生しました。再度お試しください。');
-          });
-      });
+            .then(function (res) { return res.text(); })
+            .then(function (text) {
+              var data = null;
+              try { data = JSON.parse(text); } catch (_) {}
+              if (!data) {
+                resetButton();
+                showError('サーバーからの応答を読み取れませんでした。時間をおいて再度お試しください。');
+                return;
+              }
+              var hasErrorFlag = (
+                data.ok === false ||
+                data.accepted === false ||
+                data.status === 'invalid' ||
+                data.status === 'error' ||
+                Boolean(data.error && String(data.error).trim() && data.ok !== true && data.accepted !== true)
+              );
+              if (hasErrorFlag) {
+                resetButton();
+                showError(extractServerError(data));
+                return;
+              }
+              form.style.display = 'none';
+              document.getElementById('progressView').style.display = 'block';
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              checkReceipt(submissionId).then(function (r) { if (r && r.progress) renderProgress(r.progress); });
+              startPolling(submissionId);
+            })
+            .catch(function () {
+              resetButton();
+              showError('通信エラーが発生しました。ネットワーク接続をご確認のうえ再度お試しください。');
+            });
+        } catch (err) {
+          resetButton();
+          showError('送信処理中にエラーが発生しました: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      submitBtn.addEventListener('click', handleSubmit);
+      form.addEventListener('submit', handleSubmit);
     })();
   </script>
 </body>
