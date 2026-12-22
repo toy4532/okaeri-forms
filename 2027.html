@@ -2,109 +2,276 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2027年版 パーソナル鑑定書｜お申し込み</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027年版 パーソナル鑑定書｜お申し込み｜おかえりなさい占い</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #161b33;
-      --bg-bottom: #0d1021;
-      --card-bg: #1c213d;
-      --card-border: rgba(214, 179, 198, 0.25);
-      --accent: #b86b8d;
-      --accent-strong: #8d3b61;
-      --accent-light: #f3dce6;
+      --bg-top: #041f35;
+      --bg-mid: #0b192e;
+      --bg-bottom: #080f1e;
+      --card-bg: rgba(18, 30, 53, 0.94);
+      --card-border: rgba(230, 184, 202, 0.26);
+      --sakura-light: #f6d5e2;
+      --sakura-soft: #eab0c7;
+      --sakura-accent: #c56e94;
+      --sakura-deep: #8f3b62;
+      --gold-light: #efd8a7;
+      --gold-accent: #cca662;
       --text-main: #f7f4f8;
-      --text-sub: #b8bed4;
-      --input-bg: #0d1021;
-      --input-border: rgba(184, 190, 212, 0.32);
+      --text-sub: #b8c2d6;
+      --input-bg: #071120;
+      --input-border: rgba(184, 196, 218, 0.32);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0; padding: 0;
-      background-color: #13172e; color: var(--text-main);
+      background-color: var(--bg-bottom);
+      color: var(--text-main);
     }
     body {
-      padding: 28px 16px 56px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background-image: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 110, 148, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
       min-height: 100vh;
-      line-height: 1.6;
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.7;
+      padding: 22px 14px 60px;
+      -webkit-text-size-adjust: 100%;
     }
-    .container { max-width: 520px; margin: 0 auto; }
+    .container { max-width: 540px; margin: 0 auto; }
+    .brand-header {
+      text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: rgba(247, 244, 248, 0.88);
+      margin-bottom: 12px;
+    }
     .hero { text-align: center; margin-bottom: 22px; }
-    .hero-en { font-style: italic; font-size: 12px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 4px; }
-    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; color: #ffffff; }
+    .hero-en {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
     .card {
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 20px 18px;
+      padding: 20px 17px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
-    .field {
-      margin-bottom: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
+    .field { margin-bottom: 18px; }
     .field:last-child { margin-bottom: 0; }
     label {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #eef0f8;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f0f2f9;
     }
-    .badge-req, .badge-opt { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .badge-req { background-color: rgba(184, 107, 141, 0.38); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
-    .badge-opt { background-color: rgba(184, 190, 212, 0.16); color: var(--text-sub); }
-    input[type="text"], input[type="email"], input[type="time"], select, textarea {
-      width: 100%; padding: 12px 13px; font-size: 16px; color: var(--text-main);
-      background-color: var(--input-bg); border: 1px solid var(--input-border);
-      border-radius: 10px; outline: none; font-family: inherit;
+    .badge-req, .badge-opt {
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
     }
-    input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
+    .badge-req {
+      background-color: rgba(197, 110, 148, 0.38);
+      border: 1px solid rgba(234, 176, 199, 0.55);
+      color: #ffdce9;
+    }
+    .badge-opt {
+      background-color: rgba(184, 194, 214, 0.15);
+      color: var(--text-sub);
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 16px;
+      color: var(--text-main);
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(184, 194, 214, 0.48);
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f7f4f8;
+      -webkit-box-shadow: 0 0 0px 1000px #071120 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    select {
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23EAB0C7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 12px 8px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select option {
+      background-color: #0d182b;
+      color: #f7f4f8;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sakura-soft);
+      box-shadow: 0 0 0 3px rgba(234, 176, 199, 0.18);
+    }
     input:disabled { opacity: 0.45; }
-    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-    .date-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
-    .date-row select { padding: 12px 10px; }
-    .time-row { display: flex; align-items: center; gap: 10px; }
-    .time-row input[type="time"] { flex: 1; }
-    .chk-inline {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12.5px; color: var(--text-sub); font-weight: 500; margin: 0; white-space: nowrap; cursor: pointer;
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.65;
     }
-    .note { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
+    .date-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 7px;
+    }
+    .date-row select {
+      padding-left: 10px;
+      padding-right: 26px;
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-row input[type="time"] {
+      flex: 1;
+      min-height: 46px;
+    }
+    .chk-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin: 0;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-inline input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sakura-accent);
+      cursor: pointer;
+    }
+    .note {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
     .error-box {
-      display: none; background-color: #4a1c2a;
-      border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
-      padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 16px;
-      white-space: pre-wrap; word-break: break-word;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      display: none;
+      background-color: #461a29;
+      border: 1px solid rgba(255, 160, 175, 0.58);
+      color: #ffdbe1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
     .submit-btn {
-      width: 100%; padding: 15px 20px; font-size: 16px; font-weight: 700; color: #fff;
-      background-color: #a35277;
-      background-image: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-      border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em;
-      -webkit-appearance: none; appearance: none;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      background-color: #a9567c;
+      background-image: linear-gradient(135deg, var(--sakura-accent) 0%, var(--sakura-deep) 100%);
+      border: 1px solid rgba(246, 213, 226, 0.35);
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(197, 110, 148, 0.22);
+      -webkit-appearance: none;
+      appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
     #progressView { display: none; text-align: center; padding: 26px 20px; }
     .bar-track {
-      width: 100%; height: 8px; background-color: rgba(255, 255, 255, 0.14);
-      border-radius: 999px; overflow: hidden; margin: 16px 0 12px;
+      width: 100%;
+      height: 10px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0 12px;
     }
-    .bar-fill { height: 100%; width: 10%; background-color: #c87fa0; transition: width 0.5s ease; }
-    .status-label { font-size: 15px; font-weight: 700; color: var(--accent-light); margin-bottom: 6px; }
-    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: var(--text-sub); }
+    .bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--sakura-accent), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .status-label {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sakura-light);
+      margin-bottom: 8px;
+    }
+    .status-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
+    .footer {
+      text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      color: rgba(184, 194, 214, 0.72);
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brand-header">おかえりなさい占い</div>
     <div class="hero">
       <div class="hero-en">Personal Booklet 2027</div>
       <h1 class="hero-title">2027年版 パーソナル鑑定書</h1>
     </div>
 
-    <div id="errorBox" class="error-box"></div>
+    <div id="errorBox" class="error-box" role="alert"></div>
 
     <form id="bookletForm" novalidate>
       <div class="hp-wrap" aria-hidden="true">
@@ -118,18 +285,18 @@
         </div>
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="badge-req">必須</span></label>
-          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" required>
-          <div class="note">※STORESご購入時と同じメールアドレス</div>
+          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" autocomplete="email" required>
+          <div class="note">※STORESご購入時と同じメールアドレスをご入力ください</div>
         </div>
       </div>
 
       <div class="card">
         <div class="field">
-          <label for="name">お名前 <span class="badge-req">必須</span></label>
+          <label for="name">鑑定書に記載するお名前 <span class="badge-req">必須</span></label>
           <input type="text" id="name" placeholder="山田 花子" maxlength="80" required>
         </div>
         <div class="field">
-          <label>生年月日 <span class="badge-req">必須</span></label>
+          <label>生年月日（西暦） <span class="badge-req">必須</span></label>
           <div class="date-row">
             <select id="birthYear" aria-label="生年"></select>
             <select id="birthMonth" aria-label="生月"></select>
@@ -137,7 +304,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="birthTime">出生時刻 <span class="badge-opt">任意</span></label>
+          <label for="birthTime">出生時刻 <span class="badge-opt">任意（不明でもOK）</span></label>
           <div class="time-row">
             <input type="time" id="birthTime">
             <label class="chk-inline"><input type="checkbox" id="birthTimeUnknown"> 不明</label>
@@ -167,17 +334,20 @@
         </div>
       </div>
 
-      <div id="errorBoxBottom" class="error-box"></div>
-      <button type="button" id="submitBtn" class="submit-btn">申し込む</button>
+      <div id="errorBoxBottom" class="error-box" role="alert"></div>
+      <button type="button" id="submitBtn" class="submit-btn">鑑定書PDFの作成を申し込む</button>
     </form>
 
     <div id="progressView" class="card">
       <div class="status-label" id="progLabel">お申し込みを受け付けました</div>
       <div class="bar-track"><div class="bar-fill" id="progBar"></div></div>
       <div class="status-detail" id="progDetail">
-        約40〜60分ほどでメールにてPDFをお届けします（この画面は閉じて構いません）。
+        約40〜60分ほどでメールにてPDFをお届けします（この画面は閉じて構いません）。<br>
+        ※Gmailの「プロモーション」タブや迷惑メールフォルダもあわせてご確認ください。
       </div>
     </div>
+
+    <div class="footer">おかえりなさい占い</div>
   </div>
 
   <script>
@@ -208,11 +378,19 @@
       }
 
       function cleanOrderNumber(val) {
-        return stripControlChars(val)
-          .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+        var s = stripControlChars(val)
+          .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
           .replace(/^[#＃]+/, '')
-          .replace(/[\s-]/g, '')
+          .replace(/[\s-‐‑‒–—−ー]/g, '')
           .trim();
+        if (/^\d{9}$/.test(s)) s = '0' + s;
+        return s;
+      }
+
+      function normalizeEmailInput(val) {
+        var s = stripControlChars(val).trim();
+        if (s.normalize) s = s.normalize('NFKC');
+        return s.replace(/\s+/g, '');
       }
 
       function normalizeTimeHHMM(val) {
@@ -229,24 +407,18 @@
         if (cryptoObj && cryptoObj.getRandomValues) {
           cryptoObj.getRandomValues(arr);
         } else {
-          for (var i = 0; i < 16; i++) {
-            arr[i] = Math.floor(Math.random() * 256);
-          }
+          for (var i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
         }
         return arr;
       }
 
-      // doGet の JSONP callback 用（32桁16進数・ハイフンなし）
       function randomHex32() {
         var arr = randomBytes16();
         var out = '';
-        for (var i = 0; i < arr.length; i++) {
-          out += ('0' + arr[i].toString(16)).slice(-2);
-        }
+        for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
         return out;
       }
 
-      // doPost の submissionId 用（BOOKLET_RECEIPT_ID 準拠の UUID v4）
       function generateUuidV4() {
         if (window.crypto && typeof window.crypto.randomUUID === 'function') {
           var nativeId = String(window.crypto.randomUUID()).toLowerCase();
@@ -256,9 +428,7 @@
         arr[6] = (arr[6] & 0x0f) | 0x40;
         arr[8] = (arr[8] & 0x3f) | 0x80;
         var hex = '';
-        for (var i = 0; i < arr.length; i++) {
-          hex += ('0' + arr[i].toString(16)).slice(-2);
-        }
+        for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
         return (
           hex.slice(0, 8) + '-' +
           hex.slice(8, 12) + '-' +
@@ -300,13 +470,22 @@
 
       function initDateSelects(yEl, mEl, dEl) {
         var nowY = new Date().getFullYear();
-        var yHtml = '<option value="">年</option>';
-        for (var y = nowY; y >= 1930; y--) {
-          yHtml += '<option value="' + y + '">' + y + '年</option>';
+        yEl.innerHTML = '';
+        for (var y = 1930; y <= nowY; y++) {
+          if (y === 1985) {
+            var phY = document.createElement('option');
+            phY.value = '';
+            phY.textContent = '年を選択';
+            phY.selected = true;
+            yEl.appendChild(phY);
+          }
+          var optY = document.createElement('option');
+          optY.value = String(y);
+          optY.textContent = y + '年';
+          yEl.appendChild(optY);
         }
-        yEl.innerHTML = yHtml;
 
-        var mHtml = '<option value="">月</option>';
+        var mHtml = '<option value="" selected>月</option>';
         for (var m = 1; m <= 12; m++) {
           var mm = ('0' + m).slice(-2);
           mHtml += '<option value="' + mm + '">' + m + '月</option>';
@@ -337,6 +516,9 @@
         if (params.get('order')) {
           document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
         }
+        if (params.get('email')) {
+          document.getElementById('deliveryEmail').value = normalizeEmailInput(params.get('email'));
+        }
       } catch (_) {}
 
       function clearError() {
@@ -360,7 +542,7 @@
       function resetButton() {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = '申し込む';
+        submitBtn.textContent = '鑑定書PDFの作成を申し込む';
       }
 
       function renderProgress(prog) {
@@ -406,7 +588,8 @@
 
         try {
           var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
-          var deliveryEmail = stripControlChars(document.getElementById('deliveryEmail').value).trim();
+          var deliveryEmail = normalizeEmailInput(document.getElementById('deliveryEmail').value);
+          document.getElementById('deliveryEmail').value = deliveryEmail;
           var name = stripControlChars(document.getElementById('name').value).replace(/\s+/g, ' ').trim();
           var birthDate = (elYear.value && elMonth.value && elDay.value)
             ? (elYear.value + '-' + elMonth.value + '-' + elDay.value)
