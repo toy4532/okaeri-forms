@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【初回無料】6占術カルテ＆個別お悩み鑑定書 お申し込みフォーム｜おかえりなさい占い</title>
+  <title>【完全無料】6占術プロフィール＆個別お悩み鑑定書（全7ページPDF）｜おかえりなさい占い</title>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -24,7 +24,7 @@
       color: var(--text-main);
       font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
       line-height: 1.7;
-      padding: 20px 12px 56px;
+      padding: 18px 12px 56px;
       -webkit-text-size-adjust: 100%;
     }
     .container {
@@ -33,19 +33,19 @@
     }
     .hero {
       text-align: center;
-      padding: 18px 10px 22px;
+      padding: 14px 8px 20px;
     }
     .hero-badge {
       display: inline-block;
       font-size: 11px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--sakura-deep);
       background: var(--sakura-soft);
       border: 1px solid #EDC9D3;
       padding: 4px 12px;
       border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero h1 {
       font-family: "Shippori Mincho", serif;
@@ -60,6 +60,22 @@
     .hero p {
       font-size: 13px;
       color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .trust-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .trust-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5C4318;
+      background: linear-gradient(135deg, #FBF3E2, #F3E2BE);
+      border: 1px solid #DFC58E;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
     .card {
       background: var(--bg-card);
@@ -114,7 +130,6 @@
       margin-bottom: 7px;
       line-height: 1.55;
     }
-    /* iPhone自動ズーム防止のため入力系は16px統一 */
     input[type="text"],
     input[type="email"],
     select,
@@ -211,11 +226,29 @@
       background: #FFF1F3;
       border: 1px solid #E598A8;
       color: #9E2A42;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 9px;
       font-size: 13px;
       margin-bottom: 16px;
       white-space: pre-line;
+      word-break: break-word;
+    }
+    .menu-links-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-link-item {
+      display: block;
+      text-align: center;
+      background: var(--sakura-deep);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
     }
     .submit-btn {
       width: 100%;
@@ -230,12 +263,13 @@
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(124, 58, 77, 0.24);
       transition: opacity 0.2s, transform 0.1s;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .submit-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
-    /* 進捗画面 */
     #progress-view { display: none; }
     .prog-title {
       font-family: "Shippori Mincho", serif;
@@ -271,6 +305,17 @@
       text-align: center;
       line-height: 1.7;
     }
+    .sent-email-note {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: #FFFBFC;
+      border: 1px solid #F0D6DD;
+      border-radius: 9px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .sent-email-note strong { color: var(--sakura-deep); }
     .karte-done-box {
       display: none;
       margin-top: 20px;
@@ -278,20 +323,19 @@
       color: #F5F2F0;
       border: 1.5px solid var(--gold-accent);
       border-radius: 12px;
-      padding: 18px 16px;
+      padding: 20px 16px;
       text-align: center;
     }
-    .karte-done-id {
+    .done-headline {
       font-family: "Shippori Mincho", serif;
-      font-size: 21px;
+      font-size: 18px;
       color: #F4B8C8;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      margin: 8px 0;
+      margin-bottom: 8px;
     }
     .shop-link-btn {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 11px 22px;
       background: linear-gradient(90deg, #C9A461, #E2C383);
       color: #0D1326;
@@ -312,15 +356,20 @@
   <div class="container">
     <div class="hero">
       <div class="hero-badge">四柱推命・算命学・西洋占星術・九星気学・数秘術・タロット</div>
-      <h1>6占術プロフィール表＆<br><span>個別お悩み鑑定書（PDF）</span></h1>
-      <p>あなたの本質データ一覧と、今聞きたいご相談への個別回答を全7ページの冊子PDFでお届けします</p>
+      <h1>あなた専用の6占術カルテ＆<br><span>個別お悩み鑑定書（全7P）</span></h1>
+      <p>今の想いや迷いをそのまま言葉で書いて送るだけ。<br>数分ほどで個別書き下ろし鑑定書PDFをメールでお届けします。</p>
+      <div class="trust-pills">
+        <span class="trust-pill">✓ 完全無料（0円）</span>
+        <span class="trust-pill">✓ 予約・対面なし</span>
+        <span class="trust-pill">✓ 住所・LINE登録不要</span>
+      </div>
     </div>
 
     <!-- 入力フォーム -->
     <div class="card" id="form-view">
       <div class="notice-box">
-        <strong>✦ ご入力の前に</strong><br>
-        STORESでのご注文完了メールに記載された<strong>10桁のオーダー番号</strong>と、<strong>ご購入時と同じメールアドレス</strong>をご入力ください（おひとり様初回1回限定）。
+        <strong>✦ 完全無料でお受け取りいただけます</strong><br>
+        完成した全7ページの冊子PDFはご入力のメールアドレス宛に添付でお届けします（自動課金等は一切ありません／おひとり様初回1回限定）。
       </div>
 
       <div id="error-box" class="error-msg" role="alert"></div>
@@ -329,16 +378,12 @@
         <div class="hp-wrap" aria-hidden="true">
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
+        <input type="hidden" id="orderNumber" value="">
 
         <div class="field">
-          <div class="label-row"><label for="orderNumber">STORES オーダー番号（10桁）</label><span class="req">必須</span></div>
-          <input type="text" id="orderNumber" inputmode="numeric" maxlength="14" placeholder="例：1234567890" required>
-        </div>
-
-        <div class="field">
-          <div class="label-row"><label for="email">お届け先メールアドレス</label><span class="req">必須</span></div>
-          <p class="hint">※誤配防止のため、STORES注文時と同じアドレスをご入力ください</p>
-          <input type="email" id="email" placeholder="example@gmail.com" required>
+          <div class="label-row"><label for="email">鑑定書PDFのお届け先メールアドレス</label><span class="req">必須</span></div>
+          <p class="hint">※PDFファイルを添付してお送りします。お間違いのないようご確認ください</p>
+          <input type="email" id="email" placeholder="example@gmail.com" autocomplete="email" required>
         </div>
 
         <div class="field">
@@ -358,7 +403,7 @@
 
         <div class="field">
           <div class="label-row"><label for="birthHour">出生時刻</label><span class="opt">任意（不明でもOK）</span></div>
-          <p class="hint">※母子手帳などでわかる場合のみお選びください（「不明」のままでも鑑定できます）</p>
+          <p class="hint">※わかる場合のみお選びください（「不明」のままでも6占術で鑑定できます）</p>
           <div class="time-grid">
             <select id="birthHour" aria-label="生まれた時">
               <option value="" selected>不明（わからない）</option>
@@ -432,7 +477,8 @@
           <div class="char-count"><span id="char-num">0</span> / 1,200文字</div>
         </div>
 
-        <button type="submit" id="submit-btn" class="submit-btn">無料鑑定書PDFの作成を申し込む</button>
+        <div id="error-box-bottom" class="error-msg" role="alert"></div>
+        <button type="button" id="submit-btn" class="submit-btn">無料で個別鑑定書PDF（全7P）を受け取る</button>
       </form>
     </div>
 
@@ -441,13 +487,21 @@
       <div class="prog-title">✦ あなた専用の鑑定書を作成しています</div>
       <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
       <div class="prog-status" id="prog-status">お申し込みを受け付けました…</div>
-      <div class="prog-detail" id="prog-detail">完成まで約3〜5分ほどでお届けいたします。この画面を閉じても、完成次第メール添付にてPDFをお届けいたします。</div>
+      <div class="prog-detail" id="prog-detail">完成まで約5〜15分ほどでお届けいたします。この画面を閉じても、完成次第メール添付にてPDFをお届けいたします。</div>
+
+      <div class="sent-email-note">
+        <strong>お届け先：</strong><span id="submitted-email-display"></span><br>
+        ※Gmailをご利用の場合は<strong>「プロモーション」タブ</strong>や迷惑メールフォルダに届くことがございます。「おかえりなさい占い」で検索してご確認ください。
+      </div>
 
       <div class="karte-done-box" id="karte-done-box">
-        <div style="font-size:12px;color:#C9A461;">次回引き継ぎ用・あなた専用カルテID</div>
-        <div class="karte-done-id" id="karte-done-id">OK-XXXX-XXXX</div>
-        <div style="font-size:12px;line-height:1.6;color:#E5DDD5;">メールに添付された全7ページの鑑定書PDFをご確認ください。<br>このカルテIDを使って、2027年完全版や相性診断・深掘り相談へいつでも引き継げます。</div>
-        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">おかえりなさい占い ショップを見る</a>
+        <div style="font-size:12px;color:#C9A461;margin-bottom:4px;">✦ メールへの送付が完了しました</div>
+        <div class="done-headline">全7ページの鑑定書PDFをお届けしました</div>
+        <div style="font-size:12.5px;line-height:1.7;color:#E5DDD5;">
+          メールに添付された鑑定書PDFをご確認ください。<br>
+          あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版（全34P）や相性鑑定へもそのままスムーズにお進みいただけます。
+        </div>
+        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
       </div>
     </div>
 
@@ -455,18 +509,20 @@
   </div>
 
   <script>
-    // ★GitHub Pages（okaeri-forms/free.html）に置く際は、いま設定済みの /exec URL をここに入れてください
     var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzxfrRueWoI18lyuWnDYEV39Nk-ckzDHfyP6VlKH9_YfPrboBidJ6DQAlmMgcYCFReY/exec';
 
     (function() {
-      // 1. オーダー番号のURL自動入力
-      var params = new URLSearchParams(window.location.search);
-      var prefillOrder = params.get('order') || '';
-      if (prefillOrder) {
-        document.getElementById('orderNumber').value = prefillOrder.replace(/\D/g, '').slice(0, 10);
-      }
+      // STORES経由で ?order=10桁番号 が付いている場合のみ裏側で保持（直アクセス時は空のまま直申込）
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var prefillOrder = (params.get('order') || '').replace(/\D/g, '');
+        if (/^\d{9}$/.test(prefillOrder)) prefillOrder = '0' + prefillOrder;
+        if (/^\d{10}$/.test(prefillOrder)) {
+          document.getElementById('orderNumber').value = prefillOrder;
+        }
+      } catch (_) {}
 
-      // 2. 生年月日プルダウン生成（スマホのドラムが1985年前後からすぐ選べる中央配置）
+      // 生年月日プルダウン生成（1985年前後からすぐ選べる中央配置）
       var yearEl = document.getElementById('birthYear');
       var monthEl = document.getElementById('birthMonth');
       var dayEl = document.getElementById('birthDay');
@@ -493,7 +549,7 @@
       monthEl.appendChild(phM);
       for (var m = 1; m <= 12; m++) {
         var optM = document.createElement('option');
-        optM.value = String(m).padStart(2, '0');
+        optM.value = ('0' + m).slice(-2);
         optM.textContent = m + '月';
         monthEl.appendChild(optM);
       }
@@ -511,7 +567,7 @@
         dayEl.appendChild(phD);
 
         for (var d = 1; d <= maxDay; d++) {
-          var val = String(d).padStart(2, '0');
+          var val = ('0' + d).slice(-2);
           var optD = document.createElement('option');
           optD.value = val;
           optD.textContent = d + '日';
@@ -523,7 +579,7 @@
       yearEl.addEventListener('change', updateDayOptions);
       monthEl.addEventListener('change', updateDayOptions);
 
-      // 3. 出生時刻（時を選ぶと分が有効化・初期値00分）＆ 海外生まれチェック
+      // 出生時刻＆海外生まれチェック
       var hourEl = document.getElementById('birthHour');
       var minEl = document.getElementById('birthMinute');
 
@@ -540,7 +596,7 @@
         }
         minEl.disabled = false;
         for (var i = 0; i < 60; i++) {
-          var mv = String(i).padStart(2, '0');
+          var mv = ('0' + i).slice(-2);
           var opt = document.createElement('option');
           opt.value = mv;
           opt.textContent = (i === 0) ? '00分（だいたいでもOK）' : (mv + '分');
@@ -557,37 +613,80 @@
         if (!overseasCheck.checked) tzEl.value = '+09:00';
       });
 
-      // 4. 文字数カウント
+      // 文字数カウント
       var concernEl = document.getElementById('concern');
       var charNumEl = document.getElementById('char-num');
       concernEl.addEventListener('input', function() {
         charNumEl.textContent = String(concernEl.value.length);
       });
 
-      // 5. フォーム送信
       var form = document.getElementById('free-trial-form');
       var errBox = document.getElementById('error-box');
+      var errBoxBottom = document.getElementById('error-box-bottom');
       var submitBtn = document.getElementById('submit-btn');
+      var isSubmitting = false;
 
-      function showError(msg) {
-        errBox.textContent = msg;
-        errBox.style.display = 'block';
-        errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      function normalizeEmailInput(str) {
+        var s = String(str || '').trim();
+        if (s.normalize) s = s.normalize('NFKC');
+        return s.replace(/\s+/g, '');
       }
 
-      function normalizeDigits(str) {
-        return String(str || '').replace(/[０-９]/g, function(c) {
-          return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
-        }).trim();
-      }
-
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
+      function clearError() {
         errBox.style.display = 'none';
+        errBox.innerHTML = '';
+        errBoxBottom.style.display = 'none';
+        errBoxBottom.innerHTML = '';
+      }
 
-        var orderNumber = normalizeDigits(document.getElementById('orderNumber').value).replace(/[\s-]/g, '');
-        if (/^\d{9}$/.test(orderNumber)) orderNumber = '0' + orderNumber;
-        var email = document.getElementById('email').value.trim();
+      function appendSafeLink(container, label, url) {
+        if (!url || !/^https:\/\//i.test(url)) return;
+        var a = document.createElement('a');
+        a.className = 'menu-link-item';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = label;
+        container.appendChild(a);
+      }
+
+      function showError(msg, resObj) {
+        var boxes = [errBox, errBoxBottom];
+        boxes.forEach(function(box) {
+          box.innerHTML = '';
+          var textDiv = document.createElement('div');
+          textDiv.textContent = msg;
+          box.appendChild(textDiv);
+
+          if (resObj && resObj.code === 'ALREADY_USED_FREE_TRIAL') {
+            var wrap = document.createElement('div');
+            wrap.className = 'menu-links-wrap';
+            appendSafeLink(wrap, '→ 2027年版 パーソナル鑑定書（全34P）を見る', resObj.personal2027Url);
+            appendSafeLink(wrap, '→ ふたりの恋愛・相性鑑定書を見る', resObj.compatibilityUrl);
+            appendSafeLink(wrap, '→ 恋愛リピート深掘り鑑定を見る', resObj.repeatUrl);
+            box.appendChild(wrap);
+          }
+          box.style.display = 'block';
+        });
+        try {
+          errBoxBottom.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (_) {}
+      }
+
+      function resetBtn() {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '無料で個別鑑定書PDF（全7P）を受け取る';
+      }
+
+      function handleSubmit(e) {
+        if (e) e.preventDefault();
+        if (isSubmitting) return;
+        clearError();
+
+        var orderNumber = document.getElementById('orderNumber').value.trim();
+        var email = normalizeEmailInput(document.getElementById('email').value);
+        document.getElementById('email').value = email;
         var name = document.getElementById('name').value.trim();
         var y = yearEl.value;
         var m = monthEl.value;
@@ -598,14 +697,14 @@
         var category = document.getElementById('category').value;
         var concern = concernEl.value.trim();
 
-        if (!/^\d{10}$/.test(orderNumber)) {
-          return showError('STORESオーダー番号は10桁の数字でご入力ください。');
-        }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          return showError('正しいメールアドレスをご入力ください。');
+          return showError('お届け先メールアドレスを正しい形式でご入力ください。');
+        }
+        if (/@(gmai\.com|gmial\.com|gmal\.com|yaho\.co\.jp)$/i.test(email)) {
+          return showError('メールアドレスの綴り（@以降）にお間違いがないかご確認ください。');
         }
         if (!name) {
-          return showError('鑑定書に記載するお名前をご入力ください。');
+          return showError('鑑定書に記載するお名前（ニックネーム可）をご入力ください。');
         }
         if (!y || !m || !d) {
           return showError('生年月日（年・月・日）をすべて選択してください。');
@@ -628,39 +727,44 @@
           website: document.getElementById('website').value
         };
 
+        isSubmitting = true;
         submitBtn.disabled = true;
         submitBtn.textContent = '受付情報を送信しています…';
 
         sendToBackend(payload, function(res) {
           if (!res || !res.ok) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = '無料鑑定書PDFの作成を申し込む';
-            return showError((res && res.message) || '送信に失敗しました。時間をおいて再度お試しください。');
+            resetBtn();
+            return showError((res && res.message) || '送信に失敗しました。時間をおいて再度お試しください。', res);
           }
+          document.getElementById('submitted-email-display').textContent = email;
           startProgressView(res.receiptId, res.progress);
         });
-      });
+      }
+
+      submitBtn.addEventListener('click', handleSubmit);
+      form.addEventListener('submit', handleSubmit);
 
       function sendToBackend(payload, callback) {
-        if (typeof google !== 'undefined' && google.script && google.script.run && !GAS_WEB_APP_URL) {
-          google.script.run
-            .withSuccessHandler(callback)
-            .withFailureHandler(function(err) {
-              callback({ ok: false, message: err && err.message ? err.message : '通信エラーが発生しました。' });
-            })
-            .submitFreeTrialWebForm(payload);
-          return;
-        }
         if (!GAS_WEB_APP_URL) {
-          return callback({ ok: false, message: 'フォームの接続先URL（GAS_WEB_APP_URL）が未設定です。' });
+          return callback({ ok: false, message: 'フォームの接続先URLが未設定です。' });
         }
         fetch(GAS_WEB_APP_URL, {
           method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         })
-        .then(function(r) { return r.json(); })
-        .then(callback)
+        .then(function(r) { return r.text(); })
+        .then(function(text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (_) {}
+          if (!data) {
+            callback({ ok: false, message: 'サーバーからの応答を読み取れませんでした。再度お試しください。' });
+            return;
+          }
+          callback(data);
+        })
         .catch(function() {
           callback({ ok: false, message: '通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。' });
         });
@@ -688,18 +792,12 @@
         document.getElementById('bar-fill').style.width = Math.max(12, Number(prog.percent || 20)) + '%';
         if (prog.label) document.getElementById('prog-status').textContent = prog.label;
         if (prog.detail) document.getElementById('prog-detail').textContent = prog.detail;
-        if (prog.phase === 'completed' && prog.karteId) {
-          document.getElementById('karte-done-id').textContent = prog.karteId;
+        if (prog.phase === 'completed') {
           document.getElementById('karte-done-box').style.display = 'block';
         }
       }
 
       function pollProgress(receiptId, cb) {
-        if (typeof google !== 'undefined' && google.script && google.script.run && !GAS_WEB_APP_URL) {
-          fetch(window.location.pathname + '?action=progress&receiptId=' + encodeURIComponent(receiptId))
-            .then(function(r) { return r.json(); }).then(cb).catch(function(){});
-          return;
-        }
         if (!GAS_WEB_APP_URL) return;
         var cbName = 'okaeriFreeProg_' + Math.floor(Math.random() * 1000000);
         var script = document.createElement('script');
