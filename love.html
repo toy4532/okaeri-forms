@@ -25,10 +25,7 @@
       --input-border: rgba(184, 196, 218, 0.32);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background-color: var(--bg-bottom);
-      color: var(--text-main);
-    }
+    html, body { background-color: var(--bg-bottom); color: var(--text-main); }
     body {
       background-image:
         radial-gradient(circle at 50% 0%, rgba(197, 110, 148, 0.16) 0%, transparent 48%),
@@ -158,14 +155,11 @@
       color-scheme: dark;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input[type="text"],
-    input[type="email"],
-    textarea {
+    input[type="text"], input[type="email"], textarea {
       -webkit-appearance: none;
       appearance: none;
     }
-    input::placeholder,
-    textarea::placeholder {
+    input::placeholder, textarea::placeholder {
       color: rgba(184, 194, 214, 0.48);
     }
     input:-webkit-autofill,
@@ -185,47 +179,18 @@
       -webkit-appearance: none;
       appearance: none;
     }
-    select option {
-      background-color: #0d182b;
-      color: #f7f4f8;
-    }
+    select option { background-color: #0d182b; color: #f7f4f8; }
     input:focus, select:focus, textarea:focus {
       border-color: var(--sakura-soft);
       box-shadow: 0 0 0 3px rgba(234, 176, 199, 0.18);
     }
-    input:disabled, select:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-      line-height: 1.65;
-    }
-    .date-row {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 7px;
-    }
-    .date-row select {
-      padding-left: 10px;
-      padding-right: 26px;
-    }
-    .note {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 6px;
-      line-height: 1.55;
-    }
-    .time-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .time-row input[type="time"] {
-      flex: 1;
-      min-height: 46px;
-    }
+    input:disabled, select:disabled { opacity: 0.45; cursor: default; }
+    textarea { resize: vertical; min-height: 120px; line-height: 1.65; }
+    .date-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 7px; }
+    .date-row select { padding-left: 10px; padding-right: 26px; }
+    .note { font-size: 11.5px; color: var(--text-sub); margin-top: 6px; line-height: 1.55; }
+    .time-row { display: flex; align-items: center; gap: 10px; }
+    .time-row input[type="time"] { flex: 1; min-height: 46px; }
     .chk-inline {
       display: inline-flex;
       align-items: center;
@@ -245,22 +210,18 @@
       cursor: pointer;
     }
 
-    .karte-row { display: flex; gap: 8px; }
-    .karte-row input { flex: 1; }
-    .sub-btn {
-      padding: 0 15px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
-      color: var(--sakura-light);
-      background: rgba(197, 110, 148, 0.22);
-      border: 1px solid rgba(234, 176, 199, 0.45);
+    .followup-guide {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(234, 176, 199, 0.24);
       border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.6;
     }
-    .sub-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .verify-badge { font-size: 12.5px; margin-top: 7px; display: none; line-height: 1.5; }
+    .followup-guide strong { color: var(--sakura-light); }
+    .verify-badge { font-size: 12.5px; margin-top: 8px; display: none; line-height: 1.5; font-weight: 700; }
     .verify-badge.is-ok { display: block; color: #9be7c4; }
     .verify-badge.is-err { display: block; color: #ffb8c1; }
 
@@ -321,22 +282,17 @@
       margin-bottom: 8px;
     }
     .status-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
-    .karte-box {
-      display: none;
+    .saved-note-box {
       margin-top: 18px;
-      padding: 15px;
-      border-radius: 12px;
+      padding: 14px;
+      border-radius: 10px;
       background-color: rgba(7, 17, 32, 0.85);
       border: 1px solid var(--gold-border);
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.65;
     }
-    .karte-id-val {
-      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--sakura-light);
-      margin: 6px 0 10px;
-    }
+    .saved-note-box strong { color: var(--gold-light); }
     .link-btn {
       margin-top: 18px;
       background: transparent;
@@ -376,6 +332,7 @@
       <div class="hp-wrap" aria-hidden="true">
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
+      <input type="hidden" id="karteId" value="">
 
       <div class="card">
         <div class="field">
@@ -385,19 +342,12 @@
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="req">必須</span></label>
           <input type="email" id="deliveryEmail" placeholder="example@gmail.com" autocomplete="email" required>
-          <div class="note">※STORESご購入時と同じメールアドレスをご入力ください</div>
-        </div>
-      </div>
-
-      <div id="followup-only-block" class="card is-hidden">
-        <div class="field">
-          <label for="karteId">専用カルテID <span class="opt">お持ちの方・複数お相手がある方</span></label>
-          <div class="karte-row">
-            <input type="text" id="karteId" placeholder="例：KRT-XXXX-XXXX（空欄でも照合可）">
-            <button type="button" id="verify-karte-btn" class="sub-btn">照合</button>
+          <div id="email-note" class="note">※STORESご購入時と同じメールアドレスをご入力ください</div>
+          <div id="followup-guide" class="followup-guide is-hidden">
+            <strong>✦ 生年月日の再入力は不要です</strong><br>
+            初回鑑定と同じメールアドレスをご入力いただくだけで、おふたりの命式と前回の相談履歴を自動で引き継ぎます。
+            <div id="verify-badge" class="verify-badge"></div>
           </div>
-          <div class="note">※前回と同じメールアドレスでお申し込みの場合は自動照合を試みます（照合できない場合は前回のメールに記載のIDをご入力ください）</div>
-          <div id="verify-badge" class="verify-badge"></div>
         </div>
       </div>
 
@@ -457,7 +407,6 @@
         <div class="field">
           <label id="concern-label" for="concern">ご相談内容・知りたいこと <span class="req">必須</span></label>
           <textarea id="concern" maxlength="1200" required></textarea>
-          <span id="char-count" class="is-hidden">0</span>
         </div>
       </div>
 
@@ -474,10 +423,9 @@
         ※Gmailの「プロモーション」タブや迷惑メールフォルダもあわせてご確認ください。
       </div>
 
-      <div id="issued-karte-box" class="karte-box">
-        <div style="font-size:12px;color:#efd8a7;">ふたりの鑑定履歴・お控えID</div>
-        <div id="issued-karte-id" class="karte-id-val"></div>
-        <button type="button" id="copy-karte-btn" class="sub-btn" style="padding:7px 14px;">控えIDをコピー</button>
+      <div class="saved-note-box">
+        <strong>✦ おふたりの鑑定データを自動保存しました</strong><br>
+        今後状況が動いた際も、同じメールアドレスをご入力いただくだけで前回の続きから深掘り鑑定をご利用いただけます。
       </div>
 
       <button type="button" id="new-form-btn" class="link-btn">別の注文を申し込む</button>
@@ -515,7 +463,9 @@
       var elTabs = document.getElementById('mode-tabs');
       var elTabFirst = document.getElementById('tab-first');
       var elTabFollow = document.getElementById('tab-followup');
-      var elFollowBlock = document.getElementById('followup-only-block');
+      var elFollowGuide = document.getElementById('followup-guide');
+      var elVerifyBadge = document.getElementById('verify-badge');
+      var elEmail = document.getElementById('deliveryEmail');
       var elSelfBlock = document.getElementById('first-self-block');
       var elPartnerBlock = document.getElementById('first-partner-block');
       var elRelation = document.getElementById('relationStatus');
@@ -572,17 +522,11 @@
           return 'サーバー側で受付データの保存に一時的なエラーが発生しました。少し時間をおいて再度お試しください。';
         }
         var candidates = [
-          data.message,
-          data.error,
-          data.reason,
-          data.detail,
-          data.errorMessage,
+          data.message, data.error, data.reason, data.detail, data.errorMessage,
           Array.isArray(data.errors) ? data.errors.join('\n') : ''
         ];
         for (var i = 0; i < candidates.length; i++) {
-          if (candidates[i] && String(candidates[i]).trim()) {
-            return String(candidates[i]).trim();
-          }
+          if (candidates[i] && String(candidates[i]).trim()) return String(candidates[i]).trim();
         }
         return '';
       }
@@ -703,12 +647,53 @@
         elSubmit.textContent = '鑑定書PDFの作成を申し込む';
       }
 
+      function callGasAction(params, callbackPrefix) {
+        var cbName = callbackPrefix + '_' + randomHex32();
+        var q = new URLSearchParams();
+        Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
+        q.set('callback', cbName);
+        var url = GAS_WEB_APP_URL + '?' + q.toString();
+
+        return fetch(url, { method: 'GET', credentials: 'omit', redirect: 'follow' })
+          .then(function (res) { return res.text(); })
+          .then(function (text) {
+            var start = text.indexOf('(');
+            var end = text.lastIndexOf(')');
+            if (start !== -1 && end > start) return JSON.parse(text.slice(start + 1, end));
+            return JSON.parse(text);
+          });
+      }
+
+      // 2回目以降モードでメールアドレス入力完了時に自動で前回ペアを確認表示
+      function autoVerifyByEmail() {
+        if (currentMode !== 'COMPAT_FOLLOWUP') return;
+        var email = normalizeEmailInput(elEmail.value);
+        elVerifyBadge.className = 'verify-badge';
+        elVerifyBadge.textContent = '';
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+
+        var presetKarte = stripControlChars(document.getElementById('karteId').value).trim();
+        callGasAction({ action: 'verifyKarte', karteId: presetKarte, email: email }, 'karteVerify')
+          .then(function (res) {
+            if (res && res.status === 'ok') {
+              elVerifyBadge.textContent = '✓ 前回の履歴を確認しました：' + (res.selfName || '') + ' 様 × ' + (res.partnerName || '') + ' 様';
+              elVerifyBadge.classList.add('is-ok');
+            } else if (res && res.message) {
+              elVerifyBadge.textContent = '※' + res.message;
+              elVerifyBadge.classList.add('is-err');
+            }
+          })
+          .catch(function () {});
+      }
+
+      elEmail.addEventListener('blur', autoVerifyByEmail);
+
       function switchMode(mode) {
         currentMode = mode === 'COMPAT_FOLLOWUP' ? 'COMPAT_FOLLOWUP' : 'COMPAT_FIRST';
         var isFollow = currentMode === 'COMPAT_FOLLOWUP';
         elTabFirst.classList.toggle('is-active', !isFollow);
         elTabFollow.classList.toggle('is-active', isFollow);
-        elFollowBlock.classList.toggle('is-hidden', !isFollow);
+        elFollowGuide.classList.toggle('is-hidden', !isFollow);
         elSelfBlock.classList.toggle('is-hidden', isFollow);
         elPartnerBlock.classList.toggle('is-hidden', isFollow);
 
@@ -724,6 +709,7 @@
           : 'お相手との状況や、今いちばん知りたいことを自由にご記入ください。';
         resetSubmitBtn();
         clearError();
+        if (isFollow && elEmail.value) autoVerifyByEmail();
       }
 
       elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
@@ -742,86 +728,10 @@
       bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
       bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
 
-      document.getElementById('copy-karte-btn').addEventListener('click', function () {
-        var btn = this;
-        var idText = (document.getElementById('issued-karte-id').textContent || '').trim();
-        if (!idText) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(idText);
-        } else {
-          var temp = document.createElement('input');
-          temp.value = idText;
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          document.body.removeChild(temp);
-        }
-        btn.textContent = '✓ コピーしました';
-        setTimeout(function () { btn.textContent = '控えIDをコピー'; }, 2200);
-      });
-
-      function callGasAction(params, callbackPrefix) {
-        var cbName = callbackPrefix + '_' + randomHex32();
-        var q = new URLSearchParams();
-        Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
-        q.set('callback', cbName);
-        var url = GAS_WEB_APP_URL + '?' + q.toString();
-
-        return fetch(url, { method: 'GET', credentials: 'omit', redirect: 'follow' })
-          .then(function (res) { return res.text(); })
-          .then(function (text) {
-            var start = text.indexOf('(');
-            var end = text.lastIndexOf(')');
-            if (start !== -1 && end > start) {
-              return JSON.parse(text.slice(start + 1, end));
-            }
-            return JSON.parse(text);
-          });
-      }
-
-      document.getElementById('verify-karte-btn').addEventListener('click', function () {
-        var btn = this;
-        var badge = document.getElementById('verify-badge');
-        var email = normalizeEmailInput(document.getElementById('deliveryEmail').value);
-        document.getElementById('deliveryEmail').value = email;
-        var karteId = stripControlChars(document.getElementById('karteId').value).trim();
-        badge.className = 'verify-badge';
-        if (!email) {
-          badge.textContent = '先に上の「メールアドレス」をご入力ください。';
-          badge.classList.add('is-err');
-          return;
-        }
-        btn.disabled = true;
-        callGasAction({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify')
-          .then(function (res) {
-            if (res && res.status === 'ok') {
-              if (res.karteId) document.getElementById('karteId').value = res.karteId;
-              badge.textContent = '✓ 履歴を確認しました：' + (res.selfName || '') + ' 様 × ' + (res.partnerName || '') + ' 様';
-              badge.classList.add('is-ok');
-            } else {
-              badge.textContent = (res && res.message) || (karteId
-                ? 'カルテIDまたはメールアドレスが一致しません。'
-                : '前回のメールに記載された「専用カルテID（KRT-...）」をご入力のうえ照合してください。');
-              badge.classList.add('is-err');
-            }
-          })
-          .catch(function () {
-            badge.textContent = '照合通信に失敗しました。もう一度お試しください。';
-            badge.classList.add('is-err');
-          })
-          .finally(function () {
-            btn.disabled = false;
-          });
-      });
-
-      function showProgressScreen(submissionId, initialKarteId) {
+      function showProgressScreen(submissionId) {
         elForm.classList.add('is-hidden');
         elTabs.classList.add('is-hidden');
         elProgress.style.display = 'block';
-        if (initialKarteId) {
-          document.getElementById('issued-karte-id').textContent = initialKarteId;
-          document.getElementById('issued-karte-box').style.display = 'block';
-        }
         startPollingReceipt(submissionId);
       }
 
@@ -843,10 +753,6 @@
                 showError(extractServerError(res));
                 return;
               }
-              if (res.karteId) {
-                document.getElementById('issued-karte-id').textContent = res.karteId;
-                document.getElementById('issued-karte-box').style.display = 'block';
-              }
               if (res.progress) {
                 var p = res.progress;
                 document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
@@ -867,44 +773,6 @@
         pollTimer = setInterval(checkOnce, 12000);
       }
 
-      function postPayloadToGas(payload, submissionId) {
-        fetch(GAS_WEB_APP_URL, {
-          method: 'POST',
-          credentials: 'omit',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        })
-          .then(function (res) { return res.text(); })
-          .then(function (text) {
-            var data = null;
-            try { data = JSON.parse(text); } catch (e) {}
-            if (!data) {
-              throw new Error('サーバーからの応答を読み取れませんでした。少し時間をおいて再度お試しください。');
-            }
-            var hasError = (
-              data.ok === false ||
-              data.accepted === false ||
-              data.status === 'invalid' ||
-              data.status === 'error' ||
-              data.status === 'rejected' ||
-              Boolean(data.error && String(data.error).trim() && data.ok !== true && data.accepted !== true && data.status !== 'received')
-            );
-            if (hasError) {
-              resetSubmitBtn();
-              showError(extractServerError(data));
-              return;
-            }
-            isSubmitting = false;
-            showProgressScreen(submissionId, data.karteId || '');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          })
-          .catch(function (err) {
-            resetSubmitBtn();
-            showError(err && err.message ? err.message : '通信エラーが発生しました。再度お試しください。');
-          });
-      }
-
       function handleSubmit(event) {
         if (event) event.preventDefault();
         if (isSubmitting) return;
@@ -912,8 +780,8 @@
 
         try {
           var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
-          var deliveryEmail = normalizeEmailInput(document.getElementById('deliveryEmail').value);
-          document.getElementById('deliveryEmail').value = deliveryEmail;
+          var deliveryEmail = normalizeEmailInput(elEmail.value);
+          elEmail.value = deliveryEmail;
           var concern = stripControlChars(elConcern.value).replace(/\r\n?/g, '\n').trim();
 
           if (!/^\d{10}$/.test(orderNumber)) {
@@ -936,6 +804,7 @@
             deliveryFormat: 'pdf',
             deliveryEmail: deliveryEmail,
             productType: currentMode,
+            karteId: stripControlChars(document.getElementById('karteId').value).trim(),
             relationStatus: elRelation.value,
             concern: concern,
             website: document.getElementById('website').value
@@ -971,41 +840,45 @@
             payload.partnerBirthTimeUnknown = partnerUnknown;
             payload.partnerBirthTime = partnerUnknown ? '' : partnerTimeVal;
             payload.partnerBirthTimeZone = partnerUnknown ? '' : '+09:00';
-
-            isSubmitting = true;
-            elSubmit.disabled = true;
-            elSubmit.textContent = '送信中…';
-            postPayloadToGas(payload, submissionId);
-            return;
           }
 
-          // 2回目以降（COMPAT_FOLLOWUP）：カルテID未入力時はメールアドレスでの自動照合を先に試す
-          var karteId = stripControlChars(document.getElementById('karteId').value).trim();
           isSubmitting = true;
           elSubmit.disabled = true;
           elSubmit.textContent = '送信中…';
 
-          if (karteId) {
-            payload.karteId = karteId;
-            postPayloadToGas(payload, submissionId);
-            return;
-          }
-
-          callGasAction({ action: 'verifyKarte', karteId: '', email: deliveryEmail }, 'karteVerify')
-            .then(function (res) {
-              if (res && res.status === 'ok' && res.karteId) {
-                document.getElementById('karteId').value = res.karteId;
-                payload.karteId = res.karteId;
-                postPayloadToGas(payload, submissionId);
-              } else {
-                resetSubmitBtn();
-                showError('メールアドレスのみでの履歴照合ができませんでした。前回のメールまたは鑑定書に記載の「専用カルテID（KRT-...）」をご入力のうえ、もう一度お試しください。');
-                document.getElementById('karteId').focus();
+          fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            credentials: 'omit',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          })
+            .then(function (res) { return res.text(); })
+            .then(function (text) {
+              var data = null;
+              try { data = JSON.parse(text); } catch (e) {}
+              if (!data) {
+                throw new Error('サーバーからの応答を読み取れませんでした。少し時間をおいて再度お試しください。');
               }
+              var hasError = (
+                data.ok === false ||
+                data.accepted === false ||
+                data.status === 'invalid' ||
+                data.status === 'error' ||
+                data.status === 'rejected'
+              );
+              if (hasError) {
+                resetSubmitBtn();
+                showError(extractServerError(data));
+                return;
+              }
+              isSubmitting = false;
+              showProgressScreen(submissionId);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             })
-            .catch(function () {
+            .catch(function (err) {
               resetSubmitBtn();
-              showError('前回履歴の照合に失敗しました。「専用カルテID（KRT-...）」をご入力のうえ、もう一度お試しください。');
+              showError(err && err.message ? err.message : '通信エラーが発生しました。再度お試しください。');
             });
         } catch (err) {
           resetSubmitBtn();
@@ -1019,7 +892,6 @@
       document.getElementById('new-form-btn').addEventListener('click', function () {
         if (pollTimer) clearInterval(pollTimer);
         elProgress.style.display = 'none';
-        document.getElementById('issued-karte-box').style.display = 'none';
         elForm.classList.remove('is-hidden');
         elTabs.classList.remove('is-hidden');
         resetSubmitBtn();
@@ -1027,11 +899,6 @@
 
       try {
         var params = new URLSearchParams(window.location.search);
-        if (params.get('mode') === 'followup') {
-          switchMode('COMPAT_FOLLOWUP');
-        } else {
-          switchMode('COMPAT_FIRST');
-        }
         if (params.get('order')) {
           document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
         }
@@ -1039,7 +906,12 @@
           document.getElementById('karteId').value = stripControlChars(params.get('karte')).trim();
         }
         if (params.get('email')) {
-          document.getElementById('deliveryEmail').value = normalizeEmailInput(params.get('email'));
+          elEmail.value = normalizeEmailInput(params.get('email'));
+        }
+        if (params.get('mode') === 'followup') {
+          switchMode('COMPAT_FOLLOWUP');
+        } else {
+          switchMode('COMPAT_FIRST');
         }
       } catch (_) {
         switchMode('COMPAT_FIRST');
