@@ -742,12 +742,19 @@
       bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
       bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
 
-      function showProgressScreen(submissionId) {
+       function showProgressScreen(submissionId) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', {
+            form_name: 'love',
+            product_type: currentMode
+          });
+        }
         elForm.classList.add('is-hidden');
         elTabs.classList.add('is-hidden');
         elProgress.style.display = 'block';
         startPollingReceipt(submissionId);
       }
+
 
       function startPollingReceipt(submissionId) {
         if (pollTimer) clearInterval(pollTimer);
