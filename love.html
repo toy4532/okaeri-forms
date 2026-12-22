@@ -742,7 +742,7 @@
       bindUnknownToggle('selfTimeUnknown', 'selfTime', 'selfZone');
       bindUnknownToggle('partnerTimeUnknown', 'partnerTime', 'partnerZone');
 
-       function showProgressScreen(submissionId) {
+      function showProgressScreen(submissionId) {
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', {
             form_name: 'love',
@@ -752,9 +752,9 @@
         elForm.classList.add('is-hidden');
         elTabs.classList.add('is-hidden');
         elProgress.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         startPollingReceipt(submissionId);
       }
-
 
       function startPollingReceipt(submissionId) {
         if (pollTimer) clearInterval(pollTimer);
@@ -855,17 +855,18 @@
             payload.birthDate = selfBirth;
             payload.birthTimeUnknown = selfUnknown;
             payload.birthTime = selfUnknown ? '' : selfTimeVal;
-            payload.birthTimeZone = selfUnknown ? '' : '+09:00';
+            payload.birthTimeZone = selfUnknown ? '' : (document.getElementById('selfZone').value || '+09:00');
+
             payload.partnerName = partnerName;
             payload.partnerBirthDate = partnerBirth;
             payload.partnerBirthTimeUnknown = partnerUnknown;
             payload.partnerBirthTime = partnerUnknown ? '' : partnerTimeVal;
-            payload.partnerBirthTimeZone = partnerUnknown ? '' : '+09:00';
+            payload.partnerBirthTimeZone = partnerUnknown ? '' : (document.getElementById('partnerZone').value || '+09:00');
           }
 
           isSubmitting = true;
           elSubmit.disabled = true;
-          elSubmit.textContent = '送信中…';
+          elSubmit.textContent = '受付データを送信しています…';
 
           fetch(GAS_WEB_APP_URL, {
             method: 'POST',
@@ -877,33 +878,26 @@
             .then(function (res) { return res.text(); })
             .then(function (text) {
               var data = null;
-              try { data = JSON.parse(text); } catch (e) {}
+              try { data = JSON.parse(text); } catch (_) {}
               if (!data) {
-                throw new Error('サーバーからの応答を読み取れませんでした。少し時間をおいて再度お試しください。');
+                resetSubmitBtn();
+                showError('サーバーからの応答を読み取れませんでした。もう一度お試しください。');
+                return;
               }
-              var hasError = (
-                data.ok === false ||
-                data.accepted === false ||
-                data.status === 'invalid' ||
-                data.status === 'error' ||
-                data.status === 'rejected'
-              );
-              if (hasError) {
+              if (data.ok === false || data.status === 'invalid' || data.status === 'error' || data.status === 'pending') {
                 resetSubmitBtn();
                 showError(extractServerError(data));
                 return;
               }
-              isSubmitting = false;
               showProgressScreen(submissionId);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
             })
-            .catch(function (err) {
+            .catch(function () {
               resetSubmitBtn();
-              showError(err && err.message ? err.message : '通信エラーが発生しました。再度お試しください。');
+              showError('通信エラーが発生しました。電波状況をご確認のうえ再度お試しください。');
             });
         } catch (err) {
           resetSubmitBtn();
-          showError('送信処理中にエラーが発生しました: ' + (err && err.message ? err.message : String(err)));
+          showError(err && err.message ? err.message : '送信処理中にエラーが発生しました。');
         }
       }
 
@@ -915,21 +909,26 @@
         elProgress.style.display = 'none';
         elForm.classList.remove('is-hidden');
         elTabs.classList.remove('is-hidden');
+        document.getElementById('orderNumber').value = '';
+        elConcern.value = '';
         resetSubmitBtn();
+        clearError();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      // URLパラメータ自動反映（?order=10桁 & ?mode=followup & ?karte=ID & ?email=...）
       try {
         var params = new URLSearchParams(window.location.search);
-        if (params.get('order')) {
-          document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
-        }
-        if (params.get('karte')) {
-          document.getElementById('karteId').value = stripControlChars(params.get('karte')).trim();
-        }
-        if (params.get('email')) {
-          elEmail.value = normalizeEmailInput(params.get('email'));
-        }
-        if (params.get('mode') === 'followup') {
+        var qMode = (params.get('mode') || '').toLowerCase();
+        var qKarte = (params.get('karte') || '').trim();
+        var qOrder = cleanOrderNumber(params.get('order') || '');
+        var qEmail = normalizeEmailInput(params.get('email') || '');
+
+        if (qOrder) document.getElementById('orderNumber').value = qOrder;
+        if (qEmail) elEmail.value = qEmail;
+        if (qKarte) document.getElementById('karteId').value = qKarte;
+
+        if (qMode === 'followup' || qMode === 'repeat' || qKarte) {
           switchMode('COMPAT_FOLLOWUP');
         } else {
           switchMode('COMPAT_FIRST');
