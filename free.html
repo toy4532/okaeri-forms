@@ -92,42 +92,20 @@
     }
 
     @keyframes sakuraFall {
-      0% {
-        transform: translate3d(0, -10vh, 0);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      88% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(22px, 110vh, 0);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translate3d(22px, 110vh, 0); opacity: 0; }
     }
     @keyframes sakuraSwayA {
-      0% {
-        transform: translate3d(-18px, 0, 0) rotate3d(1, 0.6, 0.3, 0deg) rotate(-14deg);
-      }
-      50% {
-        transform: translate3d(16px, 0, 0) rotate3d(1, 0.6, 0.3, 130deg) rotate(16deg);
-      }
-      100% {
-        transform: translate3d(-10px, 0, 0) rotate3d(1, 0.6, 0.3, 250deg) rotate(-8deg);
-      }
+      0% { transform: translate3d(-18px, 0, 0) rotate3d(1, 0.6, 0.3, 0deg) rotate(-14deg); }
+      50% { transform: translate3d(16px, 0, 0) rotate3d(1, 0.6, 0.3, 130deg) rotate(16deg); }
+      100% { transform: translate3d(-10px, 0, 0) rotate3d(1, 0.6, 0.3, 250deg) rotate(-8deg); }
     }
     @keyframes sakuraSwayB {
-      0% {
-        transform: translate3d(16px, 0, 0) rotate3d(0.5, 1, 0.4, 0deg) rotate(14deg);
-      }
-      50% {
-        transform: translate3d(-20px, 0, 0) rotate3d(0.5, 1, 0.4, 145deg) rotate(-15deg);
-      }
-      100% {
-        transform: translate3d(12px, 0, 0) rotate3d(0.5, 1, 0.4, 290deg) rotate(9deg);
-      }
+      0% { transform: translate3d(16px, 0, 0) rotate3d(0.5, 1, 0.4, 0deg) rotate(14deg); }
+      50% { transform: translate3d(-20px, 0, 0) rotate3d(0.5, 1, 0.4, 145deg) rotate(-15deg); }
+      100% { transform: translate3d(12px, 0, 0) rotate3d(0.5, 1, 0.4, 290deg) rotate(9deg); }
     }
     @media (prefers-reduced-motion: reduce) {
       .sakura-layer { display: none; }
@@ -949,97 +927,103 @@
       yearEl.addEventListener('change', updateDayOptions);
       monthEl.addEventListener('change', updateDayOptions);
 
-      // 出生時刻＆海外生まれチェック
+      // 出生時刻（分プルダウン連動）＆海外時差トグル
       var hourEl = document.getElementById('birthHour');
       var minEl = document.getElementById('birthMinute');
-
-      hourEl.addEventListener('change', function() {
-        var prevMin = minEl.value;
-        minEl.innerHTML = '';
-        if (!hourEl.value) {
-          minEl.disabled = true;
-          var emptyOpt = document.createElement('option');
-          emptyOpt.value = '';
-          emptyOpt.textContent = '— 分';
-          minEl.appendChild(emptyOpt);
-          return;
-        }
-        minEl.disabled = false;
-        for (var i = 0; i < 60; i++) {
-          var mv = ('0' + i).slice(-2);
-          var opt = document.createElement('option');
-          opt.value = mv;
-          opt.textContent = (i === 0) ? '00分（だいたいでもOK）' : (mv + '分');
-          if (prevMin ? (mv === prevMin) : (i === 0)) opt.selected = true;
-          minEl.appendChild(opt);
-        }
-      });
-
       var overseasCheck = document.getElementById('overseasCheck');
       var tzBox = document.getElementById('tzBox');
       var tzEl = document.getElementById('birthTimeZone');
-      overseasCheck.addEventListener('change', function() {
-        tzBox.style.display = overseasCheck.checked ? 'block' : 'none';
-        if (!overseasCheck.checked) tzEl.value = '+09:00';
+
+      function populateMinutes() {
+        minEl.innerHTML = '';
+        for (var mn = 0; mn < 60; mn++) {
+          var mm = ('0' + mn).slice(-2);
+          var opt = document.createElement('option');
+          opt.value = mm;
+          opt.textContent = mn + '分';
+          minEl.appendChild(opt);
+        }
+      }
+
+      hourEl.addEventListener('change', function() {
+        if (!hourEl.value) {
+          minEl.innerHTML = '<option value="">— 分</option>';
+          minEl.disabled = true;
+        } else {
+          if (minEl.disabled) {
+            populateMinutes();
+            minEl.disabled = false;
+          }
+        }
       });
 
-      // 文字数カウント
+      overseasCheck.addEventListener('change', function() {
+        tzBox.style.display = overseasCheck.checked ? 'block' : 'none';
+      });
+
+      // 文字数カウント＆エラー制御
+      var form = document.getElementById('free-trial-form');
+      var submitBtn = document.getElementById('submit-btn');
       var concernEl = document.getElementById('concern');
       var charNumEl = document.getElementById('char-num');
+      var errorBox = document.getElementById('error-box');
+      var errorBoxBottom = document.getElementById('error-box-bottom');
+      var isSubmitting = false;
+
       concernEl.addEventListener('input', function() {
         charNumEl.textContent = String(concernEl.value.length);
       });
 
-      var form = document.getElementById('free-trial-form');
-      var errBox = document.getElementById('error-box');
-      var errBoxBottom = document.getElementById('error-box-bottom');
-      var submitBtn = document.getElementById('submit-btn');
-      var isSubmitting = false;
-
-      function normalizeEmailInput(str) {
-        var s = String(str || '').trim();
+      function normalizeEmailInput(val) {
+        var s = String(val || '').replace(/[\u0000-\u001F\u007F]/g, '').trim();
         if (s.normalize) s = s.normalize('NFKC');
         return s.replace(/\s+/g, '');
       }
 
       function clearError() {
-        errBox.style.display = 'none';
-        errBox.innerHTML = '';
-        errBoxBottom.style.display = 'none';
-        errBoxBottom.innerHTML = '';
+        errorBox.style.display = 'none';
+        errorBox.innerHTML = '';
+        errorBoxBottom.style.display = 'none';
+        errorBoxBottom.innerHTML = '';
       }
 
-      function appendSafeLink(container, label, url) {
-        if (!url || !/^https:\/\//i.test(url)) return;
-        var a = document.createElement('a');
-        a.className = 'menu-link-item';
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = label;
-        container.appendChild(a);
+      function renderErrorBox(box, msg, res) {
+        box.textContent = msg;
+        if (res && Array.isArray(res.menuLinks) && res.menuLinks.length) {
+          var wrap = document.createElement('div');
+          wrap.className = 'menu-links-wrap';
+          res.menuLinks.forEach(function(item) {
+            if (!item || !item.url) return;
+            var a = document.createElement('a');
+            a.className = 'menu-link-item';
+            a.href = item.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = item.label || '特別鑑定メニューを見る';
+            wrap.appendChild(a);
+          });
+          box.appendChild(wrap);
+        } else if (/すでに|利用済|1回限り|初回限定/.test(msg)) {
+          var wrapShop = document.createElement('div');
+          wrapShop.className = 'menu-links-wrap';
+          var aShop = document.createElement('a');
+          aShop.className = 'menu-link-item';
+          aShop.href = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
+          aShop.target = '_blank';
+          aShop.rel = 'noopener';
+          aShop.textContent = '特別鑑定メニュー一覧（本編）を見る';
+          wrapShop.appendChild(aShop);
+          box.appendChild(wrapShop);
+        }
+        box.style.display = 'block';
       }
 
-      function showError(msg, resObj) {
-        var boxes = [errBox, errBoxBottom];
-        boxes.forEach(function(box) {
-          box.innerHTML = '';
-          var textDiv = document.createElement('div');
-          textDiv.textContent = msg;
-          box.appendChild(textDiv);
-
-          if (resObj && resObj.code === 'ALREADY_USED_FREE_TRIAL') {
-            var wrap = document.createElement('div');
-            wrap.className = 'menu-links-wrap';
-            appendSafeLink(wrap, '→ 2027年版 パーソナル鑑定書を見る', resObj.personal2027Url);
-            appendSafeLink(wrap, '→ ふたりの恋愛・相性鑑定書を見る', resObj.compatibilityUrl);
-            appendSafeLink(wrap, '→ 恋愛リピート深掘り鑑定を見る', resObj.repeatUrl);
-            box.appendChild(wrap);
-          }
-          box.style.display = 'block';
-        });
+      function showError(msg, res) {
+        var text = String(msg || '入力内容をご確認のうえ、もう一度お試しください。');
+        renderErrorBox(errorBox, text, res);
+        renderErrorBox(errorBoxBottom, text, res);
         try {
-          errBoxBottom.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          errorBoxBottom.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (_) {}
       }
 
@@ -1140,14 +1124,13 @@
         });
       }
 
-      if (typeof gtag === 'function') {
-  gtag('event', 'generate_lead', {
-    form_name: 'free',
-    category: document.getElementById('category') ? document.getElementById('category').value : ''
-  });
-}
-
       function startProgressView(receiptId, initialProg) {
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', {
+            form_name: 'free',
+            category: document.getElementById('category') ? document.getElementById('category').value : ''
+          });
+        }
         document.getElementById('form-view').style.display = 'none';
         var intro = document.getElementById('intro-preview');
         if (intro) intro.style.display = 'none';
