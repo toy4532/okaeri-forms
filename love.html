@@ -2,25 +2,68 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ふたりの恋愛・相性診断｜お申し込み</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ふたりの恋愛・相性鑑定書｜お申し込み｜おかえりなさい占い</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg-top: #041f35;
+      --bg-mid: #0b192e;
+      --bg-bottom: #080f1e;
+      --card-bg: rgba(18, 30, 53, 0.94);
+      --card-border: rgba(230, 184, 202, 0.26);
+      --sakura-light: #f6d5e2;
+      --sakura-soft: #eab0c7;
+      --sakura-accent: #c56e94;
+      --sakura-deep: #8f3b62;
+      --gold-light: #efd8a7;
+      --gold-accent: #cca662;
+      --gold-border: rgba(212, 175, 108, 0.38);
+      --text-main: #f7f4f8;
+      --text-sub: #b8c2d6;
+      --input-bg: #071120;
+      --input-border: rgba(184, 196, 218, 0.32);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      margin: 0; padding: 0;
-      background-color: #13172e; color: #f7f4f8;
+      background-color: var(--bg-bottom);
+      color: var(--text-main);
     }
     body {
-      padding: 28px 16px 56px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-      background-image: linear-gradient(180deg, #161b33 0%, #0d1021 100%);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 110, 148, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
       min-height: 100vh;
-      line-height: 1.6;
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.7;
+      padding: 22px 14px 60px;
+      -webkit-text-size-adjust: 100%;
     }
-    .container { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
+    .container { max-width: 540px; margin: 0 auto; position: relative; z-index: 1; }
+    .brand-header {
+      text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: rgba(247, 244, 248, 0.88);
+      margin-bottom: 12px;
+    }
     .hero { text-align: center; margin-bottom: 20px; }
-    .hero-en { font-style: italic; font-size: 12px; letter-spacing: 0.08em; color: #d7b4c6; margin-bottom: 4px; }
-    .hero-title { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: 0.05em; color: #ffffff; }
+    .hero-en {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
     .is-hidden { display: none !important; }
 
     .tabs {
@@ -28,134 +71,306 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     .tab-btn {
       padding: 12px 10px;
-      background-color: #0d1021;
-      border: 1px solid rgba(184, 190, 212, 0.32);
+      background-color: rgba(7, 17, 32, 0.85);
+      border: 1px solid var(--input-border);
       border-radius: 12px;
-      color: #b8bed4;
+      color: var(--text-sub);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      -webkit-appearance: none; appearance: none;
+      transition: all 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .tab-btn.is-active {
-      background-color: #3b2238;
-      border-color: #d79ab7;
+      background: linear-gradient(135deg, rgba(197, 110, 148, 0.28), rgba(143, 59, 98, 0.34));
+      border-color: var(--sakura-soft);
       color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .card {
-      background-color: #1c213d;
-      border: 1px solid rgba(214, 179, 198, 0.25);
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 20px 18px;
+      padding: 20px 17px;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
     .section-title {
-      font-size: 14.5px;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 15px;
       font-weight: 700;
-      color: #f3dce6;
+      color: var(--sakura-light);
       margin: 0 0 14px;
-      letter-spacing: 0.04em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(230, 184, 202, 0.18);
+      letter-spacing: 0.05em;
     }
-    .field {
-      margin-bottom: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-    }
+    .field { margin-bottom: 18px; }
     .field:last-child { margin-bottom: 0; }
     label {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13.5px; font-weight: 600; margin-bottom: 6px; color: #eef0f8;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f0f2f9;
     }
-    .req, .opt { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
-    .req { background-color: rgba(184, 107, 141, 0.38); border: 1px solid rgba(226, 157, 187, 0.5); color: #ffdbe9; }
-    .opt { background-color: rgba(184, 190, 212, 0.16); color: #b8bed4; }
+    .req, .opt {
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .req {
+      background-color: rgba(197, 110, 148, 0.38);
+      border: 1px solid rgba(234, 176, 199, 0.55);
+      color: #ffdce9;
+    }
+    .opt {
+      background-color: rgba(184, 194, 214, 0.15);
+      color: var(--text-sub);
+    }
 
-    input[type="text"], input[type="email"], input[type="time"], select, textarea {
-      width: 100%; padding: 12px 13px; font-size: 16px; color: #f7f4f8;
-      background-color: #0d1021; border: 1px solid rgba(184, 190, 212, 0.32);
-      border-radius: 10px; outline: none; font-family: inherit;
+    input[type="text"],
+    input[type="email"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 16px;
+      color: var(--text-main);
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: #d79ab7; }
-    input:disabled, select:disabled { opacity: 0.45; }
-    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
-    .date-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
-    .date-row select { padding: 12px 10px; }
-    .note { font-size: 11.5px; color: #b8bed4; margin-top: 5px; }
-    .time-row { display: flex; align-items: center; gap: 10px; }
-    .time-row input[type="time"] { flex: 1; }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(184, 194, 214, 0.48);
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f7f4f8;
+      -webkit-box-shadow: 0 0 0px 1000px #071120 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    select {
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23EAB0C7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 12px 8px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select option {
+      background-color: #0d182b;
+      color: #f7f4f8;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sakura-soft);
+      box-shadow: 0 0 0 3px rgba(234, 176, 199, 0.18);
+    }
+    input:disabled, select:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.65;
+    }
+    .date-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 7px;
+    }
+    .date-row select {
+      padding-left: 10px;
+      padding-right: 26px;
+    }
+    .note {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-row input[type="time"] {
+      flex: 1;
+      min-height: 46px;
+    }
     .chk-inline {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12.5px; color: #b8bed4; font-weight: 500; margin: 0; white-space: nowrap; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin: 0;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-inline input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sakura-accent);
+      cursor: pointer;
     }
 
     .karte-row { display: flex; gap: 8px; }
     .karte-row input { flex: 1; }
     .sub-btn {
-      padding: 0 14px; font-size: 13px; font-weight: 600; color: #f3dce6;
-      background-color: #3b2238; border: 1px solid rgba(215, 154, 183, 0.45);
-      border-radius: 10px; cursor: pointer; white-space: nowrap;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--sakura-light);
+      background: rgba(197, 110, 148, 0.22);
+      border: 1px solid rgba(234, 176, 199, 0.45);
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
     }
     .sub-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .verify-badge { font-size: 12px; margin-top: 6px; display: none; }
+    .verify-badge { font-size: 12.5px; margin-top: 7px; display: none; line-height: 1.5; }
     .verify-badge.is-ok { display: block; color: #9be7c4; }
-    .verify-badge.is-err { display: block; color: #ffb3ba; }
+    .verify-badge.is-err { display: block; color: #ffb8c1; }
 
     .error-box {
-      display: none; background-color: #4a1c2a;
-      border: 1px solid rgba(255, 154, 162, 0.55); color: #ffd7db;
-      padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      display: none;
+      background-color: #461a29;
+      border: 1px solid rgba(255, 160, 175, 0.58);
+      color: #ffdbe1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
     .submit-btn {
-      width: 100%; padding: 15px 20px; font-size: 16px; font-weight: 700; color: #ffffff;
-      background-color: #a35277;
-      background-image: linear-gradient(135deg, #b86b8d 0%, #8d3b61 100%);
-      border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.05em;
-      -webkit-appearance: none; appearance: none;
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      background-color: #a9567c;
+      background-image: linear-gradient(135deg, var(--sakura-accent) 0%, var(--sakura-deep) 100%);
+      border: 1px solid rgba(246, 213, 226, 0.35);
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(197, 110, 148, 0.22);
+      -webkit-appearance: none;
+      appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
     #progress-panel { display: none; text-align: center; padding: 26px 20px; }
     .bar-track {
-      width: 100%; height: 8px; background-color: rgba(255, 255, 255, 0.14);
-      border-radius: 999px; overflow: hidden; margin: 14px 0 8px;
+      width: 100%;
+      height: 10px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 8px;
     }
-    .bar-fill { height: 100%; width: 10%; background-color: #c87fa0; transition: width 0.5s ease; }
-    .prog-pct { font-family: -apple-system, sans-serif; font-size: 12px; color: #b8bed4; margin-bottom: 10px; }
-    .status-label { font-size: 15px; font-weight: 700; color: #f3dce6; margin-bottom: 6px; }
-    .status-detail { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12.5px; color: #b8bed4; }
+    .bar-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--sakura-accent), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .prog-pct { font-size: 12px; color: var(--gold-light); margin-bottom: 10px; font-weight: 700; }
+    .status-label {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sakura-light);
+      margin-bottom: 8px;
+    }
+    .status-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
     .karte-box {
-      display: none; margin-top: 18px; padding: 14px; border-radius: 12px;
-      background-color: #0d1021; border: 1px solid rgba(214, 179, 198, 0.25);
-      font-family: -apple-system, sans-serif;
+      display: none;
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 12px;
+      background-color: rgba(7, 17, 32, 0.85);
+      border: 1px solid var(--gold-border);
     }
-    .karte-id-val { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; margin: 6px 0 10px; }
+    .karte-id-val {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sakura-light);
+      margin: 6px 0 10px;
+    }
     .link-btn {
-      margin-top: 18px; background: transparent; border: none; color: #b8bed4;
-      font-size: 12px; text-decoration: underline; cursor: pointer;
+      margin-top: 18px;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-family: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      color: rgba(184, 194, 214, 0.72);
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brand-header">おかえりなさい占い</div>
     <div class="hero">
       <div class="hero-en">Love &amp; Compatibility</div>
-      <h1 class="hero-title">ふたりの恋愛・相性診断</h1>
+      <h1 class="hero-title">ふたりの恋愛・相性鑑定書</h1>
     </div>
 
     <div id="mode-tabs" class="tabs">
-      <button type="button" id="tab-first" class="tab-btn is-active">初回：相性診断</button>
-      <button type="button" id="tab-followup" class="tab-btn">2回目以降：深掘り</button>
+      <button type="button" id="tab-first" class="tab-btn is-active">初回：相性鑑定</button>
+      <button type="button" id="tab-followup" class="tab-btn">2回目以降：続編・深掘り</button>
     </div>
 
-    <div id="error-banner" class="error-box"></div>
+    <div id="error-banner" class="error-box" role="alert"></div>
 
     <form id="compat-form" novalidate>
       <div class="hp-wrap" aria-hidden="true">
@@ -169,30 +384,31 @@
         </div>
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="req">必須</span></label>
-          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" required>
-          <div class="note">※STORESご購入時と同じメールアドレス</div>
+          <input type="email" id="deliveryEmail" placeholder="example@gmail.com" autocomplete="email" required>
+          <div class="note">※STORESご購入時と同じメールアドレスをご入力ください</div>
         </div>
       </div>
 
       <div id="followup-only-block" class="card is-hidden">
         <div class="field">
-          <label for="karteId">専用カルテID <span class="req">必須</span></label>
+          <label for="karteId">専用カルテID <span class="opt">お持ちの方・複数お相手がある方</span></label>
           <div class="karte-row">
-            <input type="text" id="karteId" placeholder="例：KRT-XXXX-XXXX">
+            <input type="text" id="karteId" placeholder="例：KRT-XXXX-XXXX（空欄でも照合可）">
             <button type="button" id="verify-karte-btn" class="sub-btn">照合</button>
           </div>
+          <div class="note">※前回と同じメールアドレスでお申し込みの場合は自動照合を試みます（照合できない場合は前回のメールに記載のIDをご入力ください）</div>
           <div id="verify-badge" class="verify-badge"></div>
         </div>
       </div>
 
       <div id="first-self-block" class="card">
-        <h2 class="section-title">あなたについて</h2>
+        <h2 class="section-title">✦ あなたについて</h2>
         <div class="field">
-          <label for="selfName">お名前 <span class="req">必須</span></label>
+          <label for="selfName">お名前（ニックネーム可） <span class="req">必須</span></label>
           <input type="text" id="selfName" placeholder="山田 花子" maxlength="80">
         </div>
         <div class="field">
-          <label>生年月日 <span class="req">必須</span></label>
+          <label>生年月日（西暦） <span class="req">必須</span></label>
           <div class="date-row">
             <select id="selfYear" aria-label="あなたの生年"></select>
             <select id="selfMonth" aria-label="あなたの生月"></select>
@@ -200,7 +416,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="selfTime">出生時刻 <span class="opt">任意</span></label>
+          <label for="selfTime">出生時刻 <span class="opt">任意（不明でもOK）</span></label>
           <div class="time-row">
             <input type="time" id="selfTime">
             <label class="chk-inline"><input type="checkbox" id="selfTimeUnknown"> 不明</label>
@@ -210,13 +426,13 @@
       </div>
 
       <div id="first-partner-block" class="card">
-        <h2 class="section-title">お相手について</h2>
+        <h2 class="section-title">✦ お相手について</h2>
         <div class="field">
           <label for="partnerName">お名前（イニシャル・呼び名可） <span class="req">必須</span></label>
           <input type="text" id="partnerName" placeholder="K / 佐藤 健太" maxlength="80">
         </div>
         <div class="field">
-          <label>生年月日 <span class="req">必須</span></label>
+          <label>生年月日（西暦） <span class="req">必須</span></label>
           <div class="date-row">
             <select id="partnerYear" aria-label="お相手の生年"></select>
             <select id="partnerMonth" aria-label="お相手の生月"></select>
@@ -224,7 +440,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="partnerTime">出生時刻 <span class="opt">任意</span></label>
+          <label for="partnerTime">出生時刻 <span class="opt">任意（不明でもOK）</span></label>
           <div class="time-row">
             <input type="time" id="partnerTime">
             <label class="chk-inline"><input type="checkbox" id="partnerTimeUnknown"> 不明</label>
@@ -245,8 +461,8 @@
         </div>
       </div>
 
-      <div id="error-banner-bottom" class="error-box"></div>
-      <button type="submit" id="submit-btn" class="submit-btn">申し込む</button>
+      <div id="error-banner-bottom" class="error-box" role="alert"></div>
+      <button type="button" id="submit-btn" class="submit-btn">鑑定書PDFの作成を申し込む</button>
     </form>
 
     <div id="progress-panel" class="card">
@@ -254,22 +470,26 @@
       <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
       <div class="prog-pct" id="prog-percent">進捗 10%</div>
       <div class="status-detail" id="prog-detail">
-        完成次第メールにてPDFをお届けします（この画面は閉じて構いません）。
+        完成次第メールにてPDFをお届けします（この画面は閉じて構いません）。<br>
+        ※Gmailの「プロモーション」タブや迷惑メールフォルダもあわせてご確認ください。
       </div>
 
       <div id="issued-karte-box" class="karte-box">
-        <div style="font-size:12px;color:#b8bed4;">次回深掘り用 カルテID</div>
+        <div style="font-size:12px;color:#efd8a7;">ふたりの鑑定履歴・お控えID</div>
         <div id="issued-karte-id" class="karte-id-val"></div>
-        <button type="button" id="copy-karte-btn" class="sub-btn" style="padding:7px 14px;">IDをコピー</button>
+        <button type="button" id="copy-karte-btn" class="sub-btn" style="padding:7px 14px;">控えIDをコピー</button>
       </div>
 
       <button type="button" id="new-form-btn" class="link-btn">別の注文を申し込む</button>
     </div>
+
+    <div class="footer">おかえりなさい占い</div>
   </div>
 
   <script>
     (function () {
       var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
+      var UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
       var RELATIONS_FIRST = [
         ['crush', '片思い'],
@@ -289,6 +509,7 @@
 
       var currentMode = 'COMPAT_FIRST';
       var pollTimer = null;
+      var isSubmitting = false;
 
       var elForm = document.getElementById('compat-form');
       var elTabs = document.getElementById('mode-tabs');
@@ -308,13 +529,62 @@
 
       try { localStorage.removeItem('okaeri_compat_active_submission_v1'); } catch (e) {}
 
+      function stripControlChars(val) {
+        return String(val || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+      }
+
+      function cleanOrderNumber(val) {
+        var s = stripControlChars(val)
+          .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+          .replace(/^[#＃]+/, '')
+          .replace(/[\s-‐‑‒–—−ー]/g, '')
+          .trim();
+        if (/^\d{9}$/.test(s)) s = '0' + s;
+        return s;
+      }
+
+      function normalizeEmailInput(val) {
+        var s = stripControlChars(val).trim();
+        if (s.normalize) s = s.normalize('NFKC');
+        return s.replace(/\s+/g, '');
+      }
+
+      function normalizeTimeHHMM(val) {
+        var s = stripControlChars(val).trim();
+        if (!s) return '';
+        var m = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
+        if (!m) return s;
+        return ('0' + parseInt(m[1], 10)).slice(-2) + ':' + m[2];
+      }
+
       function friendlyError(msg) {
         var s = String(msg || '').trim();
-        if (!s) return '入力内容をご確認のうえ、もう一度お試しください。';
+        if (!s) return 'お申し込みを受け付けられませんでした。オーダー番号・メールアドレス・入力内容をご確認のうえ、もう一度お試しください。';
         if (/UTC|HH:mm|時差/i.test(s)) return '出生時刻の形式を確認してください（わからない場合は空欄または「不明」にチェックを入れてください）。';
         if (/order|オーダー|注文番号/i.test(s) && /重複|使用済|すでに|登録済/.test(s)) return 'このオーダー番号はすでにお申し込み済みです。';
         if (/メール|email/i.test(s)) return 'メールアドレスをご確認のうえ、STORESご購入時と同じアドレスをご入力ください。';
         return s;
+      }
+
+      function extractServerError(data) {
+        if (!data || typeof data !== 'object') return '';
+        if (data.status === 'pending') {
+          return 'サーバー側で受付データの保存に一時的なエラーが発生しました。少し時間をおいて再度お試しください。';
+        }
+        var candidates = [
+          data.message,
+          data.error,
+          data.reason,
+          data.detail,
+          data.errorMessage,
+          Array.isArray(data.errors) ? data.errors.join('\n') : ''
+        ];
+        for (var i = 0; i < candidates.length; i++) {
+          if (candidates[i] && String(candidates[i]).trim()) {
+            return String(candidates[i]).trim();
+          }
+        }
+        return '';
       }
 
       function initDateSelects(yId, mId, dId) {
@@ -322,13 +592,23 @@
         var mEl = document.getElementById(mId);
         var dEl = document.getElementById(dId);
         var nowY = new Date().getFullYear();
-        var yHtml = '<option value="">年</option>';
-        for (var y = nowY; y >= 1930; y--) {
-          yHtml += '<option value="' + y + '">' + y + '年</option>';
-        }
-        yEl.innerHTML = yHtml;
 
-        var mHtml = '<option value="">月</option>';
+        yEl.innerHTML = '';
+        for (var y = 1930; y <= nowY; y++) {
+          if (y === 1985) {
+            var phY = document.createElement('option');
+            phY.value = '';
+            phY.textContent = '年を選択';
+            phY.selected = true;
+            yEl.appendChild(phY);
+          }
+          var optY = document.createElement('option');
+          optY.value = String(y);
+          optY.textContent = y + '年';
+          yEl.appendChild(optY);
+        }
+
+        var mHtml = '<option value="" selected>月</option>';
         for (var m = 1; m <= 12; m++) {
           var mm = ('0' + m).slice(-2);
           mHtml += '<option value="' + mm + '">' + m + '月</option>';
@@ -362,36 +642,65 @@
         return (y && m && d) ? (y + '-' + m + '-' + d) : '';
       }
 
-      function generateUuidV4() {
-        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-          return window.crypto.randomUUID();
+      function randomBytes16() {
+        var arr = new Uint8Array(16);
+        var cryptoObj = window.crypto || window.msCrypto;
+        if (cryptoObj && cryptoObj.getRandomValues) {
+          cryptoObj.getRandomValues(arr);
+        } else {
+          for (var i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
         }
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-          var r = Math.random() * 16 | 0;
-          var v = c === 'x' ? r : (r & 0x3 | 0x8);
-          return v.toString(16);
-        });
+        return arr;
       }
 
       function randomHex32() {
-        var s = '';
-        for (var i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
-        return s;
+        var arr = randomBytes16();
+        var out = '';
+        for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+        return out;
+      }
+
+      function generateUuidV4() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          var nativeId = String(window.crypto.randomUUID()).toLowerCase();
+          if (UUID_V4_RE.test(nativeId)) return nativeId;
+        }
+        var arr = randomBytes16();
+        arr[6] = (arr[6] & 0x0f) | 0x40;
+        arr[8] = (arr[8] & 0x3f) | 0x80;
+        var hex = '';
+        for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
+        return (
+          hex.slice(0, 8) + '-' +
+          hex.slice(8, 12) + '-' +
+          hex.slice(12, 16) + '-' +
+          hex.slice(16, 20) + '-' +
+          hex.slice(20, 32)
+        );
+      }
+
+      function clearError() {
+        elError.style.display = 'none';
+        elError.textContent = '';
+        elErrorBottom.style.display = 'none';
+        elErrorBottom.textContent = '';
       }
 
       function showError(msg) {
-        if (!msg) {
-          elError.style.display = 'none';
-          elError.textContent = '';
-          elErrorBottom.style.display = 'none';
-          elErrorBottom.textContent = '';
-          return;
-        }
         var clean = friendlyError(msg);
         elError.textContent = clean;
         elError.style.display = 'block';
         elErrorBottom.textContent = clean;
         elErrorBottom.style.display = 'block';
+        try {
+          elErrorBottom.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (_) {}
+      }
+
+      function resetSubmitBtn() {
+        isSubmitting = false;
+        elSubmit.disabled = false;
+        elSubmit.textContent = '鑑定書PDFの作成を申し込む';
       }
 
       function switchMode(mode) {
@@ -412,9 +721,9 @@
         elConcernLabel.innerHTML = (isFollow ? '今回知りたいこと・最近の出来事' : 'ご相談内容・知りたいこと') + ' <span class="req">必須</span>';
         elConcern.placeholder = isFollow
           ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
-          : 'お相手との状況や、今いちばん知りたいことをご記入ください。';
-        elSubmit.textContent = '申し込む';
-        showError('');
+          : 'お相手との状況や、今いちばん知りたいことを自由にご記入ください。';
+        resetSubmitBtn();
+        clearError();
       }
 
       elTabFirst.addEventListener('click', function () { switchMode('COMPAT_FIRST'); });
@@ -448,7 +757,7 @@
           document.body.removeChild(temp);
         }
         btn.textContent = '✓ コピーしました';
-        setTimeout(function () { btn.textContent = 'IDをコピー'; }, 2200);
+        setTimeout(function () { btn.textContent = '控えIDをコピー'; }, 2200);
       });
 
       function callGasAction(params, callbackPrefix) {
@@ -473,11 +782,12 @@
       document.getElementById('verify-karte-btn').addEventListener('click', function () {
         var btn = this;
         var badge = document.getElementById('verify-badge');
-        var email = document.getElementById('deliveryEmail').value.trim();
-        var karteId = document.getElementById('karteId').value.trim();
+        var email = normalizeEmailInput(document.getElementById('deliveryEmail').value);
+        document.getElementById('deliveryEmail').value = email;
+        var karteId = stripControlChars(document.getElementById('karteId').value).trim();
         badge.className = 'verify-badge';
-        if (!email || !karteId) {
-          badge.textContent = 'メールアドレスとカルテIDを入力してください。';
+        if (!email) {
+          badge.textContent = '先に上の「メールアドレス」をご入力ください。';
           badge.classList.add('is-err');
           return;
         }
@@ -485,11 +795,13 @@
         callGasAction({ action: 'verifyKarte', karteId: karteId, email: email }, 'karteVerify')
           .then(function (res) {
             if (res && res.status === 'ok') {
-              document.getElementById('karteId').value = res.karteId;
-              badge.textContent = '✓ 照合完了：' + res.selfName + ' 様 × ' + res.partnerName + ' 様';
+              if (res.karteId) document.getElementById('karteId').value = res.karteId;
+              badge.textContent = '✓ 履歴を確認しました：' + (res.selfName || '') + ' 様 × ' + (res.partnerName || '') + ' 様';
               badge.classList.add('is-ok');
             } else {
-              badge.textContent = (res && res.message) || 'IDまたはメールアドレスが一致しません。';
+              badge.textContent = (res && res.message) || (karteId
+                ? 'カルテIDまたはメールアドレスが一致しません。'
+                : '前回のメールに記載された「専用カルテID（KRT-...）」をご入力のうえ照合してください。');
               badge.classList.add('is-err');
             }
           })
@@ -527,9 +839,8 @@
                 elProgress.style.display = 'none';
                 elForm.classList.remove('is-hidden');
                 elTabs.classList.remove('is-hidden');
-                elSubmit.disabled = false;
-                elSubmit.textContent = '申し込む';
-                showError(res.message);
+                resetSubmitBtn();
+                showError(extractServerError(res));
                 return;
               }
               if (res.karteId) {
@@ -541,7 +852,7 @@
                 document.getElementById('prog-bar').style.width = Math.max(8, Math.min(100, p.percent || 10)) + '%';
                 document.getElementById('prog-percent').textContent = '進捗 ' + (p.percent || 10) + '%';
                 document.getElementById('prog-label').textContent = p.label || '作成を進めています…';
-                document.getElementById('prog-detail').textContent = p.detail || '';
+                if (p.detail) document.getElementById('prog-detail').textContent = p.detail;
                 if (p.phase === 'completed' || p.percent >= 100) {
                   clearInterval(pollTimer);
                 }
@@ -556,81 +867,7 @@
         pollTimer = setInterval(checkOnce, 12000);
       }
 
-      elForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        showError('');
-
-        var orderNumber = document.getElementById('orderNumber').value
-          .replace(/[０-９]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
-          .replace(/[\s-‐‑‒–—−ー]/g, '').trim();
-        var deliveryEmail = document.getElementById('deliveryEmail').value.trim();
-        var concern = elConcern.value.trim();
-
-        if (!/^\d{10}$/.test(orderNumber)) {
-          showError('オーダー番号は10桁の数字で入力してください。');
-          return;
-        }
-        if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
-          showError('メールアドレスを正しく入力してください。');
-          return;
-        }
-        if (!concern) {
-          showError('ご相談内容を入力してください。');
-          return;
-        }
-
-        var submissionId = generateUuidV4();
-        var payload = {
-          submissionId: submissionId,
-          orderNumber: orderNumber,
-          deliveryFormat: 'pdf',
-          deliveryEmail: deliveryEmail,
-          productType: currentMode,
-          relationStatus: elRelation.value,
-          concern: concern,
-          website: document.getElementById('website').value
-        };
-
-        if (currentMode === 'COMPAT_FOLLOWUP') {
-          var karteId = document.getElementById('karteId').value.trim();
-          if (!karteId) {
-            showError('専用カルテIDを入力してください。');
-            return;
-          }
-          payload.karteId = karteId;
-        } else {
-          var selfName = document.getElementById('selfName').value.trim();
-          var selfBirth = getSelectedDate('selfYear', 'selfMonth', 'selfDay');
-          var partnerName = document.getElementById('partnerName').value.trim();
-          var partnerBirth = getSelectedDate('partnerYear', 'partnerMonth', 'partnerDay');
-          if (!selfName || !selfBirth) {
-            showError('あなたのお名前と生年月日（年・月・日）を選択してください。');
-            return;
-          }
-          if (!partnerName || !partnerBirth) {
-            showError('お相手のお名前と生年月日（年・月・日）を選択してください。');
-            return;
-          }
-          var selfTimeVal = document.getElementById('selfTime').value.trim();
-          var partnerTimeVal = document.getElementById('partnerTime').value.trim();
-          var selfUnknown = document.getElementById('selfTimeUnknown').checked || !selfTimeVal;
-          var partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !partnerTimeVal;
-
-          payload.name = selfName;
-          payload.birthDate = selfBirth;
-          payload.birthTimeUnknown = selfUnknown;
-          payload.birthTime = selfUnknown ? '' : selfTimeVal;
-          payload.birthTimeZone = selfUnknown ? '' : '+09:00';
-          payload.partnerName = partnerName;
-          payload.partnerBirthDate = partnerBirth;
-          payload.partnerBirthTimeUnknown = partnerUnknown;
-          payload.partnerBirthTime = partnerUnknown ? '' : partnerTimeVal;
-          payload.partnerBirthTimeZone = partnerUnknown ? '' : '+09:00';
-        }
-
-        elSubmit.disabled = true;
-        elSubmit.textContent = '送信中…';
-
+      function postPayloadToGas(payload, submissionId) {
         fetch(GAS_WEB_APP_URL, {
           method: 'POST',
           credentials: 'omit',
@@ -643,23 +880,141 @@
             var data = null;
             try { data = JSON.parse(text); } catch (e) {}
             if (!data) {
-              throw new Error('サーバーとの通信に失敗しました。少し時間をおいて再度お試しください。');
+              throw new Error('サーバーからの応答を読み取れませんでした。少し時間をおいて再度お試しください。');
             }
-            if (data.ok === false || data.accepted === false || data.status === 'invalid' || data.status === 'error' || data.status === 'rejected') {
-              elSubmit.disabled = false;
-              elSubmit.textContent = '申し込む';
-              showError(data.message);
+            var hasError = (
+              data.ok === false ||
+              data.accepted === false ||
+              data.status === 'invalid' ||
+              data.status === 'error' ||
+              data.status === 'rejected' ||
+              Boolean(data.error && String(data.error).trim() && data.ok !== true && data.accepted !== true && data.status !== 'received')
+            );
+            if (hasError) {
+              resetSubmitBtn();
+              showError(extractServerError(data));
               return;
             }
+            isSubmitting = false;
             showProgressScreen(submissionId, data.karteId || '');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           })
           .catch(function (err) {
-            elSubmit.disabled = false;
-            elSubmit.textContent = '申し込む';
-            showError(err && err.message ? err.message : '通信に失敗しました。再度お試しください。');
+            resetSubmitBtn();
+            showError(err && err.message ? err.message : '通信エラーが発生しました。再度お試しください。');
           });
-      });
+      }
+
+      function handleSubmit(event) {
+        if (event) event.preventDefault();
+        if (isSubmitting) return;
+        clearError();
+
+        try {
+          var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
+          var deliveryEmail = normalizeEmailInput(document.getElementById('deliveryEmail').value);
+          document.getElementById('deliveryEmail').value = deliveryEmail;
+          var concern = stripControlChars(elConcern.value).replace(/\r\n?/g, '\n').trim();
+
+          if (!/^\d{10}$/.test(orderNumber)) {
+            showError('オーダー番号は10桁の数字でご入力ください。');
+            return;
+          }
+          if (!deliveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail)) {
+            showError('メールアドレスを正しい形式でご入力ください。');
+            return;
+          }
+          if (!concern) {
+            showError('ご相談内容をご入力ください。');
+            return;
+          }
+
+          var submissionId = generateUuidV4();
+          var payload = {
+            submissionId: submissionId,
+            orderNumber: orderNumber,
+            deliveryFormat: 'pdf',
+            deliveryEmail: deliveryEmail,
+            productType: currentMode,
+            relationStatus: elRelation.value,
+            concern: concern,
+            website: document.getElementById('website').value
+          };
+
+          if (currentMode === 'COMPAT_FIRST') {
+            var selfName = stripControlChars(document.getElementById('selfName').value).replace(/\s+/g, ' ').trim();
+            var selfBirth = getSelectedDate('selfYear', 'selfMonth', 'selfDay');
+            var partnerName = stripControlChars(document.getElementById('partnerName').value).replace(/\s+/g, ' ').trim();
+            var partnerBirth = getSelectedDate('partnerYear', 'partnerMonth', 'partnerDay');
+
+            if (!selfName || !selfBirth) {
+              showError('あなたのお名前と生年月日（年・月・日）をすべて選択してください。');
+              return;
+            }
+            if (!partnerName || !partnerBirth) {
+              showError('お相手のお名前と生年月日（年・月・日）をすべて選択してください。');
+              return;
+            }
+
+            var selfTimeVal = normalizeTimeHHMM(document.getElementById('selfTime').value);
+            var partnerTimeVal = normalizeTimeHHMM(document.getElementById('partnerTime').value);
+            var selfUnknown = document.getElementById('selfTimeUnknown').checked || !selfTimeVal;
+            var partnerUnknown = document.getElementById('partnerTimeUnknown').checked || !partnerTimeVal;
+
+            payload.name = selfName;
+            payload.birthDate = selfBirth;
+            payload.birthTimeUnknown = selfUnknown;
+            payload.birthTime = selfUnknown ? '' : selfTimeVal;
+            payload.birthTimeZone = selfUnknown ? '' : '+09:00';
+            payload.partnerName = partnerName;
+            payload.partnerBirthDate = partnerBirth;
+            payload.partnerBirthTimeUnknown = partnerUnknown;
+            payload.partnerBirthTime = partnerUnknown ? '' : partnerTimeVal;
+            payload.partnerBirthTimeZone = partnerUnknown ? '' : '+09:00';
+
+            isSubmitting = true;
+            elSubmit.disabled = true;
+            elSubmit.textContent = '送信中…';
+            postPayloadToGas(payload, submissionId);
+            return;
+          }
+
+          // 2回目以降（COMPAT_FOLLOWUP）：カルテID未入力時はメールアドレスでの自動照合を先に試す
+          var karteId = stripControlChars(document.getElementById('karteId').value).trim();
+          isSubmitting = true;
+          elSubmit.disabled = true;
+          elSubmit.textContent = '送信中…';
+
+          if (karteId) {
+            payload.karteId = karteId;
+            postPayloadToGas(payload, submissionId);
+            return;
+          }
+
+          callGasAction({ action: 'verifyKarte', karteId: '', email: deliveryEmail }, 'karteVerify')
+            .then(function (res) {
+              if (res && res.status === 'ok' && res.karteId) {
+                document.getElementById('karteId').value = res.karteId;
+                payload.karteId = res.karteId;
+                postPayloadToGas(payload, submissionId);
+              } else {
+                resetSubmitBtn();
+                showError('メールアドレスのみでの履歴照合ができませんでした。前回のメールまたは鑑定書に記載の「専用カルテID（KRT-...）」をご入力のうえ、もう一度お試しください。');
+                document.getElementById('karteId').focus();
+              }
+            })
+            .catch(function () {
+              resetSubmitBtn();
+              showError('前回履歴の照合に失敗しました。「専用カルテID（KRT-...）」をご入力のうえ、もう一度お試しください。');
+            });
+        } catch (err) {
+          resetSubmitBtn();
+          showError('送信処理中にエラーが発生しました: ' + (err && err.message ? err.message : String(err)));
+        }
+      }
+
+      elSubmit.addEventListener('click', handleSubmit);
+      elForm.addEventListener('submit', handleSubmit);
 
       document.getElementById('new-form-btn').addEventListener('click', function () {
         if (pollTimer) clearInterval(pollTimer);
@@ -667,18 +1022,28 @@
         document.getElementById('issued-karte-box').style.display = 'none';
         elForm.classList.remove('is-hidden');
         elTabs.classList.remove('is-hidden');
-        elSubmit.disabled = false;
-        elSubmit.textContent = '申し込む';
+        resetSubmitBtn();
       });
 
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('mode') === 'followup') {
-        switchMode('COMPAT_FOLLOWUP');
-      } else {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'followup') {
+          switchMode('COMPAT_FOLLOWUP');
+        } else {
+          switchMode('COMPAT_FIRST');
+        }
+        if (params.get('order')) {
+          document.getElementById('orderNumber').value = cleanOrderNumber(params.get('order'));
+        }
+        if (params.get('karte')) {
+          document.getElementById('karteId').value = stripControlChars(params.get('karte')).trim();
+        }
+        if (params.get('email')) {
+          document.getElementById('deliveryEmail').value = normalizeEmailInput(params.get('email'));
+        }
+      } catch (_) {
         switchMode('COMPAT_FIRST');
       }
-      if (params.get('order')) document.getElementById('orderNumber').value = params.get('order');
-      if (params.get('karte')) document.getElementById('karteId').value = params.get('karte');
     })();
   </script>
 </body>
