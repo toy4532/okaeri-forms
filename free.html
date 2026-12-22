@@ -7,118 +7,145 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #FDF9FA;
-      --bg-card: #FFFFFF;
-      --sakura-main: #D4788F;
-      --sakura-deep: #7C3A4D;
-      --sakura-soft: #FAECEF;
-      --gold-accent: #C5A059;
-      --gold-border: #E6D5B8;
-      --text-main: #2C2226;
-      --text-sub: #6B5B61;
-      --navy-card: #0D1326;
+      --bg-top: #041f35;
+      --bg-mid: #0b192e;
+      --bg-bottom: #080f1e;
+      --card-bg: rgba(18, 30, 53, 0.94);
+      --card-border: rgba(230, 184, 202, 0.26);
+      --sakura-light: #f6d5e2;
+      --sakura-soft: #eab0c7;
+      --sakura-accent: #c56e94;
+      --sakura-deep: #8f3b62;
+      --gold-light: #efd8a7;
+      --gold-accent: #cca662;
+      --gold-border: rgba(212, 175, 108, 0.38);
+      --text-main: #f7f4f8;
+      --text-sub: #b8c2d6;
+      --input-bg: #071120;
+      --input-border: rgba(184, 196, 218, 0.32);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 50% 0%, #FFF3F6 0%, var(--bg-base) 55%);
+    html, body {
+      background-color: var(--bg-bottom);
       color: var(--text-main);
-      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 110, 148, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.7;
-      padding: 18px 12px 56px;
+      padding: 22px 14px 60px;
       -webkit-text-size-adjust: 100%;
     }
     .container {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
+    }
+    .brand-header {
+      text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      color: rgba(247, 244, 248, 0.88);
+      margin-bottom: 14px;
     }
     .hero {
       text-align: center;
-      padding: 14px 8px 20px;
+      padding: 6px 6px 22px;
     }
     .hero-badge {
       display: inline-block;
       font-size: 11px;
       letter-spacing: 0.05em;
-      color: var(--sakura-deep);
-      background: var(--sakura-soft);
-      border: 1px solid #EDC9D3;
-      padding: 4px 12px;
+      color: var(--sakura-light);
+      background: rgba(197, 110, 148, 0.18);
+      border: 1px solid rgba(234, 176, 199, 0.42);
+      padding: 4px 13px;
       border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .hero h1 {
-      font-family: "Shippori Mincho", serif;
-      font-size: 21px;
-      line-height: 1.48;
-      color: var(--text-main);
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 22px;
+      line-height: 1.5;
+      color: #ffffff;
+      letter-spacing: 0.04em;
       margin-bottom: 10px;
     }
     .hero h1 span {
-      color: var(--sakura-deep);
+      color: var(--sakura-light);
     }
     .hero p {
       font-size: 13px;
       color: var(--text-sub);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .trust-pills {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
     .trust-pill {
       font-size: 11.5px;
       font-weight: 700;
-      color: #5C4318;
-      background: linear-gradient(135deg, #FBF3E2, #F3E2BE);
-      border: 1px solid #DFC58E;
-      padding: 3px 10px;
+      color: var(--gold-light);
+      background: rgba(204, 166, 98, 0.14);
+      border: 1px solid var(--gold-border);
+      padding: 3px 11px;
       border-radius: 999px;
+      letter-spacing: 0.02em;
     }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 22px 16px;
-      box-shadow: 0 8px 28px rgba(124, 58, 77, 0.06);
+      padding: 22px 17px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
     }
     .notice-box {
-      background: #FFFBFC;
-      border: 1px solid #F0D6DD;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(234, 176, 199, 0.25);
       border-radius: 10px;
-      padding: 12px 13px;
+      padding: 12px 14px;
       font-size: 12.5px;
       color: var(--text-sub);
       margin-bottom: 20px;
     }
-    .notice-box strong { color: var(--sakura-deep); }
-    .field { margin-bottom: 20px; }
+    .notice-box strong {
+      color: var(--sakura-light);
+    }
+    .field {
+      margin-bottom: 20px;
+    }
     .label-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 6px;
     }
     label {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--text-main);
+      color: #f0f2f9;
     }
     .req {
-      font-size: 11px;
-      background: var(--sakura-deep);
-      color: #FFF;
+      font-size: 10.5px;
+      background-color: rgba(197, 110, 148, 0.38);
+      border: 1px solid rgba(234, 176, 199, 0.55);
+      color: #ffdce9;
       padding: 1px 7px;
       border-radius: 4px;
       font-weight: 700;
       white-space: nowrap;
     }
     .opt {
-      font-size: 11px;
-      background: #EFE9EB;
+      font-size: 10.5px;
+      background-color: rgba(184, 194, 214, 0.15);
       color: var(--text-sub);
       padding: 1px 7px;
       border-radius: 4px;
@@ -130,45 +157,62 @@
       margin-bottom: 7px;
       line-height: 1.55;
     }
+    /* iPhone自動ズーム防止のため入力欄は16px統一 */
     input[type="text"],
     input[type="email"],
     select,
     textarea {
       width: 100%;
-      padding: 12px 12px;
+      padding: 12px 13px;
       font-size: 16px;
       font-family: inherit;
       color: var(--text-main);
-      background-color: #FFFEFE;
-      border: 1px solid #D9C8CD;
-      border-radius: 9px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
       transition: border-color 0.2s, box-shadow 0.2s;
       appearance: none;
       -webkit-appearance: none;
     }
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(184, 194, 214, 0.48);
+    }
+    /* 自動入力時の背景白飛び防止 */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f7f4f8;
+      -webkit-box-shadow: 0 0 0px 1000px #071120 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
     select {
-      padding-right: 30px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%237C3A4D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23EAB0C7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 10px center;
+      background-position: right 11px center;
       background-size: 12px 8px;
       cursor: pointer;
     }
+    select option {
+      background-color: #0d182b;
+      color: #f7f4f8;
+    }
     select:disabled {
-      background-color: #F5F1F2;
-      color: #A3969B;
-      border-color: #E5DCE0;
+      background-color: rgba(255, 255, 255, 0.04);
+      color: rgba(184, 194, 214, 0.45);
+      border-color: rgba(184, 194, 214, 0.16);
       cursor: default;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--sakura-main);
-      box-shadow: 0 0 0 3px rgba(212, 120, 143, 0.16);
+      border-color: var(--sakura-soft);
+      box-shadow: 0 0 0 3px rgba(234, 176, 199, 0.18);
     }
     .date-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 6px;
+      gap: 7px;
     }
     .date-grid select {
       padding-left: 10px;
@@ -187,16 +231,17 @@
       margin-top: 9px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 12.5px;
       color: var(--text-sub);
+      font-weight: 500;
       cursor: pointer;
       user-select: none;
     }
     .overseas-toggle input[type="checkbox"] {
       width: 16px;
       height: 16px;
-      accent-color: var(--sakura-deep);
+      accent-color: var(--sakura-accent);
       cursor: pointer;
     }
     .tz-box {
@@ -223,18 +268,18 @@
     }
     .error-msg {
       display: none;
-      background: #FFF1F3;
-      border: 1px solid #E598A8;
-      color: #9E2A42;
+      background-color: #461a29;
+      border: 1px solid rgba(255, 160, 175, 0.58);
+      color: #ffdbe1;
       padding: 12px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13px;
       margin-bottom: 16px;
       white-space: pre-line;
       word-break: break-word;
     }
     .menu-links-wrap {
-      margin-top: 10px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -242,8 +287,8 @@
     .menu-link-item {
       display: block;
       text-align: center;
-      background: var(--sakura-deep);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #c9a461, #e3c485);
+      color: #091324;
       text-decoration: none;
       font-weight: 700;
       font-size: 13px;
@@ -252,50 +297,54 @@
     }
     .submit-btn {
       width: 100%;
-      padding: 15px 20px;
+      padding: 16px 20px;
       font-size: 16px;
       font-weight: 700;
       font-family: inherit;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, var(--sakura-deep), #9A4C63);
-      border: none;
-      border-radius: 11px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background-color: #a9567c;
+      background-image: linear-gradient(135deg, var(--sakura-accent) 0%, var(--sakura-deep) 100%);
+      border: 1px solid rgba(246, 213, 226, 0.35);
+      border-radius: 12px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(124, 58, 77, 0.24);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(197, 110, 148, 0.22);
       transition: opacity 0.2s, transform 0.1s;
       -webkit-appearance: none;
       appearance: none;
     }
     .submit-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
+    /* リアルタイム進捗画面 */
     #progress-view { display: none; }
     .prog-title {
-      font-family: "Shippori Mincho", serif;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
       font-size: 18px;
-      color: var(--sakura-deep);
+      color: var(--sakura-light);
       text-align: center;
       margin-bottom: 14px;
     }
     .bar-track {
       width: 100%;
-      height: 11px;
-      background: #F2E4E8;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .bar-fill {
       height: 100%;
       width: 15%;
-      background: linear-gradient(90deg, var(--sakura-main), var(--gold-accent));
+      background: linear-gradient(90deg, var(--sakura-accent), var(--gold-accent));
       border-radius: 999px;
       transition: width 0.6s ease;
     }
     .prog-status {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
+      color: #ffffff;
       text-align: center;
       margin-bottom: 8px;
     }
@@ -306,39 +355,41 @@
       line-height: 1.7;
     }
     .sent-email-note {
-      margin-top: 14px;
-      padding: 11px 13px;
-      background: #FFFBFC;
-      border: 1px solid #F0D6DD;
-      border-radius: 9px;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(234, 176, 199, 0.24);
+      border-radius: 10px;
       font-size: 12px;
       color: var(--text-sub);
       line-height: 1.65;
     }
-    .sent-email-note strong { color: var(--sakura-deep); }
+    .sent-email-note strong {
+      color: var(--sakura-light);
+    }
     .karte-done-box {
       display: none;
       margin-top: 20px;
-      background: var(--navy-card);
-      color: #F5F2F0;
-      border: 1.5px solid var(--gold-accent);
+      background: linear-gradient(180deg, rgba(8, 17, 34, 0.95), rgba(14, 25, 46, 0.95));
+      color: var(--text-main);
+      border: 1px solid var(--gold-accent);
       border-radius: 12px;
       padding: 20px 16px;
       text-align: center;
     }
     .done-headline {
-      font-family: "Shippori Mincho", serif;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
       font-size: 18px;
-      color: #F4B8C8;
+      color: var(--sakura-light);
       font-weight: 700;
       margin-bottom: 8px;
     }
     .shop-link-btn {
       display: inline-block;
       margin-top: 14px;
-      padding: 11px 22px;
-      background: linear-gradient(90deg, #C9A461, #E2C383);
-      color: #0D1326;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #c9a461, #e5c687);
+      color: #091324;
       font-weight: 700;
       font-size: 13.5px;
       text-decoration: none;
@@ -346,23 +397,22 @@
     }
     .footer {
       text-align: center;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      letter-spacing: 0.14em;
       font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 24px;
+      color: rgba(184, 194, 214, 0.72);
+      margin-top: 26px;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="brand-header">おかえりなさい占い</div>
+
     <div class="hero">
       <div class="hero-badge">四柱推命・算命学・西洋占星術・九星気学・数秘術・タロット</div>
       <h1>あなた専用の6占術カルテ＆<br><span>個別お悩み鑑定書（全7P）</span></h1>
       <p>今の想いや迷いをそのまま言葉で書いて送るだけ。<br>数分ほどで個別書き下ろし鑑定書PDFをメールでお届けします。</p>
-      <div class="trust-pills">
-        <span class="trust-pill">✓ 完全無料（0円）</span>
-        <span class="trust-pill">✓ 予約・対面なし</span>
-        <span class="trust-pill">✓ 住所・LINE登録不要</span>
-      </div>
     </div>
 
     <!-- 入力フォーム -->
@@ -495,11 +545,11 @@
       </div>
 
       <div class="karte-done-box" id="karte-done-box">
-        <div style="font-size:12px;color:#C9A461;margin-bottom:4px;">✦ メールへの送付が完了しました</div>
+        <div style="font-size:12px;color:#efd8a7;margin-bottom:4px;">✦ メールへの送付が完了しました</div>
         <div class="done-headline">全7ページの鑑定書PDFをお届けしました</div>
-        <div style="font-size:12.5px;line-height:1.7;color:#E5DDD5;">
+        <div style="font-size:12.5px;line-height:1.75;color:#d9dfec;">
           メールに添付された鑑定書PDFをご確認ください。<br>
-          あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版（全34P）や相性鑑定へもそのままスムーズにお進みいただけます。
+          あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版や相性・続編メニューへもそのままスムーズにお進みいただけます。
         </div>
         <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
       </div>
@@ -512,7 +562,7 @@
     var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzxfrRueWoI18lyuWnDYEV39Nk-ckzDHfyP6VlKH9_YfPrboBidJ6DQAlmMgcYCFReY/exec';
 
     (function() {
-      // STORES経由で ?order=10桁番号 が付いている場合のみ裏側で保持（直アクセス時は空のまま直申込）
+      // STORES経由で ?order=10桁番号 が付いている場合のみ保持（直アクセス時は空のまま直申込）
       try {
         var params = new URLSearchParams(window.location.search);
         var prefillOrder = (params.get('order') || '').replace(/\D/g, '');
@@ -661,7 +711,7 @@
           if (resObj && resObj.code === 'ALREADY_USED_FREE_TRIAL') {
             var wrap = document.createElement('div');
             wrap.className = 'menu-links-wrap';
-            appendSafeLink(wrap, '→ 2027年版 パーソナル鑑定書（全34P）を見る', resObj.personal2027Url);
+            appendSafeLink(wrap, '→ 2027年版 パーソナル鑑定書を見る', resObj.personal2027Url);
             appendSafeLink(wrap, '→ ふたりの恋愛・相性鑑定書を見る', resObj.compatibilityUrl);
             appendSafeLink(wrap, '→ 恋愛リピート深掘り鑑定を見る', resObj.repeatUrl);
             box.appendChild(wrap);
