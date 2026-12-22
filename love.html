@@ -18,65 +18,229 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ふたりの恋愛・相性鑑定書｜お申し込み｜おかえりなさい占い</title>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #041f35;
-      --bg-mid: #0b192e;
-      --bg-bottom: #080f1e;
-      --card-bg: rgba(18, 30, 53, 0.94);
-      --card-border: rgba(230, 184, 202, 0.26);
+      --navy-deep: #050c1a;
+      --navy-mid: #0a1931;
+      --card-bg: rgba(11, 22, 43, 0.94);
+      --sakura-pale: #ffe3ee;
       --sakura-light: #f6d5e2;
       --sakura-soft: #eab0c7;
-      --sakura-accent: #c56e94;
+      --sakura-accent: #c96b92;
       --sakura-deep: #8f3b62;
+      --gold-bright: #f6e2b3;
       --gold-light: #efd8a7;
-      --gold-accent: #cca662;
-      --gold-border: rgba(212, 175, 108, 0.38);
-      --text-main: #f7f4f8;
-      --text-sub: #b8c2d6;
-      --input-bg: #071120;
-      --input-border: rgba(184, 196, 218, 0.32);
+      --gold-accent: #d4af6a;
+      --gold-line: rgba(212, 175, 106, 0.46);
+      --text-main: #f9f6f8;
+      --text-sub: #c2cbe0;
+      --input-bg: rgba(5, 12, 26, 0.92);
+      --input-border: rgba(212, 175, 106, 0.34);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background-color: var(--bg-bottom); color: var(--text-main); }
+    html, body {
+      background-color: var(--navy-deep);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
     body {
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(197, 110, 148, 0.16) 0%, transparent 48%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+        radial-gradient(ellipse 90% 42% at 50% 4%, rgba(201, 107, 146, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 40% at 85% 28%, rgba(212, 175, 106, 0.12) 0%, transparent 70%),
+        linear-gradient(175deg, #07162c 0%, #0d203d 30%, #081326 68%, #040914 100%);
       min-height: 100vh;
       font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.7;
-      padding: 22px 14px 60px;
+      padding: 14px 12px 64px;
       -webkit-text-size-adjust: 100%;
+      position: relative;
     }
-    .container { max-width: 540px; margin: 0 auto; position: relative; z-index: 1; }
-    .brand-header {
+
+    /* ── 夜桜アニメーションレイヤー（タップ・入力透過） ── */
+    .sakura-layer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sakura-back { z-index: 0; }
+    .sakura-front { z-index: 4; }
+
+    .sakura-petal {
+      position: absolute;
+      top: -8%;
+      will-change: transform, opacity;
+      animation-name: sakuraFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .sakura-inner {
+      display: block;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    .sakura-inner svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 5px rgba(243, 179, 203, 0.22));
+    }
+
+    @keyframes sakuraFall {
+      0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translate3d(22px, 110vh, 0); opacity: 0; }
+    }
+    @keyframes sakuraSwayA {
+      0% { transform: translate3d(-18px, 0, 0) rotate3d(1, 0.6, 0.3, 0deg) rotate(-14deg); }
+      50% { transform: translate3d(16px, 0, 0) rotate3d(1, 0.6, 0.3, 130deg) rotate(16deg); }
+      100% { transform: translate3d(-10px, 0, 0) rotate3d(1, 0.6, 0.3, 250deg) rotate(-8deg); }
+    }
+    @keyframes sakuraSwayB {
+      0% { transform: translate3d(16px, 0, 0) rotate3d(0.5, 1, 0.4, 0deg) rotate(14deg); }
+      50% { transform: translate3d(-20px, 0, 0) rotate3d(0.5, 1, 0.4, 145deg) rotate(-15deg); }
+      100% { transform: translate3d(12px, 0, 0) rotate3d(0.5, 1, 0.4, 290deg) rotate(9deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sakura-layer { display: none; }
+    }
+
+    .container { max-width: 540px; margin: 0 auto; position: relative; z-index: 2; }
+    .is-hidden { display: none !important; }
+
+    /* ── 任意バナー画像枠（love-top.jpg / love-top.png を置いた場合のみ表示） ── */
+    .top-banner-wrap {
+      display: none;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-line);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.52),
+        0 0 24px rgba(212, 175, 106, 0.14);
+      margin-bottom: 15px;
+      background-color: #071428;
+    }
+    .top-banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ── 内蔵ラグジュアリーヒーローカード（画像なしでも華やかに表示） ── */
+    .hero-crest-card {
+      position: relative;
+      overflow: hidden;
       text-align: center;
-      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 15px;
-      letter-spacing: 0.22em;
-      color: rgba(247, 244, 248, 0.88);
-      margin-bottom: 12px;
+      padding: 24px 18px 20px;
+      margin-bottom: 16px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(201, 107, 146, 0.24) 0%, transparent 58%),
+        radial-gradient(circle at 50% 80%, rgba(212, 175, 106, 0.13) 0%, transparent 62%),
+        linear-gradient(180deg, rgba(13, 27, 54, 0.96) 0%, rgba(7, 15, 31, 0.98) 100%);
+      border: 1px solid var(--gold-line);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.5),
+        0 0 26px rgba(201, 107, 146, 0.16),
+        inset 0 0 0 3px rgba(6, 13, 27, 0.85),
+        inset 0 0 0 4px rgba(212, 175, 106, 0.22);
     }
-    .hero { text-align: center; margin-bottom: 20px; }
-    .hero-en {
+    .hero-astro-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 290px;
+      height: 290px;
+      transform: translate(-50%, -50%);
+      opacity: 0.17;
+      pointer-events: none;
+    }
+    .brand-header {
+      position: relative;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      font-style: italic;
-      font-size: 12px;
-      letter-spacing: 0.1em;
+      font-size: 12.5px;
+      letter-spacing: 0.26em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .hero-ribbon {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, #f9d2e1 0%, #eab0c7 100%);
+      color: #16182c;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      padding: 3px 15px;
+      border-radius: 999px;
+      border: 1px solid #efd8a7;
+      box-shadow: 0 3px 12px rgba(201, 107, 146, 0.28);
+      margin-bottom: 10px;
+    }
+    .rings-emblem {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px auto 8px;
+    }
+    .hero-en {
+      position: relative;
+      font-family: "Cinzel", "Shippori Mincho", serif;
+      font-size: 11.5px;
+      letter-spacing: 0.2em;
       color: var(--gold-light);
       margin-bottom: 4px;
     }
     .hero-title {
+      position: relative;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
       color: #ffffff;
+      text-shadow: 0 2px 14px rgba(201, 107, 146, 0.35);
     }
-    .is-hidden { display: none !important; }
+    .hero-title span {
+      color: var(--sakura-pale);
+    }
+    .hero-subcopy {
+      position: relative;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 7px;
+      line-height: 1.6;
+    }
+    .hero-badges {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(212, 175, 106, 0.12);
+      border: 1px solid rgba(212, 175, 106, 0.36);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
 
+    /* ── モード切替タブ ── */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -85,13 +249,14 @@
     }
     .tab-btn {
       padding: 12px 10px;
-      background-color: rgba(7, 17, 32, 0.85);
-      border: 1px solid var(--input-border);
+      background-color: rgba(7, 15, 30, 0.88);
+      border: 1px solid rgba(212, 175, 106, 0.28);
       border-radius: 12px;
       color: var(--text-sub);
-      font-family: inherit;
+      font-family: "Shippori Mincho", "Zen Kaku Gothic New", sans-serif;
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
       text-align: center;
       transition: all 0.2s;
@@ -99,29 +264,35 @@
       appearance: none;
     }
     .tab-btn.is-active {
-      background: linear-gradient(135deg, rgba(197, 110, 148, 0.28), rgba(143, 59, 98, 0.34));
-      border-color: var(--sakura-soft);
+      background: linear-gradient(135deg, rgba(201, 107, 146, 0.38), rgba(139, 54, 92, 0.48));
+      border-color: var(--gold-bright);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.35),
+        0 0 14px rgba(201, 107, 146, 0.25);
     }
 
+    /* ── ゴールド二重枠カード ── */
     .card {
       background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 20px 17px;
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      padding: 21px 17px 22px;
       margin-bottom: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 3px rgba(7, 15, 30, 0.8),
+        inset 0 0 0 4px rgba(212, 175, 106, 0.16);
     }
     .section-title {
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
-      color: var(--sakura-light);
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(230, 184, 202, 0.18);
-      letter-spacing: 0.05em;
+      color: var(--gold-bright);
+      margin: 0 0 15px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.26);
+      letter-spacing: 0.06em;
     }
     .field { margin-bottom: 18px; }
     .field:last-child { margin-bottom: 0; }
@@ -133,7 +304,7 @@
       font-size: 13.5px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #f0f2f9;
+      color: #f4f5fb;
     }
     .req, .opt {
       font-size: 10.5px;
@@ -143,12 +314,13 @@
       white-space: nowrap;
     }
     .req {
-      background-color: rgba(197, 110, 148, 0.38);
-      border: 1px solid rgba(234, 176, 199, 0.55);
-      color: #ffdce9;
+      background: linear-gradient(135deg, rgba(201, 107, 146, 0.45), rgba(139, 54, 92, 0.55));
+      border: 1px solid rgba(243, 179, 203, 0.6);
+      color: #ffe3ee;
     }
     .opt {
-      background-color: rgba(184, 194, 214, 0.15);
+      background-color: rgba(194, 203, 224, 0.14);
+      border: 1px solid rgba(194, 203, 224, 0.24);
       color: var(--text-sub);
     }
 
@@ -174,18 +346,18 @@
       appearance: none;
     }
     input::placeholder, textarea::placeholder {
-      color: rgba(184, 194, 214, 0.48);
+      color: rgba(194, 203, 224, 0.46);
     }
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus {
-      -webkit-text-fill-color: #f7f4f8;
-      -webkit-box-shadow: 0 0 0px 1000px #071120 inset;
+      -webkit-text-fill-color: #f9f6f8;
+      -webkit-box-shadow: 0 0 0px 1000px #050c1a inset;
       transition: background-color 5000s ease-in-out 0s;
     }
     select {
       padding-right: 32px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23EAB0C7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23E7C687' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5L6 6.5L11 1.5'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 11px center;
       background-size: 12px 8px;
@@ -193,13 +365,13 @@
       -webkit-appearance: none;
       appearance: none;
     }
-    select option { background-color: #0d182b; color: #f7f4f8; }
+    select option { background-color: #0b182e; color: #f9f6f8; }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--sakura-soft);
-      box-shadow: 0 0 0 3px rgba(234, 176, 199, 0.18);
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.2);
     }
     input:disabled, select:disabled { opacity: 0.45; cursor: default; }
-    textarea { resize: vertical; min-height: 120px; line-height: 1.65; }
+    textarea { resize: vertical; min-height: 126px; line-height: 1.65; }
     .date-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 7px; }
     .date-row select { padding-left: 10px; padding-right: 26px; }
     .note { font-size: 11.5px; color: var(--text-sub); margin-top: 6px; line-height: 1.55; }
@@ -226,24 +398,24 @@
 
     .followup-guide {
       margin-top: 12px;
-      padding: 11px 13px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(234, 176, 199, 0.24);
+      padding: 12px 13px;
+      background: rgba(212, 175, 106, 0.06);
+      border: 1px solid rgba(212, 175, 106, 0.3);
       border-radius: 10px;
       font-size: 12px;
       color: var(--text-sub);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .followup-guide strong { color: var(--sakura-light); }
+    .followup-guide strong { color: var(--gold-bright); }
     .verify-badge { font-size: 12.5px; margin-top: 8px; display: none; line-height: 1.5; font-weight: 700; }
     .verify-badge.is-ok { display: block; color: #9be7c4; }
     .verify-badge.is-err { display: block; color: #ffb8c1; }
 
     .error-box {
       display: none;
-      background-color: #461a29;
-      border: 1px solid rgba(255, 160, 175, 0.58);
-      color: #ffdbe1;
+      background-color: #481828;
+      border: 1px solid rgba(255, 165, 180, 0.62);
+      color: #ffdfe5;
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 13px;
@@ -256,19 +428,29 @@
       padding: 16px 20px;
       font-size: 16px;
       font-weight: 700;
-      font-family: inherit;
-      letter-spacing: 0.05em;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      letter-spacing: 0.06em;
       color: #ffffff;
-      background-color: #a9567c;
-      background-image: linear-gradient(135deg, var(--sakura-accent) 0%, var(--sakura-deep) 100%);
-      border: 1px solid rgba(246, 213, 226, 0.35);
-      border-radius: 12px;
+      background-color: #a94f77;
+      background-image: linear-gradient(135deg, #cf7098 0%, #993b64 55%, #7b294d 100%);
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 18px rgba(197, 110, 148, 0.22);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.48),
+        0 0 22px rgba(207, 112, 152, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: opacity 0.2s, transform 0.1s;
       -webkit-appearance: none;
       appearance: none;
     }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .submit-subnote {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 9px;
+    }
     .hp-wrap { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
     #progress-panel { display: none; text-align: center; padding: 26px 20px; }
@@ -276,6 +458,7 @@
       width: 100%;
       height: 10px;
       background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 106, 0.28);
       border-radius: 999px;
       overflow: hidden;
       margin: 14px 0 8px;
@@ -287,26 +470,26 @@
       border-radius: 999px;
       transition: width 0.5s ease;
     }
-    .prog-pct { font-size: 12px; color: var(--gold-light); margin-bottom: 10px; font-weight: 700; }
+    .prog-pct { font-size: 12px; color: var(--gold-bright); margin-bottom: 10px; font-weight: 700; }
     .status-label {
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--sakura-light);
+      color: var(--gold-bright);
       margin-bottom: 8px;
     }
     .status-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
     .saved-note-box {
       margin-top: 18px;
       padding: 14px;
-      border-radius: 10px;
-      background-color: rgba(7, 17, 32, 0.85);
-      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      background-color: rgba(5, 12, 26, 0.85);
+      border: 1px solid rgba(212, 175, 106, 0.35);
       font-size: 12px;
       color: var(--text-sub);
       line-height: 1.65;
     }
-    .saved-note-box strong { color: var(--gold-light); }
+    .saved-note-box strong { color: var(--gold-bright); }
     .link-btn {
       margin-top: 18px;
       background: transparent;
@@ -320,24 +503,68 @@
     .footer {
       text-align: center;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
       font-size: 12px;
-      color: rgba(184, 194, 214, 0.72);
-      margin-top: 24px;
+      color: rgba(212, 175, 106, 0.75);
+      margin-top: 26px;
     }
   </style>
 </head>
 <body>
+  <!-- 夜桜エフェクト（奥レイヤー＆手前レイヤー） -->
+  <div class="sakura-layer sakura-back" id="sakura-back" aria-hidden="true"></div>
+  <div class="sakura-layer sakura-front" id="sakura-front" aria-hidden="true"></div>
+
   <div class="container">
-    <div class="brand-header">おかえりなさい占い</div>
-    <div class="hero">
-      <div class="hero-en">Love &amp; Compatibility</div>
-      <h1 class="hero-title">ふたりの恋愛・相性鑑定書</h1>
+    <!-- love-top.jpg または love-top.png が置かれたときだけ自動表示 -->
+    <div class="top-banner-wrap" id="love-banner-wrap">
+      <img id="love-banner-img" alt="ふたりの恋愛・相性鑑定書｜おかえりなさい占い">
+    </div>
+
+    <!-- 内蔵ラグジュアリーヒーローヘッダー -->
+    <div class="hero-crest-card" id="hero-crest-card">
+      <svg class="hero-astro-bg" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="130" cy="130" r="120" stroke="#E7C687" stroke-width="1"/>
+        <circle cx="130" cy="130" r="92" stroke="#E7C687" stroke-width="0.8" stroke-dasharray="3 4"/>
+        <circle cx="130" cy="130" r="62" stroke="#F3B3CB" stroke-width="0.7"/>
+        <line x1="10" y1="130" x2="250" y2="130" stroke="#E7C687" stroke-width="0.6"/>
+        <line x1="130" y1="10" x2="130" y2="250" stroke="#E7C687" stroke-width="0.6"/>
+        <line x1="45" y1="45" x2="215" y2="215" stroke="#E7C687" stroke-width="0.5"/>
+        <line x1="215" y1="45" x2="45" y2="215" stroke="#E7C687" stroke-width="0.5"/>
+      </svg>
+
+      <div class="brand-header">✦ おかえりなさい占い ✦</div>
+      <div class="hero-ribbon" id="hero-ribbon">6占術統合・完全書き下ろしPDF</div>
+
+      <div class="rings-emblem" aria-hidden="true">
+        <svg width="88" height="44" viewBox="0 0 88 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF0C8"/>
+              <stop offset="50%" stop-color="#D4AF6A"/>
+              <stop offset="100%" stop-color="#F6BDD2"/>
+            </linearGradient>
+          </defs>
+          <circle cx="34" cy="23" r="14" stroke="url(#ringGold)" stroke-width="2.2"/>
+          <circle cx="54" cy="23" r="14" stroke="url(#ringGold)" stroke-width="2.2"/>
+          <path d="M44 4 L45.6 8.4 L50 10 L45.6 11.6 L44 16 L42.4 11.6 L38 10 L42.4 8.4 Z" fill="#F6E2B3"/>
+        </svg>
+      </div>
+
+      <div class="hero-en">LOVE &amp; COMPATIBILITY READING</div>
+      <h1 class="hero-title" id="hero-main-title">ふたりの<span>恋愛・相性鑑定書</span></h1>
+      <p class="hero-subcopy" id="hero-subcopy">あの人の深層心理・本音・今後の転機まで、おふたりの命式を重ねて一冊に編み上げます</p>
+
+      <div class="hero-badges">
+        <span class="hero-badge" id="hero-page-badge">✦ 初回本編 全30P / 続編 全10P</span>
+        <span class="hero-badge">✦ カルテ自動保存</span>
+        <span class="hero-badge">✦ メールPDFお届け</span>
+      </div>
     </div>
 
     <div id="mode-tabs" class="tabs">
-      <button type="button" id="tab-first" class="tab-btn is-active">初回：相性鑑定</button>
-      <button type="button" id="tab-followup" class="tab-btn">2回目以降：続編・深掘り</button>
+      <button type="button" id="tab-first" class="tab-btn is-active">初回：相性鑑定（全30P）</button>
+      <button type="button" id="tab-followup" class="tab-btn">2回目以降：続編・深掘り（全10P）</button>
     </div>
 
     <div id="error-banner" class="error-box" role="alert"></div>
@@ -349,9 +576,11 @@
       <input type="hidden" id="karteId" value="">
 
       <div class="card">
+        <h2 class="section-title">✦ ご注文情報の確認</h2>
         <div class="field">
           <label for="orderNumber">オーダー番号（10桁） <span class="req">必須</span></label>
           <input type="text" id="orderNumber" inputmode="numeric" placeholder="1234567890" maxlength="20" required>
+          <div class="note">※STORESのご注文完了画面または控えメール記載の10桁の番号</div>
         </div>
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="req">必須</span></label>
@@ -414,6 +643,7 @@
       </div>
 
       <div class="card">
+        <h2 class="section-title">✦ いまの状況・ご相談内容</h2>
         <div class="field">
           <label id="relation-label" for="relationStatus">現在の関係性 <span class="req">必須</span></label>
           <select id="relationStatus"></select>
@@ -426,6 +656,7 @@
 
       <div id="error-banner-bottom" class="error-box" role="alert"></div>
       <button type="button" id="submit-btn" class="submit-btn">鑑定書PDFの作成を申し込む</button>
+      <div class="submit-subnote" id="submit-subnote">※ご送信後、約40〜60分ほどでメールにPDFをお届けいたします</div>
     </form>
 
     <div id="progress-panel" class="card">
@@ -445,11 +676,96 @@
       <button type="button" id="new-form-btn" class="link-btn">別の注文を申し込む</button>
     </div>
 
-    <div class="footer">おかえりなさい占い</div>
+    <div class="footer">✦ おかえりなさい占い ✦</div>
   </div>
 
   <script>
     (function () {
+      // 夜桜エフェクト初期化
+      (function initSakuraPetals() {
+        var backLayer = document.getElementById('sakura-back');
+        var frontLayer = document.getElementById('sakura-front');
+        if (!backLayer || !frontLayer) return;
+
+        var backConfigs = [
+          { left: 5,  size: 13, fall: 14.8, delay: -2.2,  sway: 4.3, op: 0.62, blur: 0 },
+          { left: 14, size: 10, fall: 17.2, delay: -9.5,  sway: 5.1, op: 0.46, blur: 0 },
+          { left: 24, size: 15, fall: 13.5, delay: -5.4,  sway: 3.9, op: 0.68, blur: 0 },
+          { left: 34, size: 11, fall: 16.5, delay: -12.6, sway: 4.7, op: 0.50, blur: 0 },
+          { left: 45, size: 14, fall: 15.1, delay: -3.8,  sway: 4.4, op: 0.58, blur: 0 },
+          { left: 56, size: 12, fall: 18.0, delay: -14.0, sway: 5.2, op: 0.45, blur: 0 },
+          { left: 67, size: 15, fall: 13.9, delay: -7.2,  sway: 3.9, op: 0.66, blur: 0 },
+          { left: 77, size: 11, fall: 16.8, delay: -1.4,  sway: 4.8, op: 0.50, blur: 0 },
+          { left: 86, size: 14, fall: 14.4, delay: -10.6, sway: 4.1, op: 0.62, blur: 0 },
+          { left: 94, size: 12, fall: 15.9, delay: -6.0,  sway: 4.6, op: 0.54, blur: 0 }
+        ];
+
+        var frontConfigs = [
+          { left: 9,  size: 16, fall: 13.0, delay: -3.2,  sway: 4.1, op: 0.34, blur: 0.4 },
+          { left: 29, size: 14, fall: 14.8, delay: -10.2, sway: 4.6, op: 0.28, blur: 0.3 },
+          { left: 51, size: 16, fall: 13.6, delay: -6.8,  sway: 3.9, op: 0.28, blur: 0.4 },
+          { left: 73, size: 15, fall: 15.2, delay: -1.8,  sway: 4.8, op: 0.30, blur: 0.3 },
+          { left: 90, size: 17, fall: 13.2, delay: -8.9,  sway: 4.2, op: 0.34, blur: 0.5 }
+        ];
+
+        function appendPetal(container, cfg, idx, prefix) {
+          var wrap = document.createElement('div');
+          wrap.className = 'sakura-petal';
+          wrap.style.left = cfg.left + '%';
+          wrap.style.width = cfg.size + 'px';
+          wrap.style.height = Math.round(cfg.size * 1.28) + 'px';
+          wrap.style.animationDuration = cfg.fall + 's';
+          wrap.style.animationDelay = cfg.delay + 's';
+
+          var inner = document.createElement('span');
+          inner.className = 'sakura-inner';
+          inner.style.opacity = String(cfg.op);
+          inner.style.animationName = (idx % 2 === 0) ? 'sakuraSwayA' : 'sakuraSwayB';
+          inner.style.animationDuration = cfg.sway + 's';
+          inner.style.animationDelay = (cfg.delay * 0.5) + 's';
+          if (cfg.blur) inner.style.filter = 'blur(' + cfg.blur + 'px)';
+
+          var gid = 'lsg_' + prefix + '_' + idx;
+          inner.innerHTML =
+            '<svg viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+              '<defs>' +
+                '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#FFF2F7"/>' +
+                  '<stop offset="55%" stop-color="#F6BDD2"/>' +
+                  '<stop offset="100%" stop-color="#E48CAE"/>' +
+                '</linearGradient>' +
+              '</defs>' +
+              '<path d="M12 30 C3 24, 1 12, 7 4 C9 1.5, 10.8 2.5, 12 6 C13.2 2.5, 15 1.5, 17 4 C23 12, 21 24, 12 30 Z" fill="url(#' + gid + ')"/>' +
+            '</svg>';
+
+          wrap.appendChild(inner);
+          container.appendChild(wrap);
+        }
+
+        for (var i = 0; i < backConfigs.length; i++) appendPetal(backLayer, backConfigs[i], i, 'b');
+        for (var j = 0; j < frontConfigs.length; j++) appendPetal(frontLayer, frontConfigs[j], j, 'f');
+      })();
+
+      // もし love-top.jpg / love-top.png が設置されたら自動切り替え（無ければ内蔵ヒーローを表示）
+      (function tryOptionalBanner() {
+        var wrap = document.getElementById('love-banner-wrap');
+        var img = document.getElementById('love-banner-img');
+        var crest = document.getElementById('hero-crest-card');
+        if (!wrap || !img || !crest) return;
+        var triedPng = false;
+        img.addEventListener('load', function () {
+          wrap.style.display = 'block';
+          crest.style.display = 'none';
+        });
+        img.addEventListener('error', function () {
+          if (!triedPng) {
+            triedPng = true;
+            img.src = './love-top.png';
+          }
+        });
+        img.src = './love-top.jpg';
+      })();
+
       var GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxptlGnvHlqgqDR3YdVUAWnKohwKEEKwyZ8dwargNQ7Moy-H0CUZnUrGgcwqzy23I_v/exec';
       var UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
@@ -489,6 +805,7 @@
       var elError = document.getElementById('error-banner');
       var elErrorBottom = document.getElementById('error-banner-bottom');
       var elSubmit = document.getElementById('submit-btn');
+      var elSubnote = document.getElementById('submit-subnote');
       var elProgress = document.getElementById('progress-panel');
 
       try { localStorage.removeItem('okaeri_compat_active_submission_v1'); } catch (e) {}
@@ -721,6 +1038,11 @@
         elConcern.placeholder = isFollow
           ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
           : 'お相手との状況や、今いちばん知りたいことを自由にご記入ください。';
+        if (elSubnote) {
+          elSubnote.textContent = isFollow
+            ? '※ご送信後、約30〜40分ほどでメールに続編PDF（全10P）をお届けいたします'
+            : '※ご送信後、約40〜60分ほどでメールに本編PDF（全30P）をお届けいたします';
+        }
         resetSubmitBtn();
         clearError();
         if (isFollow && elEmail.value) autoVerifyByEmail();
