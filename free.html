@@ -1140,6 +1140,13 @@
         });
       }
 
+      if (typeof gtag === 'function') {
+  gtag('event', 'generate_lead', {
+    form_name: 'free',
+    category: document.getElementById('category') ? document.getElementById('category').value : ''
+  });
+}
+
       function startProgressView(receiptId, initialProg) {
         document.getElementById('form-view').style.display = 'none';
         var intro = document.getElementById('intro-preview');
