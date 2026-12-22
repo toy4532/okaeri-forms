@@ -60,7 +60,6 @@
       width: 100%;
       height: auto;
     }
-    /* 画像下部を背景の濃紺へ自然になじませるグラデーション */
     .top-banner-wrap::after {
       content: "";
       position: absolute;
@@ -378,11 +377,12 @@
     }
     .submit-btn {
       width: 100%;
-      padding: 16px 18px;
-      font-size: 16px;
+      padding: 16px 12px;
+      font-size: clamp(13px, 3.6vw, 16px);
       font-weight: 700;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
       color: #ffffff;
       background-color: #a94f77;
       background-image: linear-gradient(135deg, #cf7098 0%, #993b64 55%, #7b294d 100%);
@@ -659,7 +659,7 @@
         </div>
 
         <div id="error-box-bottom" class="error-msg" role="alert"></div>
-        <button type="button" id="submit-btn" class="submit-btn">無料であなた専用の鑑定書（全7P）を受け取る</button>
+        <button type="button" id="submit-btn" class="submit-btn">無料であなた専用の鑑定書をメールで受け取る</button>
         <div class="submit-subnote">※ご送信後、数分ほどでメールにPDFが届きます</div>
       </form>
     </div>
@@ -871,7 +871,7 @@
       function resetBtn() {
         isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = '無料であなた専用の鑑定書（全7P）を受け取る';
+        submitBtn.textContent = '無料であなた専用の鑑定書をメールで受け取る';
       }
 
       function handleSubmit(e) {
