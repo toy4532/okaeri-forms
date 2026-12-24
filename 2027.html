@@ -10,7 +10,7 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io']
+      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'okaerinasai-uranai.shop', 'toy4532.github.io']
     }
   });
 </script>
@@ -29,7 +29,7 @@
   <meta property="og:image" content="./ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #FFFDFD;
@@ -46,6 +46,7 @@
       --text-sub: #7A686E;
       --input-bg: #FFFFFF;
       --input-border: rgba(201, 164, 97, 0.46);
+      --system-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -60,7 +61,7 @@
         radial-gradient(ellipse 75% 40% at 85% 48%, rgba(201, 164, 97, 0.08) 0%, transparent 70%),
         linear-gradient(180deg, #FFFDFD 0%, #FFF9FB 48%, #FFFDFD 100%);
       min-height: 100vh;
-      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-family: var(--system-sans);
       line-height: 1.7;
       padding: 14px 12px 64px;
       -webkit-text-size-adjust: 100%;
@@ -309,12 +310,12 @@
       width: 100%;
       padding: 12px 13px;
       font-size: 16px;
+      font-family: var(--system-sans);
       color: var(--text-main);
       background-color: var(--input-bg);
       border: 1px solid var(--input-border);
       border-radius: 10px;
       outline: none;
-      font-family: inherit;
       color-scheme: light;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
@@ -348,6 +349,7 @@
     select option {
       background-color: #FFFFFF;
       color: #4A3B40;
+      font-family: var(--system-sans);
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--gold-main);
