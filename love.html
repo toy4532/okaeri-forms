@@ -10,7 +10,7 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'okaerinasai-uranai.shop', 'toy4532.github.io']
+      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io', 'okaerinasai-uranai.shop']
     }
   });
 </script>
@@ -29,7 +29,7 @@
   <meta property="og:image" content="./ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #FFFDFD;
@@ -46,7 +46,6 @@
       --text-sub: #7A686E;
       --input-bg: #FFFFFF;
       --input-border: rgba(201, 164, 97, 0.46);
-      --system-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -61,7 +60,7 @@
         radial-gradient(ellipse 75% 40% at 85% 48%, rgba(201, 164, 97, 0.08) 0%, transparent 70%),
         linear-gradient(180deg, #FFFDFD 0%, #FFF8FA 48%, #FFFDFD 100%);
       min-height: 100vh;
-      font-family: var(--system-sans);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
       line-height: 1.7;
       padding: 14px 12px 64px;
       -webkit-text-size-adjust: 100%;
@@ -262,7 +261,7 @@
       border: 1px solid rgba(201, 164, 97, 0.42);
       border-radius: 12px;
       color: var(--text-sub);
-      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-family: "Shippori Mincho", "Zen Kaku Gothic New", sans-serif;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.03em;
@@ -337,6 +336,74 @@
       color: var(--text-sub);
     }
 
+    /* ── 注意書きボックス＆質問数・タブーガード ── */
+    .guard-notice-box {
+      background: linear-gradient(180deg, #FFFDFD 0%, #FCEEF2 100%);
+      border: 1px solid rgba(201, 164, 97, 0.48);
+      border-left: 3.5px solid var(--sakura-accent);
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin: 6px 0 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .guard-notice-title {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #9E4763;
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+    .guard-notice-list {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .guard-notice-list li {
+      margin-bottom: 3px;
+    }
+    .guard-notice-ng {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(201, 164, 97, 0.42);
+      font-size: 11.8px;
+      color: var(--text-sub);
+    }
+    .guard-notice-ng strong {
+      color: #9E4763;
+    }
+    .concern-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      padding: 0 2px;
+    }
+    .q-count-status.is-over {
+      color: #B8335A;
+      font-weight: 700;
+    }
+    .guard-inline-alert {
+      display: none;
+      background-color: #FFF2F5;
+      border: 1px solid #E288A3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      color: #9E2A4B;
+      font-size: 12.5px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .guard-inline-alert.is-visible {
+      display: block;
+    }
+
     input[type="text"],
     input[type="email"],
     input[type="time"],
@@ -345,12 +412,12 @@
       width: 100%;
       padding: 12px 13px;
       font-size: 16px;
-      font-family: var(--system-sans);
       color: var(--text-main);
       background-color: var(--input-bg);
       border: 1px solid var(--input-border);
       border-radius: 10px;
       outline: none;
+      font-family: inherit;
       color-scheme: light;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
@@ -378,11 +445,7 @@
       -webkit-appearance: none;
       appearance: none;
     }
-    select option {
-      background-color: #FFFFFF;
-      color: #4A3B40;
-      font-family: var(--system-sans);
-    }
+    select option { background-color: #FFFFFF; color: #4A3B40; }
     input:focus, select:focus, textarea:focus {
       border-color: var(--gold-main);
       box-shadow: 0 0 0 3px rgba(244, 184, 200, 0.32);
@@ -672,7 +735,23 @@
         </div>
         <div class="field">
           <label id="concern-label" for="concern">ご相談内容・知りたいこと <span class="req">必須</span></label>
+
+          <div class="guard-notice-box">
+            <div class="guard-notice-title">❀ 的確な恋の処方箋を受け取るためのコツ</div>
+            <ul class="guard-notice-list">
+              <li id="guard-tip-main">おふたりの現在の関係性や直近のやり取りとあわせて、<strong>いま一番知りたい【1〜2つのテーマ（？マーク4個まで）】</strong>に絞ってお書きいただくほど、あの人の本音や次の一手が鮮明になります。</li>
+            </ul>
+            <div class="guard-notice-ng">
+              <strong>【鑑定NG（タブー項目）】</strong> 人の生死・寿命／病気の診断・妊娠可否／ギャンブル・投資の勝敗／合否の断定／他人の不幸を願う内容・ストーカー行為等の助長はお受けできません。
+            </div>
+          </div>
+
           <textarea id="concern" maxlength="1200" required></textarea>
+          <div class="concern-meta-row">
+            <span id="q-count-status" class="q-count-status">ご質問（「？」）の数：0 / 4個まで</span>
+            <span><span id="char-num">0</span> / 1,200文字</span>
+          </div>
+          <div id="concern-guard-alert" class="guard-inline-alert" role="alert"></div>
         </div>
       </div>
 
@@ -824,6 +903,10 @@
       var elRelationLabel = document.getElementById('relation-label');
       var elConcern = document.getElementById('concern');
       var elConcernLabel = document.getElementById('concern-label');
+      var elGuardTipMain = document.getElementById('guard-tip-main');
+      var elCharNum = document.getElementById('char-num');
+      var elQCount = document.getElementById('q-count-status');
+      var elGuardAlert = document.getElementById('concern-guard-alert');
       var elError = document.getElementById('error-banner');
       var elErrorBottom = document.getElementById('error-banner-bottom');
       var elSubmit = document.getElementById('submit-btn');
@@ -832,8 +915,82 @@
 
       try { localStorage.removeItem('okaeri_compat_active_submission_v1'); } catch (e) {}
 
+      // ── タブー＆質問数ガード設定（初回30Pは？4個まで、続編10Pは？3個まで） ──
+      var TABOO_RULES = [
+        {
+          label: '人の生死・寿命（「いつまで生きられるか」等）',
+          regex: /寿命|余命|死期|いつまで生き(?:ら)?れ|何歳まで生き(?:ら)?れ|何年生き(?:ら)?れ|いつ死(?:ぬ|にます|ぬの)|早死に|死にたい|自殺/
+        },
+        {
+          label: '病気の診断・治療方針や妊娠可否などの医療判断',
+          regex: /何の病気|病気(?:は|が)治(?:る|ります)|完治(?:しますか|するか)|手術(?:は|が)成功|薬を(?:やめ|減らし)|妊娠(?:でき(?:る|ます)|して(?:いる|ます)か|の可能性|しますか)|授か(?:れますか|るか|りますか)|不妊治療(?:で授か|は成功)/
+        },
+        {
+          label: 'ギャンブル・宝くじ・株やFX等の勝敗予想',
+          regex: /ギャンブル|パチンコ|パチスロ|スロット|競馬|競艇|競輪|オートレース|宝くじ|ロト[67６７]?|ナンバーズ|カジノ|賭博|賭け事|万馬券|株(?:の銘柄|で儲|が上がる|は買い|価予想)|FX(?:で勝|で儲|の相場)|仮想通貨(?:が上がる|で儲)/
+        },
+        {
+          label: '試験や採用の合否そのものの断定',
+          regex: /合否を(?:占|断定|当て)|試験に(?:合格しますか|受かりますか)|受験に(?:合格しますか|受かりますか)|採用されますか|内定(?:は出ますか|もらえますか)|絶対に(?:合格|受かり)ますか/
+        },
+        {
+          label: '他人の不幸を願う内容・法令違反・失せ物や行方不明者の捜索',
+          regex: /呪(?:い|う|って)|不幸にな(?:れ|るように|れば)|復讐したい|行方不明|失せ物|紛失物/
+        }
+      ];
+
+      function getMaxQuestions() {
+        return currentMode === 'COMPAT_FOLLOWUP' ? 3 : 4;
+      }
+
+      function countQuestions(text) {
+        var s = String(text || '');
+        var matches = s.match(/(?:[？?]+|(?:ですか|でしょうか|ますか|なのか|れるのか|といいのか|がいいのか|はどうか)(?=[。．、\s\r\n]|$))/g);
+        return matches ? matches.length : 0;
+      }
+
+      function checkConcernGuard(text) {
+        var val = String(text || '');
+        var maxQ = getMaxQuestions();
+        var qCount = countQuestions(val);
+        elCharNum.textContent = String(val.length);
+        elQCount.textContent = 'ご質問（「？」）の数：' + qCount + ' / ' + maxQ + '個まで';
+        elQCount.classList.toggle('is-over', qCount > maxQ);
+
+        for (var i = 0; i < TABOO_RULES.length; i++) {
+          if (TABOO_RULES[i].regex.test(val)) {
+            var tabooMsg = '【ご確認】占術の規定上、「' + TABOO_RULES[i].label + '」を含むご相談はお受けできません。該当箇所を削除または書き換えてお申し込みください。';
+            elGuardAlert.textContent = tabooMsg;
+            elGuardAlert.classList.add('is-visible');
+            return { ok: false, message: tabooMsg };
+          }
+        }
+
+        if (qCount > maxQ) {
+          var overMsg = '【ご確認】ご質問をたくさん詰め込みすぎると、お相手の本音や次の一手の掘り下げが浅くなってしまいます。いま一番知りたいテーマ（「？」は' + maxQ + '個以内）に絞ってご記入ください（現在' + qCount + '個含まれています）。';
+          elGuardAlert.textContent = overMsg;
+          elGuardAlert.classList.add('is-visible');
+          return { ok: false, message: overMsg };
+        }
+
+        elGuardAlert.textContent = '';
+        elGuardAlert.classList.remove('is-visible');
+        return { ok: true, message: '' };
+      }
+
+      elConcern.addEventListener('input', function () {
+        checkConcernGuard(elConcern.value);
+      });
+      elConcern.addEventListener('blur', function () {
+        checkConcernGuard(elConcern.value);
+      });
+
       function stripControlChars(val) {
         return String(val || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+      }
+
+      function sanitizeSafeText(val) {
+        return stripControlChars(val).replace(/"/g, '”');
       }
 
       function cleanOrderNumber(val) {
@@ -1060,11 +1217,17 @@
         elConcern.placeholder = isFollow
           ? '前回のあとあった出来事や、今回深掘りしたいご質問をご記入ください。'
           : 'お相手との状況や、今いちばん知りたいことを自由にご記入ください。';
+        if (elGuardTipMain) {
+          elGuardTipMain.innerHTML = isFollow
+            ? '前回の鑑定から動いた出来事（LINEの返信や反応など）とあわせて、<strong>今回いちばん知りたい【1つのテーマ（？マーク3個まで）】</strong>に絞ってお書きいただくほど、次の一手がぐっと的確になります。'
+            : 'おふたりの現在の関係性や直近のやり取りとあわせて、<strong>いま一番知りたい【1〜2つのテーマ（？マーク4個まで）】</strong>に絞ってお書きいただくほど、あの人の本音や次の一手が鮮明になります。';
+        }
         if (elSubnote) {
           elSubnote.textContent = isFollow
             ? '※ご送信後、約30〜40分ほどでメールに続編PDF（全10P）をお届けいたします'
             : '※ご送信後、約40〜60分ほどでメールに本編PDF（全30P）をお届けいたします';
         }
+        checkConcernGuard(elConcern.value);
         resetSubmitBtn();
         clearError();
         if (isFollow && elEmail.value) autoVerifyByEmail();
@@ -1147,7 +1310,7 @@
           var orderNumber = cleanOrderNumber(document.getElementById('orderNumber').value);
           var deliveryEmail = normalizeEmailInput(elEmail.value);
           elEmail.value = deliveryEmail;
-          var concern = stripControlChars(elConcern.value).replace(/\r\n?/g, '\n').trim();
+          var concern = sanitizeSafeText(elConcern.value).replace(/\r\n?/g, '\n').trim();
 
           if (!/^\d{10}$/.test(orderNumber)) {
             showError('オーダー番号は10桁の数字でご入力ください。');
@@ -1161,6 +1324,14 @@
             showError('ご相談内容をご入力ください。');
             return;
           }
+
+          var guardCheck = checkConcernGuard(concern);
+          if (!guardCheck.ok) {
+            elConcern.focus();
+            showError(guardCheck.message);
+            return;
+          }
+          elConcern.value = concern;
 
           var submissionId = generateUuidV4();
           var payload = {
@@ -1176,9 +1347,9 @@
           };
 
           if (currentMode === 'COMPAT_FIRST') {
-            var selfName = stripControlChars(document.getElementById('selfName').value).replace(/\s+/g, ' ').trim();
+            var selfName = sanitizeSafeText(document.getElementById('selfName').value).replace(/\s+/g, ' ').trim();
             var selfBirth = getSelectedDate('selfYear', 'selfMonth', 'selfDay');
-            var partnerName = stripControlChars(document.getElementById('partnerName').value).replace(/\s+/g, ' ').trim();
+            var partnerName = sanitizeSafeText(document.getElementById('partnerName').value).replace(/\s+/g, ' ').trim();
             var partnerBirth = getSelectedDate('partnerYear', 'partnerMonth', 'partnerDay');
 
             if (!selfName || !selfBirth) {
@@ -1255,6 +1426,7 @@
         elTabs.classList.remove('is-hidden');
         document.getElementById('orderNumber').value = '';
         elConcern.value = '';
+        checkConcernGuard('');
         resetSubmitBtn();
         clearError();
         window.scrollTo({ top: 0, behavior: 'smooth' });
