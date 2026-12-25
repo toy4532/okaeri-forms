@@ -10,7 +10,7 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'okaerinasai-uranai.shop', 'toy4532.github.io']
+      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io', 'okaerinasai-uranai.shop']
     }
   });
 </script>
@@ -20,18 +20,18 @@
   <title>【初回無料・全7ページPDF】6占術カルテ＆個別お悩み鑑定書｜おかえりなさい占い</title>
   <meta name="description" content="西洋占星術・四柱推命・算命学・九星気学・数秘術・タロットの6占術で占う、あなた専用の初回無料鑑定書（全7ページPDF）。">
 
-  <!-- ファビコン（同じ階層の favicon.png を読込） -->
+  <!-- ファビコン（選んだ水面の花びら画像を favicon.png として同じ階層に配置） -->
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="apple-touch-icon" href="./favicon.png">
 
-  <!-- OGP（同じ階層の ogp.jpg を読込） -->
+  <!-- OGP（リンク共有用16:9桜バナーを ogp.jpg として配置・必要に応じて絶対URLに変更） -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="【初回無料・全7ページPDF】6占術カルテ＆個別お悩み鑑定書｜おかえりなさい占い">
   <meta property="og:description" content="深い自分まで徹底分析してくれるから、これからもう迷わなくなる。6つの占術で占う個別鑑定書。">
   <meta property="og:image" content="./ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-base: #FFFDFD;
@@ -48,7 +48,6 @@
       --text-sub: #7A686E;
       --input-bg: #FFFFFF;
       --input-border: rgba(201, 164, 97, 0.46);
-      --system-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -63,7 +62,7 @@
         radial-gradient(ellipse 75% 40% at 85% 48%, rgba(201, 164, 97, 0.08) 0%, transparent 70%),
         linear-gradient(180deg, #FFFDFD 0%, #FFF9FB 48%, #FFFDFD 100%);
       min-height: 100vh;
-      font-family: var(--system-sans);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
       line-height: 1.7;
       padding: 14px 12px 64px;
       -webkit-text-size-adjust: 100%;
@@ -337,6 +336,75 @@
       margin-bottom: 7px;
       line-height: 1.55;
     }
+
+    /* ── 注意書きボックス＆質問数・タブーガード ── */
+    .guard-notice-box {
+      background: linear-gradient(180deg, #FFFDFD 0%, #FCEEF2 100%);
+      border: 1px solid rgba(201, 164, 97, 0.48);
+      border-left: 3.5px solid var(--sakura-accent);
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin: 6px 0 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .guard-notice-title {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #9E4763;
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+    .guard-notice-list {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .guard-notice-list li {
+      margin-bottom: 3px;
+    }
+    .guard-notice-ng {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(201, 164, 97, 0.42);
+      font-size: 11.8px;
+      color: var(--text-sub);
+    }
+    .guard-notice-ng strong {
+      color: #9E4763;
+    }
+    .concern-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      padding: 0 2px;
+    }
+    .q-count-status.is-over {
+      color: #B8335A;
+      font-weight: 700;
+    }
+    .guard-inline-alert {
+      display: none;
+      background-color: #FFF2F5;
+      border: 1px solid #E288A3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      color: #9E2A4B;
+      font-size: 12.5px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .guard-inline-alert.is-visible {
+      display: block;
+    }
+
     input[type="text"],
     input[type="email"],
     select,
@@ -344,7 +412,7 @@
       width: 100%;
       padding: 12px 13px;
       font-size: 16px;
-      font-family: var(--system-sans);
+      font-family: inherit;
       color: var(--text-main);
       background-color: var(--input-bg);
       border: 1px solid var(--input-border);
@@ -375,7 +443,6 @@
     select option {
       background-color: #FFFFFF;
       color: #4A3B40;
-      font-family: var(--system-sans);
     }
     select:disabled {
       background-color: #F8F5F6;
@@ -431,13 +498,6 @@
       min-height: 140px;
       resize: vertical;
       line-height: 1.65;
-    }
-    .char-count {
-      text-align: right;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 5px;
-      padding-right: 2px;
     }
     .hp-wrap {
       position: absolute;
@@ -772,9 +832,24 @@
 
         <div class="field">
           <div class="label-row"><label for="concern">いま気になっていること・ご相談内容</label><span class="req">必須</span></div>
-          <p class="hint">※仕事・健康・恋愛・個人のモヤモヤなど何でも自由にお書きください。状況が具体的であるほど、あなただけの深い回答になります。</p>
-          <textarea id="concern" maxlength="1200" placeholder="例：今の仕事がひと区切りつき、これからどんな働き方や方向性に力を注ぐと自分らしく輝けるのか知りたいです。最近少し疲れが溜まりやすいのも気になっています。"></textarea>
-          <div class="char-count"><span id="char-num">0</span> / 1,200文字</div>
+
+          <div class="guard-notice-box">
+            <div class="guard-notice-title">❀ ご相談内容に関する大切なお願い</div>
+            <ul class="guard-notice-list">
+              <li>無料体験版では深い鑑定をお届けするため、<strong>いま一番知りたい【1テーマ・ご質問1つ（？マーク2個まで）】</strong>に絞ってお書きください。</li>
+              <li>質問をたくさん詰め込むと回答が浅くなったり、受付エラーの原因になります。</li>
+            </ul>
+            <div class="guard-notice-ng">
+              <strong>【鑑定NG（タブー項目）】</strong> 人の生死・寿命／病気の診断・妊娠可否／ギャンブル・投資の勝敗／合否の断定／他人の不幸を願う内容はお受けできません。
+            </div>
+          </div>
+
+          <textarea id="concern" maxlength="1200" placeholder="例：今の仕事がひと区切りつき、これからどんな働き方や方向性に力を注ぐと自分らしく輝けるのか知りたいです。"></textarea>
+          <div class="concern-meta-row">
+            <span id="q-count-status" class="q-count-status">ご質問（「？」）の数：0 / 2個まで</span>
+            <span><span id="char-num">0</span> / 1,200文字</span>
+          </div>
+          <div id="concern-guard-alert" class="guard-inline-alert" role="alert"></div>
         </div>
 
         <div id="error-box-bottom" class="error-msg" role="alert"></div>
@@ -802,7 +877,7 @@
           メールに添付された鑑定書PDFをご確認ください。<br>
           あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版や相性・続編メニューへもそのままスムーズにお進みいただけます。
         </div>
-        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
+        <a class="shop-link-btn" href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
       </div>
     </div>
 
@@ -900,7 +975,7 @@
         }
       });
 
-      // STORES経由で ?order=10桁番号 が付いている場合のみ保持
+      // STORES経由で ?order=10桁番号 が付いている場合のみ保持（広告直アクセス時は空のまま直申込）
       try {
         var params = new URLSearchParams(window.location.search);
         var prefillOrder = (params.get('order') || '').replace(/\D/g, '');
@@ -1001,17 +1076,86 @@
         tzBox.style.display = overseasCheck.checked ? 'block' : 'none';
       });
 
-      // 文字数カウント＆エラー制御
+      // ── タブー＆質問数ガード設定（無料版は？2個まで） ──
+      var MAX_QUESTIONS = 2;
+      var TABOO_RULES = [
+        {
+          label: '人の生死・寿命（「いつまで生きられるか」等）',
+          regex: /寿命|余命|死期|いつまで生き(?:ら)?れ|何歳まで生き(?:ら)?れ|何年生き(?:ら)?れ|いつ死(?:ぬ|にます|ぬの)|早死に|死にたい|自殺/
+        },
+        {
+          label: '病気の診断・治療方針や妊娠可否などの医療判断',
+          regex: /何の病気|病気(?:は|が)治(?:る|ります)|完治(?:しますか|するか)|手術(?:は|が)成功|薬を(?:やめ|減らし)|妊娠(?:でき(?:る|ます)|して(?:いる|ます)か|の可能性|しますか)|授か(?:れますか|るか|りますか)|不妊治療(?:で授か|は成功)/
+        },
+        {
+          label: 'ギャンブル・宝くじ・株やFX等の勝敗予想',
+          regex: /ギャンブル|パチンコ|パチスロ|スロット|競馬|競艇|競輪|オートレース|宝くじ|ロト[67６７]?|ナンバーズ|カジノ|賭博|賭け事|万馬券|株(?:の銘柄|で儲|が上がる|は買い|価予想)|FX(?:で勝|で儲|の相場)|仮想通貨(?:が上がる|で儲)/
+        },
+        {
+          label: '試験や採用の合否そのものの断定（※「実力を発揮する対策や時期は？」等への書き換えがおすすめです）',
+          regex: /合否を(?:占|断定|当て)|試験に(?:合格しますか|受かりますか)|受験に(?:合格しますか|受かりますか)|採用されますか|内定(?:は出ますか|もらえますか)|絶対に(?:合格|受かり)ますか/
+        },
+        {
+          label: '他人の不幸を願う内容・法令違反・失せ物や行方不明者の捜索',
+          regex: /呪(?:い|う|って)|不幸にな(?:れ|るように|れば)|復讐したい|別れさせ(?:たい|て)|行方不明|失せ物|紛失物/
+        }
+      ];
+
       var form = document.getElementById('free-trial-form');
       var submitBtn = document.getElementById('submit-btn');
       var concernEl = document.getElementById('concern');
       var charNumEl = document.getElementById('char-num');
+      var qCountEl = document.getElementById('q-count-status');
+      var guardAlertEl = document.getElementById('concern-guard-alert');
       var errorBox = document.getElementById('error-box');
       var errorBoxBottom = document.getElementById('error-box-bottom');
       var isSubmitting = false;
 
+      function countQuestions(text) {
+        var s = String(text || '');
+        var matches = s.match(/(?:[？?]+|(?:ですか|でしょうか|ますか|なのか|れるのか|といいのか|がいいのか|はどうか)(?=[。．、\s\r\n]|$))/g);
+        return matches ? matches.length : 0;
+      }
+
+      function sanitizeSafeText(val) {
+        return String(val || '')
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+          .replace(/"/g, '”');
+      }
+
+      function checkConcernGuard(text) {
+        var val = String(text || '');
+        var qCount = countQuestions(val);
+        charNumEl.textContent = String(val.length);
+        qCountEl.textContent = 'ご質問（「？」）の数：' + qCount + ' / ' + MAX_QUESTIONS + '個まで';
+        qCountEl.classList.toggle('is-over', qCount > MAX_QUESTIONS);
+
+        for (var i = 0; i < TABOO_RULES.length; i++) {
+          if (TABOO_RULES[i].regex.test(val)) {
+            var tabooMsg = '【ご確認】占術の規定上、「' + TABOO_RULES[i].label + '」を含むご相談はお受けできません。該当箇所を削除または書き換えてお申し込みください。';
+            guardAlertEl.textContent = tabooMsg;
+            guardAlertEl.classList.add('is-visible');
+            return { ok: false, message: tabooMsg };
+          }
+        }
+
+        if (qCount > MAX_QUESTIONS) {
+          var overMsg = '【ご確認】無料体験版では1つのテーマを深く丁寧に読み解くため、ご質問（「？」の数）は' + MAX_QUESTIONS + '個までに絞ってご記入ください（現在' + qCount + '個含まれています）。複数のお悩みをまとめて占いたい場合は、全30ページの本編メニューをご利用ください。';
+          guardAlertEl.textContent = overMsg;
+          guardAlertEl.classList.add('is-visible');
+          return { ok: false, message: overMsg };
+        }
+
+        guardAlertEl.textContent = '';
+        guardAlertEl.classList.remove('is-visible');
+        return { ok: true, message: '' };
+      }
+
       concernEl.addEventListener('input', function() {
-        charNumEl.textContent = String(concernEl.value.length);
+        checkConcernGuard(concernEl.value);
+      });
+      concernEl.addEventListener('blur', function() {
+        checkConcernGuard(concernEl.value);
       });
 
       function normalizeEmailInput(val) {
@@ -1043,12 +1187,12 @@
             wrap.appendChild(a);
           });
           box.appendChild(wrap);
-        } else if (/すでに|利用済|1回限り|初回限定/.test(msg)) {
+        } else if (/すでに|利用済|1回限り|初回限定|本編メニュー/.test(msg)) {
           var wrapShop = document.createElement('div');
           wrapShop.className = 'menu-links-wrap';
           var aShop = document.createElement('a');
           aShop.className = 'menu-link-item';
-          aShop.href = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
+          aShop.href = 'https://okaerinasai-uranai.shop';
           aShop.target = '_blank';
           aShop.rel = 'noopener';
           aShop.textContent = '特別鑑定メニュー一覧（本編）を見る';
@@ -1081,7 +1225,7 @@
         var orderNumber = document.getElementById('orderNumber').value.trim();
         var email = normalizeEmailInput(document.getElementById('email').value);
         document.getElementById('email').value = email;
-        var name = document.getElementById('name').value.trim();
+        var name = sanitizeSafeText(document.getElementById('name').value).trim();
         var y = yearEl.value;
         var m = monthEl.value;
         var d = dayEl.value;
@@ -1089,7 +1233,7 @@
         var min = minEl.value || '00';
         var tz = overseasCheck.checked ? tzEl.value : '+09:00';
         var category = document.getElementById('category').value;
-        var concern = concernEl.value.trim();
+        var concern = sanitizeSafeText(concernEl.value).trim();
 
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           return showError('お届け先メールアドレスを正しい形式でご入力ください。');
@@ -1107,6 +1251,13 @@
           return showError('ご相談内容を5文字以上でご入力ください。');
         }
 
+        var guardCheck = checkConcernGuard(concern);
+        if (!guardCheck.ok) {
+          concernEl.focus();
+          return showError(guardCheck.message);
+        }
+
+        concernEl.value = concern;
         var formattedTime = h ? (h + ':' + min) : '';
 
         var payload = {
