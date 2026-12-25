@@ -15,16 +15,33 @@
   });
 </script>
 
+<!-- Meta Pixel（イベントマネージャの15〜16桁のIDを下の '' に入れるだけで自動計測されます） -->
+<script>
+  var META_PIXEL_ID = ''; // 例: '123456789012345'
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>【初回無料・全7ページPDF】6占術カルテ＆個別お悩み鑑定書｜おかえりなさい占い</title>
   <meta name="description" content="西洋占星術・四柱推命・算命学・九星気学・数秘術・タロットの6占術で占う、あなた専用の初回無料鑑定書（全7ページPDF）。">
 
-  <!-- ファビコン（選んだ水面の花びら画像を favicon.png として同じ階層に配置） -->
+  <!-- ファビコン -->
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="apple-touch-icon" href="./favicon.png">
 
-  <!-- OGP（リンク共有用16:9桜バナーを ogp.jpg として配置・必要に応じて絶対URLに変更） -->
+  <!-- OGP -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="【初回無料・全7ページPDF】6占術カルテ＆個別お悩み鑑定書｜おかえりなさい占い">
   <meta property="og:description" content="深い自分まで徹底分析してくれるから、これからもう迷わなくなる。6つの占術で占う個別鑑定書。">
@@ -133,22 +150,142 @@
       z-index: 2;
     }
 
-    /* ── 最上部トップバナー画像枠 ── */
-    .top-banner-wrap {
+    /* ── STORES風 横スワイプ画像スライダー ── */
+    .hero-slider-section {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .hero-slider-viewport {
+      position: relative;
+    }
+    .hero-slider-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 14% 6px 2px;
+    }
+    .hero-slider-track::-webkit-scrollbar {
+      display: none;
+    }
+    /* 画像が1枚だけの時は横幅100%で中央表示 */
+    .hero-slider-track.is-single {
+      padding-right: 2px;
+    }
+    .hero-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
       position: relative;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--gold-line);
-      box-shadow:
-        0 12px 30px rgba(74, 59, 64, 0.08),
-        0 2px 10px rgba(201, 164, 97, 0.12);
-      margin-bottom: 16px;
       background-color: var(--bg-base);
+      box-shadow:
+        0 10px 26px rgba(74, 59, 64, 0.08),
+        0 2px 8px rgba(201, 164, 97, 0.12);
     }
-    .top-banner-wrap img {
+    .hero-slider-track:not(.is-single) .hero-slide {
+      aspect-ratio: 1 / 1;
+    }
+    .hero-slide img {
       display: block;
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .hero-slider-track.is-single .hero-slide img {
       height: auto;
+      object-fit: contain;
+    }
+
+    /* 右上の枚数バッジ（例: 1 / 4） */
+    .slider-count-badge {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      z-index: 3;
+      background: rgba(74, 59, 64, 0.66);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* 左右ナビボタン（PC・タップ両対応） */
+    .slider-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
+      background: rgba(255, 253, 253, 0.92);
+      color: var(--text-main);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(74, 59, 64, 0.12);
+      transition: opacity 0.2s, background-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .slider-nav-btn:hover {
+      background: #FFFFFF;
+    }
+    .slider-nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+    .slider-prev { left: 6px; }
+    .slider-next { right: 6px; }
+
+    /* 下部ドット＆スワイプ案内バー */
+    .slider-Controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 7px;
+    }
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(201, 164, 97, 0.36);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .slider-dot.is-active {
+      width: 22px;
+      background: var(--sakura-accent);
+    }
+    .slider-swipe-hint {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
     }
 
     /* 画像未設置時のみ表示されるフォールバック見出し */
@@ -596,13 +733,18 @@
 
   <div class="container">
 
-    <!-- 最上部トップ画像（free-top.jpg または free-top.png を自動読込） -->
-    <div class="top-banner-wrap" id="top-banner-wrap">
-      <img
-        id="hero-banner-img"
-        src="./free-top.jpg"
-        alt="初回無料・全7ページPDF 6占術カルテ＆個別お悩み鑑定書｜おかえりなさい占い"
-      >
+    <!-- 最上部 STORES風 横スワイプ画像スライダー（free-1〜free-4 を自動読込） -->
+    <div class="hero-slider-section" id="hero-slider-section" style="display:none;">
+      <div class="hero-slider-viewport">
+        <div class="slider-count-badge" id="slider-count-badge" style="display:none;">1 / 4</div>
+        <button type="button" class="slider-nav-btn slider-prev" id="slider-prev-btn" aria-label="前の画像へ" style="display:none;">‹</button>
+        <button type="button" class="slider-nav-btn slider-next" id="slider-next-btn" aria-label="次の画像へ" style="display:none;">›</button>
+        <div class="hero-slider-track" id="hero-slider-track"></div>
+      </div>
+      <div class="slider-Controls-bar" id="slider-controls-bar" style="display:none;">
+        <div class="slider-dots" id="slider-dots"></div>
+        <span class="slider-swipe-hint">スワイプで詳細を見る →</span>
+      </div>
     </div>
 
     <!-- 画像未設置時用の予備ヘッダー -->
@@ -611,7 +753,7 @@
       <h1>6つの占術で占う<br><span>初回無料鑑定書</span></h1>
     </div>
 
-    <!-- 入力フォーム（バナー直下にすぐ表示） -->
+    <!-- 入力フォーム（スライダー直下にすぐ表示） -->
     <div class="card" id="form-view">
       <div class="form-section-head">
         <h2><span class="star">✦</span> 無料鑑定のお申し込み <span class="star">✦</span></h2>
@@ -848,18 +990,169 @@
         }
       })();
 
-      // トップ画像の自動フォールバック（free-top.jpg → free-top.png → テキスト見出し）
-      var heroImg = document.getElementById('hero-banner-img');
-      var triedPng = false;
-      heroImg.addEventListener('error', function() {
-        if (!triedPng) {
-          triedPng = true;
-          heroImg.src = './free-top.png';
-        } else {
-          document.getElementById('top-banner-wrap').style.display = 'none';
-          document.getElementById('hero-fallback').style.display = 'block';
+      // ── STORES風 横スワイプ画像スライダー初期化（.jpeg / .jpg / .png 自動判別） ──
+      (function initHeroSlider() {
+        var SLIDE_SLOTS = [
+          {
+            alt: '初回無料・全7ページPDF 6つの占術で占う個別鑑定書｜おかえりなさい占い',
+            candidates: ['./free-1.jpeg', './free-1.jpg', './free-1.png', './free-top.jpg', './free-top.jpeg', './free-top.png']
+          },
+          {
+            alt: '全7ページでお届けする内容｜6つの占術データ一覧表・本質と深層クセ・タロット＆個別回答',
+            candidates: ['./free-2.jpeg', './free-2.jpg', './free-2.png']
+          },
+          {
+            alt: '体験された方のご感想・口コミ',
+            candidates: ['./free-3.jpeg', './free-3.jpg', './free-3.png']
+          },
+          {
+            alt: '誰にも知られず自宅で本格個別鑑定｜会員登録なし・ニックネームOK',
+            candidates: ['./free-4.jpeg', './free-4.jpg', './free-4.png']
+          }
+        ];
+
+        function probeCandidates(candidates, idx) {
+          return new Promise(function(resolve) {
+            var i = 0;
+            function tryNext() {
+              if (i >= candidates.length) {
+                resolve(null);
+                return;
+              }
+              var src = candidates[i++];
+              var testImg = new Image();
+              testImg.onload = function() {
+                resolve({ src: src, index: idx });
+              };
+              testImg.onerror = tryNext;
+              testImg.src = src;
+            }
+            tryNext();
+          });
         }
-      });
+
+        Promise.all(SLIDE_SLOTS.map(function(slot, idx) {
+          return probeCandidates(slot.candidates, idx).then(function(found) {
+            return found ? { src: found.src, alt: slot.alt } : null;
+          });
+        })).then(function(results) {
+          var loaded = results.filter(Boolean);
+          var section = document.getElementById('hero-slider-section');
+          var track = document.getElementById('hero-slider-track');
+          var dotsWrap = document.getElementById('slider-dots');
+          var controlsBar = document.getElementById('slider-controls-bar');
+          var countBadge = document.getElementById('slider-count-badge');
+          var prevBtn = document.getElementById('slider-prev-btn');
+          var nextBtn = document.getElementById('slider-next-btn');
+          var fallback = document.getElementById('hero-fallback');
+
+          if (!loaded.length) {
+            section.style.display = 'none';
+            fallback.style.display = 'block';
+            return;
+          }
+
+          track.innerHTML = '';
+          dotsWrap.innerHTML = '';
+
+          if (loaded.length === 1) {
+            track.classList.add('is-single');
+          } else {
+            track.classList.remove('is-single');
+          }
+
+          var slideEls = [];
+          var dotEls = [];
+
+          loaded.forEach(function(item, idx) {
+            var slide = document.createElement('div');
+            slide.className = 'hero-slide';
+            var img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.alt;
+            img.decoding = 'async';
+            slide.appendChild(img);
+            track.appendChild(slide);
+            slideEls.push(slide);
+
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'slider-dot' + (idx === 0 ? ' is-active' : '');
+            dot.setAttribute('aria-label', (idx + 1) + '枚目の画像を表示');
+            dot.addEventListener('click', function() {
+              scrollToSlide(idx);
+            });
+            dotsWrap.appendChild(dot);
+            dotEls.push(dot);
+          });
+
+          section.style.display = 'block';
+
+          if (loaded.length <= 1) {
+            controlsBar.style.display = 'none';
+            countBadge.style.display = 'none';
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+            return;
+          }
+
+          var currentIndex = 0;
+          controlsBar.style.display = 'flex';
+          countBadge.style.display = 'block';
+          prevBtn.style.display = 'flex';
+          nextBtn.style.display = 'flex';
+
+          function updateControls(activeIdx) {
+            currentIndex = Math.max(0, Math.min(loaded.length - 1, activeIdx));
+            countBadge.textContent = (currentIndex + 1) + ' / ' + loaded.length;
+            dotEls.forEach(function(d, i) {
+              d.classList.toggle('is-active', i === currentIndex);
+            });
+            prevBtn.disabled = (currentIndex === 0);
+            nextBtn.disabled = (currentIndex === loaded.length - 1);
+          }
+
+          function scrollToSlide(targetIdx) {
+            var clamped = Math.max(0, Math.min(loaded.length - 1, targetIdx));
+            var targetEl = slideEls[clamped];
+            if (!targetEl) return;
+            track.scrollTo({
+              left: targetEl.offsetLeft - track.offsetLeft,
+              behavior: 'smooth'
+            });
+            updateControls(clamped);
+          }
+
+          prevBtn.addEventListener('click', function() {
+            scrollToSlide(currentIndex - 1);
+          });
+          nextBtn.addEventListener('click', function() {
+            scrollToSlide(currentIndex + 1);
+          });
+
+          var scrollTick = false;
+          track.addEventListener('scroll', function() {
+            if (scrollTick) return;
+            scrollTick = true;
+            window.requestAnimationFrame(function() {
+              scrollTick = false;
+              var scrollLeft = track.scrollLeft;
+              var bestIdx = 0;
+              var minDiff = Infinity;
+              for (var i = 0; i < slideEls.length; i++) {
+                var diff = Math.abs((slideEls[i].offsetLeft - track.offsetLeft) - scrollLeft);
+                if (diff < minDiff) {
+                  minDiff = diff;
+                  bestIdx = i;
+                }
+              }
+              updateControls(bestIdx);
+            });
+          }, { passive: true });
+
+          updateControls(0);
+        });
+      })();
 
       // STORES経由で ?order=10桁番号 が付いている場合のみ保持（広告直アクセス時は空のまま直申込）
       try {
@@ -1202,10 +1495,17 @@
       }
 
       function startProgressView(receiptId, initialProg) {
+        var selectedCategory = document.getElementById('category') ? document.getElementById('category').value : '';
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', {
             form_name: 'free',
-            category: document.getElementById('category') ? document.getElementById('category').value : ''
+            category: selectedCategory
+          });
+        }
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', {
+            content_name: 'free_trial_7p',
+            content_category: selectedCategory
           });
         }
         document.getElementById('form-view').style.display = 'none';
