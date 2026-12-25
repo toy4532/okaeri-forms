@@ -142,7 +142,7 @@
       box-shadow:
         0 12px 30px rgba(74, 59, 64, 0.08),
         0 2px 10px rgba(201, 164, 97, 0.12);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       background-color: var(--bg-base);
     }
     .top-banner-wrap img {
@@ -156,7 +156,7 @@
       display: none;
       text-align: center;
       padding: 26px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-radius: 18px;
       background:
         radial-gradient(circle at 15% 15%, rgba(244, 184, 200, 0.25), transparent 55%),
@@ -184,87 +184,6 @@
       color: var(--text-main);
     }
     .hero-fallback h1 span { color: var(--sakura-deep); }
-
-    /* ── 全7Pの中身紹介ミニLPカード ── */
-    .preview-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-line);
-      border-radius: 16px;
-      padding: 16px 15px 15px;
-      margin-bottom: 16px;
-      box-shadow:
-        0 10px 28px rgba(74, 59, 64, 0.06),
-        inset 0 0 0 3px #FFFDFD,
-        inset 0 0 0 4px rgba(201, 164, 97, 0.14);
-    }
-    .preview-heading {
-      text-align: center;
-      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: 0.06em;
-      margin-bottom: 11px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(201, 164, 97, 0.28);
-    }
-    .preview-heading .star {
-      color: var(--gold-main);
-      font-weight: 500;
-    }
-    .preview-items {
-      display: grid;
-      gap: 8px;
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-    .preview-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--sakura-pale);
-      border: 1px solid rgba(201, 164, 97, 0.32);
-      border-radius: 10px;
-      padding: 9px 11px;
-    }
-    .preview-num {
-      flex-shrink: 0;
-      font-family: "Cormorant Garamond", "Shippori Mincho", serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      background: linear-gradient(135deg, #F9D5DF, #F4B8C8);
-      padding: 1px 8px;
-      border-radius: 6px;
-      margin-top: 1px;
-      letter-spacing: 0.03em;
-    }
-    .preview-text strong {
-      color: var(--text-main);
-      font-weight: 700;
-    }
-    .preview-text span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 1px;
-    }
-    .trust-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .trust-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-dark);
-      background: #FFFDF9;
-      border: 1px solid rgba(201, 164, 97, 0.42);
-      padding: 2px 11px;
-      border-radius: 999px;
-    }
 
     /* ── 入力フォームカード ── */
     .card {
@@ -692,40 +611,7 @@
       <h1>6つの占術で占う<br><span>初回無料鑑定書</span></h1>
     </div>
 
-    <!-- 全7ページの中身プレビュー -->
-    <div class="preview-card" id="intro-preview">
-      <div class="preview-heading"><span class="star">✦</span> 全7ページの冊子PDFでお届けする内容 <span class="star">✦</span></div>
-      <div class="preview-items">
-        <div class="preview-item">
-          <span class="preview-num">01</span>
-          <div class="preview-text">
-            <strong>あなた専用の6占術プロフィール命式表</strong>
-            <span>四柱推命・算命学・西洋占星術・九星気学・数秘術の本質を一覧化</span>
-          </div>
-        </div>
-        <div class="preview-item">
-          <span class="preview-num">02</span>
-          <div class="preview-text">
-            <strong>自由文章で書ける「今のお悩み」への個別回答</strong>
-            <span>選択式ではなく、あなたの言葉・状況に合わせて一通ずつ書き下ろし</span>
-          </div>
-        </div>
-        <div class="preview-item">
-          <span class="preview-num">03</span>
-          <div class="preview-text">
-            <strong>タロット導き＆今すぐ使える開運アクション</strong>
-            <span>今の局面を動かす具体的なヒントを数分ほどでメールにお届け</span>
-          </div>
-        </div>
-      </div>
-      <div class="trust-row">
-        <span class="trust-badge">✓ 完全無料（自動課金なし）</span>
-        <span class="trust-badge">✓ 予約・対面不要</span>
-        <span class="trust-badge">✓ 住所・LINE登録なし</span>
-      </div>
-    </div>
-
-    <!-- 入力フォーム -->
+    <!-- 入力フォーム（バナー直下にすぐ表示） -->
     <div class="card" id="form-view">
       <div class="form-section-head">
         <h2><span class="star">✦</span> 無料鑑定のお申し込み <span class="star">✦</span></h2>
@@ -877,7 +763,7 @@
           メールに添付された鑑定書PDFをご確認ください。<br>
           あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版や相性・続編メニューへもそのままスムーズにお進みいただけます。
         </div>
-        <a class="shop-link-btn" href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
+        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
       </div>
     </div>
 
@@ -1192,7 +1078,7 @@
           wrapShop.className = 'menu-links-wrap';
           var aShop = document.createElement('a');
           aShop.className = 'menu-link-item';
-          aShop.href = 'https://okaerinasai-uranai.shop';
+          aShop.href = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
           aShop.target = '_blank';
           aShop.rel = 'noopener';
           aShop.textContent = '特別鑑定メニュー一覧（本編）を見る';
@@ -1323,8 +1209,6 @@
           });
         }
         document.getElementById('form-view').style.display = 'none';
-        var intro = document.getElementById('intro-preview');
-        if (intro) intro.style.display = 'none';
         document.getElementById('progress-view').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
         renderProgress(initialProg);
