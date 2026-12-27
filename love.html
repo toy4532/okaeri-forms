@@ -10,10 +10,27 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io', 'okaerinasai-uranai.shop']
+      domains: ['okaerinasai-uranai.shop', 'toy4532.github.io', 'jgk6rs9uwobhkmkt18ud.stores.jp']
     }
   });
 </script>
+<!-- Meta Pixel（PageView計測用・無料リード集計を汚さない設定） -->
+<script>
+  var META_PIXEL_ID = '1161427229822553';
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -575,8 +592,37 @@
       line-height: 1.65;
     }
     .saved-note-box strong { color: var(--gold-dark); }
+    .note a { color: var(--sakura-deep); font-weight: 700; text-decoration: underline; }
+    .cross-menu-btn {
+      display: block;
+      margin-top: 10px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #E288A3 0%, #CC6B89 55%, #B65674 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(182, 86, 116, 0.22);
+    }
+    .cross-menu-btn.is-gold {
+      background: linear-gradient(135deg, #D8B474, #C9A461);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 5px 14px rgba(201, 164, 97, 0.24);
+    }
+    .shop-sub-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
     .link-btn {
-      margin-top: 18px;
+      display: block;
+      margin: 14px auto 0;
       background: transparent;
       border: none;
       color: var(--text-sub);
@@ -585,6 +631,7 @@
       text-decoration: underline;
       cursor: pointer;
     }
+    .footer a { color: var(--gold-dark); text-decoration: none; }
     .footer {
       text-align: center;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
@@ -665,7 +712,7 @@
         <div class="field">
           <label for="orderNumber">オーダー番号（10桁） <span class="req">必須</span></label>
           <input type="text" id="orderNumber" inputmode="numeric" placeholder="1234567890" maxlength="20" required>
-          <div class="note">※STORESのご注文完了画面または控えメール記載の10桁の番号</div>
+          <div class="note">※STORESのご注文完了画面または控えメール記載の10桁の番号<br>※まだご購入前の方はこちら：<a id="order-buy-link" href="https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）商品ページ</a></div>
         </div>
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="req">必須</span></label>
@@ -765,19 +812,22 @@
       <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
       <div class="prog-pct" id="prog-percent">進捗 10%</div>
       <div class="status-detail" id="prog-detail">
-        完成次第メールにてPDFをお届けします（この画面は閉じて構いません）。<br>
+        完成次第メールに<strong>PDFファイルを添付</strong>してお届けします（この画面は閉じて構いません）。<br>
         ※Gmailの「プロモーション」タブや迷惑メールフォルダもあわせてご確認ください。
       </div>
 
-      <div class="saved-note-box">
+      <div class="saved-note-box" style="text-align:left;">
         <strong>✦ おふたりの鑑定データを自動保存しました</strong><br>
-        今後状況が動いた際も、同じメールアドレスをご入力いただくだけで前回の続きから深掘り鑑定をご利用いただけます。
+        今後状況が動いた際も、同じメールアドレスをご入力いただくだけで生年月日の再入力なしで続編・深掘り鑑定をご利用いただけます。また、あなたご自身の2027年の月別バイオリズムと転機を知る年間完全版もご用意しております。
+        <a class="cross-menu-btn" href="https://okaerinasai-uranai.shop/items/6b2b290d1cba740a29d610ec" target="_blank" rel="noopener">2027年版 パーソナル鑑定書（全30P）を見る</a>
+        <a class="cross-menu-btn is-gold" href="https://okaerinasai-uranai.shop/items/6b2b2926bb5d597613456a84" target="_blank" rel="noopener">続編・深掘り追加診断（全10P）を見る</a>
       </div>
 
+      <a class="shop-sub-link" href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">公式ショップトップへ戻る</a>
       <button type="button" id="new-form-btn" class="link-btn">別の注文を申し込む</button>
     </div>
 
-    <div class="footer">✦ おかえりなさい占い ✦</div>
+    <div class="footer"><a href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">✦ おかえりなさい占い ✦</a></div>
   </div>
 
   <script>
@@ -1222,10 +1272,17 @@
             ? '前回の鑑定から動いた出来事（LINEの返信や反応など）とあわせて、<strong>今回いちばん知りたい【1つのテーマ（？マーク3個まで）】</strong>に絞ってお書きいただくほど、次の一手がぐっと的確になります。'
             : 'おふたりの現在の関係性や直近のやり取りとあわせて、<strong>いま一番知りたい【1〜2つのテーマ（？マーク4個まで）】</strong>に絞ってお書きいただくほど、あの人の本音や次の一手が鮮明になります。';
         }
+        var elBuyLink = document.getElementById('order-buy-link');
+        if (elBuyLink) {
+          elBuyLink.href = isFollow ? 'https://okaerinasai-uranai.shop/items/6b2b2926bb5d597613456a84' : 'https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e';
+          elBuyLink.textContent = isFollow
+            ? '続編・深掘りリーディング（全10P）商品ページ'
+            : 'ふたりの恋愛・相性鑑定書（全30P）商品ページ';
+        }
         if (elSubnote) {
           elSubnote.textContent = isFollow
-            ? '※ご送信後、約30〜40分ほどでメールに続編PDF（全10P）をお届けいたします'
-            : '※ご送信後、約40〜60分ほどでメールに本編PDF（全30P）をお届けいたします';
+            ? '※ご送信後、約30〜40分ほどでメール添付にて続編PDF（全10P）をお届けいたします'
+            : '※ご送信後、約40〜60分ほどでメール添付にて本編PDF（全30P）をお届けいたします';
         }
         checkConcernGuard(elConcern.value);
         resetSubmitBtn();
