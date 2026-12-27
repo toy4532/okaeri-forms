@@ -10,7 +10,7 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io', 'okaerinasai-uranai.shop']
+      domains: ['okaerinasai-uranai.shop', 'toy4532.github.io', 'jgk6rs9uwobhkmkt18ud.stores.jp']
     }
   });
 </script>
@@ -705,16 +705,58 @@
       color: var(--text-sub);
     }
     .shop-link-btn {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 12px 26px;
-      background: linear-gradient(135deg, #D8B474, #C9A461);
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #E288A3 0%, #CC6B89 55%, #B65674 100%);
+      border: 1px solid var(--gold-soft);
       color: #FFFFFF;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-align: center;
       text-decoration: none;
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(201, 164, 97, 0.28);
+      box-shadow: 0 6px 18px rgba(182, 86, 116, 0.24);
+    }
+    .shop-link-btn.is-gold {
+      background: linear-gradient(135deg, #D8B474, #C9A461);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 16px rgba(201, 164, 97, 0.26);
+    }
+    .wait-next-box {
+      margin-top: 16px;
+      padding: 15px 14px;
+      background: #FFFDFD;
+      border: 1px solid rgba(201, 164, 97, 0.40);
+      border-radius: 12px;
+      text-align: left;
+    }
+    .wait-next-title {
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #9E4763;
+      margin-bottom: 6px;
+    }
+    .wait-next-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+    .shop-top-textlink {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+    .footer a {
+      color: var(--gold-dark);
+      text-decoration: none;
     }
     .footer {
       text-align: center;
@@ -898,18 +940,31 @@
         ※Gmailをご利用の場合は<strong>「プロモーション」タブ</strong>や迷惑メールフォルダに届くことがございます。「おかえりなさい占い」で検索してご確認ください。
       </div>
 
+      <div class="wait-next-box" id="wait-next-box">
+        <div class="wait-next-title" id="wait-next-title">✦ さらに深く知りたい方への本編メニュー</div>
+        <div class="wait-next-desc" id="wait-next-desc">今回の6占術データはメールアドレスに自動保存されます。お相手の本音・復縁・宿命相性や、2027年の月別バイオリズム本編も同じメールアドレスでお申し込みいただけます。</div>
+        <div id="wait-next-links">
+          <a class="shop-link-btn" href="https://okaerinasai-uranai.shop/items/6b2b290d1cba740a29d610ec" target="_blank" rel="noopener">2027年版 パーソナル鑑定書（全30P）を見る</a>
+          <a class="shop-link-btn is-gold" href="https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）を見る</a>
+        </div>
+      </div>
+
       <div class="karte-done-box" id="karte-done-box">
         <div class="done-kicker">✦ メールへの送付が完了しました</div>
         <div class="done-headline">全7ページの鑑定書PDFをお届けしました</div>
         <div class="done-desc">
           メールに添付された鑑定書PDFをご確認ください。<br>
-          あなたの6占術命式データはご登録のメールアドレスに保存されましたので、2027年完全版や相性・続編メニューへもそのままスムーズにお進みいただけます。
+          あなたの6占術命式データはご登録のメールアドレスに保存されましたので、下記の本編メニューへもそのままスムーズにお進みいただけます。
         </div>
-        <a class="shop-link-btn" href="https://jgk6rs9uwobhkmkt18ud.stores.jp" target="_blank" rel="noopener">特別鑑定メニュー一覧を見る</a>
+        <div id="done-menu-links">
+          <a class="shop-link-btn" href="https://okaerinasai-uranai.shop/items/6b2b290d1cba740a29d610ec" target="_blank" rel="noopener">2027年版 パーソナル鑑定書（全30P）を見る</a>
+          <a class="shop-link-btn is-gold" href="https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）を見る</a>
+        </div>
+        <a class="shop-top-textlink" href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">公式ショップトップ（メニュー一覧）を見る</a>
       </div>
     </div>
 
-    <div class="footer">✦ おかえりなさい占い ✦</div>
+    <div class="footer"><a href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">✦ おかえりなさい占い ✦</a></div>
   </div>
 
   <script>
@@ -1350,33 +1405,92 @@
         errorBoxBottom.innerHTML = '';
       }
 
+      var OKAERI_URLS = {
+        shop: 'https://okaerinasai-uranai.shop',
+        personal2027: 'https://okaerinasai-uranai.shop/items/6b2b290d1cba740a29d610ec',
+        compatibility: 'https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e',
+        loveRepeat: 'https://okaerinasai-uranai.shop/items/6b2b2926bb5d597613456a84'
+      };
+
+      function normalizeShopUrlFront(rawUrl, fallbackUrl) {
+        var u = String(rawUrl || '').trim();
+        if (!u) return fallbackUrl;
+        u = u.replace(/^https?:\/\/(?:jgk6rs9uwobhkmkt18ud|6rs9uwobhkmkt18ud)\.stores\.jp/i, OKAERI_URLS.shop);
+        u = u.replace(/6b1d35dbfec393456513eb75/gi, '6b2b290d1cba740a29d610ec');
+        u = u.replace(/6b254a4a8d9a7b0c31fae22e/gi, '6b2b2931e048782d45bd923e');
+        u = u.replace(/6b255fca50b838edb2399955/gi, '6b2b2926bb5d597613456a84');
+        return u;
+      }
+
+      function isLoveOrReunionConcern(cat, text) {
+        var c = String(cat || '').toLowerCase();
+        var t = String(text || '');
+        if (c === 'love') return true;
+        return /(復縁|元彼|元カレ|元カノ|元夫|元妻|別れ|やり直|音信不通|相性|片思い|片想い|好きな人|気になる人|お相手|相手|あの人|彼氏|彼女|本音|気持ち|脈|交際|結婚|パートナー|恋愛|出会い)/.test(t);
+      }
+
+      function applyUpsellMenuOrder(cat, text) {
+        var loveFirst = isLoveOrReunionConcern(cat, text);
+        var waitTitle = document.getElementById('wait-next-title');
+        var waitDesc = document.getElementById('wait-next-desc');
+        var waitLinks = document.getElementById('wait-next-links');
+        var doneLinks = document.getElementById('done-menu-links');
+
+        var btnLovePrimary = '<a class="shop-link-btn" href="' + OKAERI_URLS.compatibility + '" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）を見る</a>';
+        var btn2027Secondary = '<a class="shop-link-btn is-gold" href="' + OKAERI_URLS.personal2027 + '" target="_blank" rel="noopener">2027年版 パーソナル鑑定書（全30P）を見る</a>';
+        var btn2027Primary = '<a class="shop-link-btn" href="' + OKAERI_URLS.personal2027 + '" target="_blank" rel="noopener">2027年版 パーソナル鑑定書（全30P）を見る</a>';
+        var btnLoveSecondary = '<a class="shop-link-btn is-gold" href="' + OKAERI_URLS.compatibility + '" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）を見る</a>';
+
+        if (loveFirst) {
+          if (waitTitle) waitTitle.textContent = '✦ お相手の本音・復縁・これからの運気を深く知る本編';
+          if (waitDesc) waitDesc.textContent = '無料体験版ではあなたご自身の命式から現在の流れを読み解きます。お相手様の生年月日も掛け合わせる「本音・宿命相性・復縁や進展の時期」や「2027年の月別運気」は下記の本編にて詳しく紐解いております。';
+          if (waitLinks) waitLinks.innerHTML = btnLovePrimary + btn2027Secondary;
+          if (doneLinks) doneLinks.innerHTML = btnLovePrimary + btn2027Secondary;
+        } else {
+          if (waitTitle) waitTitle.textContent = '✦ これからの転機と「何月に動くべきか」を知る本編';
+          if (waitDesc) waitDesc.textContent = '今回の6占術データはメールアドレスに自動保存されます。これから2027年にかけての12か月×5運気バイオリズムと転機の詳細は「2027年版 パーソナル鑑定書」で丸ごとご確認いただけます。';
+          if (waitLinks) waitLinks.innerHTML = btn2027Primary + btnLoveSecondary;
+          if (doneLinks) doneLinks.innerHTML = btn2027Primary + btnLoveSecondary;
+        }
+      }
+
       function renderErrorBox(box, msg, res) {
         box.textContent = msg;
+        var items = [];
         if (res && Array.isArray(res.menuLinks) && res.menuLinks.length) {
+          res.menuLinks.forEach(function(it) {
+            if (it && it.url) {
+              items.push({ label: it.label || '特別鑑定メニューを見る', url: normalizeShopUrlFront(it.url, OKAERI_URLS.shop) });
+            }
+          });
+        } else if ((res && (res.code === 'ALREADY_USED_FREE_TRIAL' || res.personal2027Url || res.compatibilityUrl)) || /すでに|利用済|1回限り|初回限定|本編メニュー/.test(msg)) {
+          var p2027 = normalizeShopUrlFront(res && res.personal2027Url, OKAERI_URLS.personal2027);
+          var compat = normalizeShopUrlFront(res && res.compatibilityUrl, OKAERI_URLS.compatibility);
+          var rep = normalizeShopUrlFront(res && res.repeatUrl, OKAERI_URLS.loveRepeat);
+          var catVal = document.getElementById('category') ? document.getElementById('category').value : '';
+          var conVal = concernEl ? concernEl.value : '';
+          if (isLoveOrReunionConcern(catVal, conVal)) {
+            items.push({ label: 'ふたりの恋愛・相性鑑定書（全30P）を見る', url: compat });
+            items.push({ label: '2027年版 パーソナル鑑定書（全30P）を見る', url: p2027 });
+          } else {
+            items.push({ label: '2027年版 パーソナル鑑定書（全30P）を見る', url: p2027 });
+            items.push({ label: 'ふたりの恋愛・相性鑑定書（全30P）を見る', url: compat });
+          }
+          items.push({ label: '恋愛 続編・深掘りリーディング（リピーター様用）', url: rep });
+        }
+        if (items.length) {
           var wrap = document.createElement('div');
           wrap.className = 'menu-links-wrap';
-          res.menuLinks.forEach(function(item) {
-            if (!item || !item.url) return;
+          items.forEach(function(item) {
             var a = document.createElement('a');
             a.className = 'menu-link-item';
             a.href = item.url;
             a.target = '_blank';
             a.rel = 'noopener';
-            a.textContent = item.label || '特別鑑定メニューを見る';
+            a.textContent = item.label;
             wrap.appendChild(a);
           });
           box.appendChild(wrap);
-        } else if (/すでに|利用済|1回限り|初回限定|本編メニュー/.test(msg)) {
-          var wrapShop = document.createElement('div');
-          wrapShop.className = 'menu-links-wrap';
-          var aShop = document.createElement('a');
-          aShop.className = 'menu-link-item';
-          aShop.href = 'https://jgk6rs9uwobhkmkt18ud.stores.jp';
-          aShop.target = '_blank';
-          aShop.rel = 'noopener';
-          aShop.textContent = '特別鑑定メニュー一覧（本編）を見る';
-          wrapShop.appendChild(aShop);
-          box.appendChild(wrapShop);
         }
         box.style.display = 'block';
       }
@@ -1496,6 +1610,8 @@
 
       function startProgressView(receiptId, initialProg) {
         var selectedCategory = document.getElementById('category') ? document.getElementById('category').value : '';
+        var enteredConcern = concernEl ? concernEl.value : '';
+        applyUpsellMenuOrder(selectedCategory, enteredConcern);
         if (typeof gtag === 'function') {
           gtag('event', 'generate_lead', {
             form_name: 'free',
@@ -1530,6 +1646,8 @@
         if (prog.label) document.getElementById('prog-status').textContent = prog.label;
         if (prog.detail) document.getElementById('prog-detail').textContent = prog.detail;
         if (prog.phase === 'completed') {
+          var waitBox = document.getElementById('wait-next-box');
+          if (waitBox) waitBox.style.display = 'none';
           document.getElementById('karte-done-box').style.display = 'block';
         }
       }
