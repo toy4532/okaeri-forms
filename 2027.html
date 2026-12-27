@@ -10,10 +10,27 @@
 
   gtag('config', 'G-VEKTKEB6YE', {
     linker: {
-      domains: ['jgk6rs9uwobhkmkt18ud.stores.jp', 'toy4532.github.io', 'okaerinasai-uranai.shop']
+      domains: ['okaerinasai-uranai.shop', 'toy4532.github.io', 'jgk6rs9uwobhkmkt18ud.stores.jp']
     }
   });
 </script>
+<!-- Meta Pixel（PageView計測用・無料リード集計を汚さない設定） -->
+<script>
+  var META_PIXEL_ID = '1161427229822553';
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -541,6 +558,42 @@
       margin-bottom: 8px;
     }
     .status-detail { font-size: 12.5px; color: var(--text-sub); line-height: 1.7; }
+    .note a { color: var(--sakura-deep); font-weight: 700; text-decoration: underline; }
+    .next-menu-box {
+      margin-top: 18px;
+      padding: 15px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #FFFDFD, #FCEEF2);
+      border: 1px solid rgba(201, 164, 97, 0.42);
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .next-menu-box strong { color: #9E4763; font-size: 13px; }
+    .next-menu-btn {
+      display: block;
+      margin-top: 10px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #E288A3 0%, #CC6B89 55%, #B65674 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(182, 86, 116, 0.22);
+    }
+    .shop-sub-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+    .footer a { color: var(--gold-dark); text-decoration: none; }
     .footer {
       text-align: center;
       font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
@@ -616,7 +669,7 @@
         <div class="field">
           <label for="orderNumber">オーダー番号（10桁） <span class="badge-req">必須</span></label>
           <input type="text" id="orderNumber" inputmode="numeric" placeholder="1234567890" maxlength="20" required>
-          <div class="note">※STORESのご注文完了画面または控えメール記載の10桁の番号</div>
+          <div class="note">※STORESのご注文完了画面または控えメール記載の10桁の番号<br>※まだご購入前の方はこちら：<a href="https://okaerinasai-uranai.shop/items/6b2b290d1cba740a29d610ec" target="_blank" rel="noopener">2027年版 パーソナル鑑定書 商品ページ</a></div>
         </div>
         <div class="field">
           <label for="deliveryEmail">メールアドレス <span class="badge-req">必須</span></label>
@@ -691,19 +744,26 @@
 
       <div id="errorBoxBottom" class="error-box" role="alert"></div>
       <button type="button" id="submitBtn" class="submit-btn">鑑定書PDFの作成を申し込む</button>
-      <div class="submit-subnote">※ご送信後、約40〜60分ほどでメールに本編PDF（全30P）をお届けいたします</div>
+      <div class="submit-subnote">※ご送信後、約40〜60分ほどで本編PDF（全30P）の閲覧・保存リンクをメールでお届けいたします</div>
     </form>
 
     <div id="progressView" class="card">
       <div class="status-label" id="progLabel">お申し込みを受け付けました</div>
       <div class="bar-track"><div class="bar-fill" id="progBar"></div></div>
       <div class="status-detail" id="progDetail">
-        約40〜60分ほどでメールにてPDFをお届けします（この画面は閉じて構いません）。<br>
+        約40〜60分ほどでメールにてお届けします（この画面は閉じて構いません）。<br>
+        ※容量が大きいためファイル添付ではなく、<strong>メール内の専用ボタン</strong>から鑑定書PDFを開いて閲覧・保存いただけます。<br>
         ※Gmailの「プロモーション」タブや迷惑メールフォルダもあわせてご確認ください。
       </div>
+      <div class="next-menu-box">
+        <strong>✦ 気になるお相手との本音・宿命相性を占いたい方へ</strong><br>
+        お相手様の生年月日も掛け合わせて、表の顔と隠れた本音・脈ありサイン・急接近の勝負タイミングを6占術で徹底解読する特別メニューもご用意しております。
+        <a class="next-menu-btn" href="https://okaerinasai-uranai.shop/items/6b2b2931e048782d45bd923e" target="_blank" rel="noopener">ふたりの恋愛・相性鑑定書（全30P）を見る</a>
+      </div>
+      <a class="shop-sub-link" href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">公式ショップトップへ戻る</a>
     </div>
 
-    <div class="footer">✦ おかえりなさい占い ✦</div>
+    <div class="footer"><a href="https://okaerinasai-uranai.shop" target="_blank" rel="noopener">✦ おかえりなさい占い ✦</a></div>
   </div>
 
   <script>
